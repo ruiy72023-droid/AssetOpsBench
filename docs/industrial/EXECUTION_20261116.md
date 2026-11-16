@@ -34,6 +34,8 @@
 - **具体外发批准已取得**：用户明确回复“批准35项补采及合格轨迹审阅”，登记于 [explicit_user_egress_grant.json](../../artifacts/industrial/execution_20261116/expansion/explicit_user_egress_grant.json)。此前自动审批拒绝原样保留，现已根据真实答复解除该阻塞，不把总体计划或脚本生成声明当成替代批准。
 - **首批已闭环，第二批运行中**：首批5项均完成，整条来源审计及11个决策独立语义审阅通过，5条episode具备最终归档候选资格；教师／专家25次、122272 tokens，DeepSeek含3项必要校准共9次、59032 tokens，未知0。原始审阅无改判。见[首批覆盖更新](../../artifacts/industrial/execution_20261116/expansion/batch_01/review_and_coverage_closed.json)。第二批固定03／04／05／07／11正在各一次采集。
 - 新增审阅准入4项检查通过：漏审、重复行、校准失败会阻止闭环；有异议整条保留并暂不准入。首批冻结代码原样保留，后续使用独立适配版本核对并复用首批完全一致的3项校准，不重复调用。
+- 后续数据冻结入口已建立但未执行：强制7批实际闭环，重查原始响应／账本／来源文件，1300／1049字节前缀和旧251条排除不变；新增重复核验另作审计，证据／历史变化完整保留。其3项检查通过。
+- 统一17执行适配已完成本地准备及3项离线检查。初稿发现执行异常会误列未执行任务，失败测试与原源码保留在 `execution_20261116/measurement17/`，该初稿已关闭、API0；修正后的 [measurement17_v2离线就绪](../../artifacts/industrial/execution_20261116/measurement17_v2/offline_readiness.json) 绑定213文件，17个旧计划仅改停止路径及授权／范围说明，不改模型、任务、判据或预算。未发请求，仍要求最终视图技术就绪及自身实际范围批准，不能复用35项批准启动。
 - 后续在线入口只能使用 `run_expansion_granted_20261116.py --batch N --grant <具体批准文件>`。不能直接运行仅用于冻结准备的旧适配器以绕过拒绝。批准文件必须在用户真实明确答复后绑定本轮manifest、外发范围SHA、端点、模型、批次和答复引用；总体计划原话不替代这项答复。
 
 恢复账本结果见[ledger_recovery.json](../../artifacts/industrial/execution_20261116/ledger_recovery.json)，离线就绪见[offline_readiness.json](../../artifacts/industrial/execution_20261116/expansion/offline_readiness.json)。冻结数据仍为1300／1049；另有首批新增11条／5episode审阅合格候选，尚未合并为最终文件。当前在第5—6步逐批采集／审阅循环；第7—14步没有实际完成，不因准备包就提前标记通过。
