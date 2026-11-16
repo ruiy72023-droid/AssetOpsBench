@@ -93,6 +93,7 @@ def freeze(final_directory,readiness,base_dev,output,activate=False):
               ROOT/'scripts/industrial/run_verl_4b_formal.py',ROOT/'scripts/industrial/verl_4b_formal_entry.py',
               ROOT/'scripts/industrial/export_4b_lora_20261113.py',
               ROOT/'scripts/industrial/select_4b_final_checkpoint_20261116.py',
+              ROOT/'scripts/industrial/compare_final_4b_dev_20261116.py',
               ROOT/'src/industrial_agent/training/experiment_4b_formal.py',ROOT/'src/industrial_agent/training/verl_data.py']
     for p in required:
         frozen[str(p)]=sha(p)

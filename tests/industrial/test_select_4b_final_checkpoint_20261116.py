@@ -13,6 +13,8 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 @pytest.mark.parametrize('infra',[False,True])
 def test_selection_retains_cap_failure_and_leaves_method_scope_unfrozen(tmp_path,monkeypatch,infra):
     monkeypatch.setattr(m,'ROOT',tmp_path)
+    persistent=tmp_path/'persistent_artifacts';persistent.mkdir()
+    (tmp_path/'artifacts').symlink_to(persistent,target_is_directory=True)
     run=tmp_path/'formal';paths=[]
     experiment={'checkpoint_selection':{'candidates_global_steps':[599,1198],'rule':'fixed before training'},
         'evaluation_protocol_sha256':'protocol','formal_run_path':str(run),'experiment_id':'experiment'}

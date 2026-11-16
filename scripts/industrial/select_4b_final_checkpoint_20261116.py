@@ -40,7 +40,7 @@ def main():
                            'selection_key':list(key),'dev_summary':str(path)})
     assert sorted(c['step'] for c in candidates)==sorted(expected)
     winner=min(candidates,key=lambda c:tuple(c['selection_key']))
-    out=Path(a.output).resolve();assert out.is_relative_to(ROOT/'artifacts/industrial') and not out.exists()
+    out=Path(a.output).resolve();assert out.is_relative_to((ROOT/'artifacts/industrial').resolve()) and not out.exists()
     out.parent.mkdir(parents=True,exist_ok=True)
     result={'status':'sft_checkpoint_selected_before_method_scope_decision','experiment_id':experiment['experiment_id'],
             'evaluation_protocol_sha256':experiment['evaluation_protocol_sha256'],
