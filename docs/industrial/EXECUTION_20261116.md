@@ -29,15 +29,28 @@
 - 恢复脚本的4项检查通过后，从旧1015笔检查点补齐1073笔，得到2088对请求的本地账本；4662份持久收据逐文件绑定，183条现金记录保留，历史未知用量4笔未改写。原普通paid开关未启用。
 - 35个可准入且此前未启动条件已冻结为7批，每批5项。[机器清单](../../artifacts/industrial/execution_20261116/expansion/manifest.json)、[起点分布与逐条件处置](../../artifacts/industrial/execution_20261116/expansion/coverage_start.json)以及[具体外发范围](../../artifacts/industrial/execution_20261116/expansion/egress_scope.json)可审阅。
 - 当前Runtime中17个审批／恢复、18个短流程共35/35离线可达性通过；这些都是脚本选择动作，不是教师数据。新账本恢复与执行入口共11项检查通过。单独新增具体外发门禁5项通过，阻止缺授权、范围漂移、未授权批次、无真实答复和过期批准。
-- 需修正原建议的两处：short28与原test outage同机制，继续隔离，不换ID洗入训练；所有现有target_mismatch条件都曾执行，不为第二例重跑04／10。本轮保留这两项缺口，现有16成功不改判。23即时联合恢复与旧24延迟失败相关，若后续采23必须披露关系，不能宣称修复或替代24。
+- 需修正原建议的两处：short28与原test outage同机制，继续隔离，不换ID洗入训练；所有现有target_mismatch条件都曾执行，不重跑04／10。此前分析漏查了历史已接受V6的第二个目标不匹配episode；现已重新核实并恢复为候选，见下方最新恢复检查点。现有16成功不改判。23即时联合恢复与旧24延迟失败相关，若后续采23必须披露关系，不能宣称修复或替代24。
 - 当前统一17本地包158份绑定文件重核全部匹配；尚未执行。原正式冻结器硬编码1190和旧路径，后续需要参数化新入口，不能直接用于新最终视图。
 - **具体外发批准已取得**：用户明确回复“批准35项补采及合格轨迹审阅”，登记于 [explicit_user_egress_grant.json](../../artifacts/industrial/execution_20261116/expansion/explicit_user_egress_grant.json)。此前自动审批拒绝原样保留，现已根据真实答复解除该阻塞，不把总体计划或脚本生成声明当成替代批准。
-- **前两批已闭环，第三批运行中**：首批5项／11决策、第二批5项／18决策均通过完整来源审计与独立语义审阅，合计10条episode／29决策具备最终归档候选资格，原始审阅无改判。首批教师／专家25次122272 tokens，DeepSeek含校准9次59032 tokens；第二批教师／专家50次541926 tokens，DeepSeek9次139178 tokens，复用首批3项校准且未重发。见[首批覆盖更新](../../artifacts/industrial/execution_20261116/expansion/batch_01/review_and_coverage_closed.json)、[第二批覆盖更新](../../artifacts/industrial/execution_20261116/expansion/batch_02/review_and_coverage_closed.json)及[本轮机器状态](../../artifacts/industrial/execution_20261116/expansion/current_status.json)。第三批固定short19／22／23／24／25各一次采集。
-- **第三批实际处置**：short19／24策略失败整条排除，不重跑；short22／23脚本通过且4决策来源核验通过，正在执行2次冻结DeepSeek审阅，复用3项校准；short25在HTTP200且4868 tokens已知结算后，直接写响应文件发生OSError并留下0字节文件，返回动作不可恢复，整条排除。原失败、零字节文件和账本不改写，未创建工单、未知用量0、在途0。
+- **前两批闭环记录（历史执行位置，最新见下）**：首批5项／11决策、第二批5项／18决策均通过完整来源审计与独立语义审阅，合计10条episode／29决策具备最终归档候选资格，原始审阅无改判。首批教师／专家25次122272 tokens，DeepSeek含校准9次59032 tokens；第二批教师／专家50次541926 tokens，DeepSeek9次139178 tokens，复用首批3项校准且未重发。见[首批覆盖更新](../../artifacts/industrial/execution_20261116/expansion/batch_01/review_and_coverage_closed.json)、[第二批覆盖更新](../../artifacts/industrial/execution_20261116/expansion/batch_02/review_and_coverage_closed.json)及[本轮机器状态](../../artifacts/industrial/execution_20261116/expansion/current_status.json)。第三批固定short19／22／23／24／25各一次，现也已闭环。
+- **第三批实际处置**：short19／24策略失败整条排除，不重跑；short22／23脚本通过且4决策来源核验通过，已完成2次冻结DeepSeek审阅且4决策全部acceptable，复用3项校准；short25在HTTP200且4868 tokens已知结算后，直接写响应文件发生OSError并留下0字节文件，返回动作不可恢复，整条排除。原失败、零字节文件和账本不改写，未创建工单、未知用量0、在途0。
 - **来源保存事件已核查并修复可复现的软件路径**：磁盘／inode正常，32次旧式实际存储探测通过，底层当时errno未记录，不能事后编造。故障注入复现旧函数留下0字节文件；新观察层先在本地同步保留完整JSON，再独占原子落盘并回读验证，失败保留真实errno及本地正文，无HTTP或任务重试。5项检查和12次真实文件系统落盘通过；本轮合并专项31 passed。见[事件处置](../../artifacts/industrial/execution_20261116/expansion/durable_io_observer/batch03_incident_resolution.json)、[观察层冻结](../../artifacts/industrial/execution_20261116/expansion/durable_io_observer/manifest.json)。原35项清单不变，第三批合格轨迹审阅闭环后才继续未启动的第4—7批。
 - 新增审阅准入4项检查通过：漏审、重复行、校准失败会阻止闭环；有异议整条保留并暂不准入。首批冻结代码原样保留，后续使用独立适配版本核对并复用首批完全一致的3项校准，不重复调用。
 - 后续数据冻结入口已建立但未执行：强制7批实际闭环，重查原始响应／账本／来源文件，1300／1049字节前缀和旧251条排除不变；新增重复核验另作审计，证据／历史变化完整保留。其3项检查通过。
 - 统一17执行适配已完成本地准备及3项离线检查。初稿发现执行异常会误列未执行任务，失败测试与原源码保留在 `execution_20261116/measurement17/`，该初稿已关闭、API0；修正后的 [measurement17_v2离线就绪](../../artifacts/industrial/execution_20261116/measurement17_v2/offline_readiness.json) 绑定213文件，17个旧计划仅改停止路径及授权／范围说明，不改模型、任务、判据或预算。未发请求，仍要求最终视图技术就绪及自身实际范围批准，不能复用35项批准启动。
 - **当前在线入口改用** `expansion_durable_entry_20261116.py teacher --batch N` 及相应 `prepare-review`／`review`／`close` 模式。它核对已取得的真实35项批准、原冻结manifest及新增I/O观察层证据；不能直接使用旧入口遗漏来源保存修复。教师任务、模型、消息、预算、评分及次数不变，观察层源码独立冻结。总体计划或脚本生成声明仍不替代真实外发答复。
 
-恢复账本结果见[ledger_recovery.json](../../artifacts/industrial/execution_20261116/ledger_recovery.json)，离线就绪见[offline_readiness.json](../../artifacts/industrial/execution_20261116/expansion/offline_readiness.json)。冻结数据仍为1300／1049；另有前两批新增29条／10episode审阅合格候选，尚未合并为最终文件。当前在第5—6步逐批采集／审阅循环；第7—14步没有实际完成，不因准备包就提前标记通过。
+## 2026-11-16：VS Code中断后的最新恢复检查点
+
+- 只读核查确认没有遗留教师进程；第四批在编辑器关闭前已经落盘5项实际处置。未重复任何HTTP、教师任务或审阅。
+- 第三批已完成来源和语义审阅闭环，short22／23合计4决策全部acceptable；前三批累计12个完整episode／33决策准入候选。前三批教师114请求868173 tokens，独立审阅20请求217636 tokens（包括首批3校准）；无改判。原1300／1049文件未改。
+- **找回此前漏合并的历史42条**：旧`reset_additive_candidate_20261114`为1190+42的已接受有限候选，但后续1190→1195→1283→1300合并链没有包含这42条。未找到废弃决议；本轮重核234份旧绑定来源、118笔教师收据、25笔独立审阅，42/42acceptable且与现1300无样本哈希重合。恢复4个完整episode，包含diversity21／04／03／29；第二个目标／参数不匹配04来自旧完整合格episode，不是重跑或修改历史失败。恢复脚本和逐行来源见[恢复决议](../../artifacts/industrial/execution_20261116/historical42_recovered/recovery_decision.json)。新增API0；旧审阅25次341086 tokens仅属历史复用，不计本轮新增支出。
+- 因此前的缺口分析漏查该增量，旧“没有可复用目标不匹配来源”的判断已修正。历史数据定义被查看和机制相关限制仍须披露；恢复旧轨迹不算当前统一17测量。
+- **第四批实际结果**：short26程序通过6决策，diversity23即时联合恢复程序通过19决策；short27／diversity09普通策略失败整条保留排除。两个程序通过episode的完整trace、状态版本、公共输入来源和68笔HTTP200教师收据再次核对通过，仍待独立语义审阅，不提前入库。
+- **当前真正阻塞**：diversity27首请求返回HTTP429，code1308，服务商原文说明5小时使用上限已到，预计北京时间2026-11-16 19:07:14重置。无动作被解码执行、无设备或工单效果、在途0；reservation `dcefa05bdc724d429a6e4e1a524021a3`的actual保持NULL，usage_json保持JSON null。运行预算的23094是预留估算，不是已知实耗。累计教师217请求，已知实际1905627 tokens，另1笔未知。原失败和账本均不改写。
+- **恢复核验与防误启动**：[只读恢复核验](../../artifacts/industrial/execution_20261116/expansion/interruption_resume_audit.json)冻结原始响应事件、checkpoint和完整合格轨迹来源；[STOP_REQUESTED](../../artifacts/industrial/execution_20261116/expansion/STOP_REQUESTED.json)阻止旧入口误启动第五批。恢复核验新增API0。第4批未通过独立审阅门禁，第5—7批15项未执行，35项批准仍有效，没有要求用户重复批准。
+- 服务商重置时间是额度提示，不能当作已解决未知账目，也不保证可访问。下一接续先核对实际服务状态和这笔429的记账处置，在不虚构用量、不释放未知预留、不重跑diversity27的前提下形成明确事件决议；再完成第4批两个完整episode的冻结来源包与独立审阅，更新覆盖后才可启动未执行的第5批。只允许在该决议记录后处理停止标志，不能直接删除它或绕过source门禁。
+- 最终冻结脚本已支持历史42条并保留两份基线字节前缀和旧251排除映射；实际用量改从结算账本读取，任何未知用量均单列，绝不汇总预留估算为实耗。冻结仍须7批实际闭环，当前未运行。
+- 合并专项31 passed是先前当前执行工具证据；本轮恢复历史增量后冻结专项3 passed，429用量口径修正后再次检查3 passed。未运行全仓回归，不宣称全绿。新增只读恢复脚本经过实际来源核验运行，未触发网络。
+
+当前正式文件仍为1300／141episode和1049／141episode；另外75条／16个episode为待最终合并候选，25条／2个episode仅程序通过、待语义审阅。当前仍在第5—6步，第7—14步没有完成。后续统一17、dev42和SFT不能越过这些门槛；已经准备的文件不代表执行结果。

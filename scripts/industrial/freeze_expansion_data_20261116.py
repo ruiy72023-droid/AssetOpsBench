@@ -7,6 +7,7 @@ evidence from a data-file change.
 import collections
 import hashlib
 import json
+import sqlite3
 from pathlib import Path
 import sys
 
@@ -87,6 +88,42 @@ def freeze():
     held = []
     provenance = []
     frozen = {str(Path(__file__).resolve()): campaign.sha(Path(__file__))}
+    recovered_root = campaign.OUT.parent / 'historical42_recovered'
+    recovery = campaign.read(recovered_root / 'recovery_decision.json')
+    assert recovery['status'] == 'verified_previously_admitted_increment_recovered_pending_final_merge'
+    assert recovery['new_api_calls'] == 0 and recovery['whole_episodes_preserved']
+    for path, digest in recovery['source_files'].items():
+        assert campaign.sha(path) == digest, path
+        frozen[path] = digest
+    recovered_path = recovered_root / 'eligible_new_rows.jsonl'
+    assert campaign.sha(recovered_path) == recovery['recovered_rows_sha256']
+    recovered_raw = recovered_path.read_bytes().splitlines(keepends=True)
+    recovered_sources = {r['sample_hash']: r for r in rows(recovered_root / 'row_sources.jsonl')}
+    historical_review = campaign.read(campaign.B / 'reset_review_v6_20261114/report.json')
+    historical_judgments = {j['row']: j for result in historical_review['results']
+                            for j in result['judgment']['rows'] if j['row'] >= 0}
+    assert len(recovered_raw) == 42
+    assert not {r['sample_hash'] for r in existing} & {json.loads(line)['sample_hash'] for line in recovered_raw}
+    for i, raw in enumerate(recovered_raw):
+        row = json.loads(raw)
+        c, v = len(existing) + len(additions) + 1, len(oldview) + len(additions) + 1
+        additions.append(raw)
+        provenance.append({'origin': 'recovered_previously_admitted_v6', 'original_review_row_0based': i,
+            'sample_hash': row['sample_hash'], 'source_trace': row['source_trace'],
+            'raw_judgment': historical_judgments[i],
+            'original_source': recovered_sources[row['sample_hash']], 'input_output_modified': False})
+        evidence = {'canonical_row_1based': c, 'sample_hash': row['sample_hash'],
+            'origin': 'recovered_previously_admitted_v6', 'source': provenance[-1], 'input_output_modified': False}
+        index.append(evidence)
+        mapping.append({'canonical_row_1based': c, 'view_row_1based': v, 'decision': 'retain',
+            'reason': 'previously_source_and_independent_review_admitted_complete_episode_recovered',
+            'sample_hash': row['sample_hash'], 'canonical_line_sha256': hashlib.sha256(raw).hexdigest(),
+            'episode_id': row['episode_id'], 'family': row['group'],
+            'action': json.loads(row['completion'])['action'], 'source_mapping': evidence})
+    episodes.extend({'task_id': e['task_id'], 'episode_id': e['run_id'],
+        'origin': 'recovered_previously_admitted_v6', 'decisions': e['decisions']} for e in recovery['episodes'])
+    for path in [recovered_path, recovered_root / 'row_sources.jsonl', recovered_root / 'recovery_decision.json']:
+        frozen[str(path)] = campaign.sha(path)
     reviewed_batches = []
     for batch in range(1, 8):
         admission.source = first_source if batch == 1 else later_source
@@ -158,6 +195,14 @@ def freeze():
     repeated = repeated_verification_blocks(added_rows)
     counts = collections.Counter(r['sample_hash'] for r in candidate)
     duplicate_hashes = {k: v for k, v in counts.items() if v > 1}
+    # Runtime budget.tokens includes reservations when provider usage is unknown.
+    # Only settled ledger actuals can be reported as measured usage.
+    ledger_path = campaign.read(campaign.OUT / 'batch_01' / campaign.PRIORITY[0][0] / 'pilot_control.json')['ledger_path']
+    with sqlite3.connect('file:' + ledger_path + '?mode=ro', uri=True) as db:
+        actuals = [r[0] for r in db.execute('SELECT r.actual FROM reservations r JOIN operation_accounting o ON o.reservation_id=r.id WHERE o.operation_id=?', (campaign.OP_ID,))]
+    assert len(actuals) == sum(b['api_calls'] for batch in reviewed_batches for b in batch['teacher_actual_usage'].values())
+    known_tokens = sum(n for n in actuals if n is not None)
+    unknown_usage = sum(n is None for n in actuals)
     OUT.mkdir()
     (OUT / 'train.jsonl').write_bytes(original + b''.join(additions))
     (OUT / 'conservative_train_view.jsonl').write_bytes(viewbytes + b''.join(additions))
@@ -178,6 +223,13 @@ def freeze():
     new_tasks = {e['task_id'] for e in episodes}
     covered = {r['task_id'] for r in initial if r['condition_has_admitted_episode']} | new_tasks
     missing = [r['task_id'] for r in initial if r['new_v2_eligible'] and r['task_id'] not in covered]
+    mismatch = dict(campaign.read(BASE / 'data_card.json')['mismatch_episodes'])
+    mismatch['target_or_parameter'] += sum(e['task_id'] == 'diversity_train_04' for e in episodes)
+    mismatch['required_step_missing'] += sum(e['task_id'] in {'diversity_train_05', 'diversity_train_11'} for e in episodes)
+    mismatch['step_order'] += sum(e['task_id'] == 'diversity_train_06' for e in episodes)
+    gaps = campaign.read(campaign.OUT / 'coverage_start.json')['first_priority_gaps']
+    gaps = [{**g, 'disposition': 'resolved by previously admitted V6 target-mismatch episode; no teacher replay'}
+            if g['gap'] == 'second target/parameter mismatch' else g for g in gaps]
     card = {'status': 'finite_expansion_frozen_pending_exact_file_and_current_protocol_checks',
         'canonical': {'path': str(OUT / 'train.jsonl'), 'sha256': campaign.sha(OUT / 'train.jsonl'),
                       'rows': len(candidate), 'episodes': len({r['episode_id'] for r in candidate})},
@@ -185,15 +237,24 @@ def freeze():
             'sha256': campaign.sha(OUT / 'conservative_train_view.jsonl'), 'rows': len(view),
             'episodes': len({r['episode_id'] for r in view}), 'formally_activated': False},
         'new_rows': len(additions), 'new_episodes': len(episodes), 'archive_family_distribution': census(candidate),
+        'recovered_previous_rows': 42, 'recovered_previous_episodes': 4,
+        'newly_collected_rows': len(additions) - 42, 'newly_collected_episodes': len(episodes) - 4,
         'view_family_distribution': census(view), 'eligible_condition_count': 54, 'quarantined_condition_count': 6,
         'demonstrated_condition_count': len(covered), 'missing_conditions': missing,
         'held_new_episodes': held, 'bounded_campaign_is_not_long_term_coverage_acceptance': True,
-        'remaining_explicit_gaps': campaign.read(campaign.OUT / 'coverage_start.json')['first_priority_gaps'],
+        'known_source_loss_preserved_and_excluded': {'task_id': 'short_train_25',
+            'incident': str(campaign.OUT / 'durable_io_observer/batch03_incident_resolution.json'),
+            'not_a_teacher_strategy_failure': True, 'response_reconstructed': False},
+        'remaining_explicit_gaps': gaps,
+        'mismatch_episodes': mismatch, 'minimum_six_met': all(n >= 2 for n in mismatch.values()),
+        'mismatch_count_scope': 'Recognized prior card counts plus recovered/new complete fixture episodes, not independent mechanisms.',
         'evaluation_limit': 'Original dev42/test42 instances excluded; definitions inspected and mechanisms shared. No unseen-mechanism claim.',
         'legacy_semantic_objections_preserved': campaign.read(BASE / 'data_card.json')['legacy_review_objections'],
         'campaign_usage': {
             'teacher_requests': sum(b['api_calls'] for batch in reviewed_batches for b in batch['teacher_actual_usage'].values()),
-            'teacher_actual_tokens': sum(b['tokens'] for batch in reviewed_batches for b in batch['teacher_actual_usage'].values()),
+            'teacher_actual_tokens': None if unknown_usage else known_tokens,
+            'teacher_known_actual_tokens': known_tokens, 'teacher_unknown_usage_requests': unknown_usage,
+            'runtime_reservation_estimates_are_not_actual_usage': True,
             'review_requests': sum(len(batch['review_receipt_crosschecks']) for batch in reviewed_batches),
             'review_actual_tokens': sum(batch['review_actual_tokens'] for batch in reviewed_batches),
             'failed_episodes_included_in_usage': True, 'platform_currency_bill_verified': False},
