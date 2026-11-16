@@ -28,6 +28,15 @@ def require_complete_base(path,readiness):
     assert r['model']=='Qwen3-4B:base' and r['revision']==REVISION
     assert r['n']==42 and r['test_tasks_evaluated']==0 and len(r['results'])==42
     assert len({x['task_id'] for x in r['results']})==42
+    assert plan['scope']=='original_full_dev42' and plan['split']=='dev'
+    assert len(plan['cases'])==42
+    assert [x['task_id'] for x in r['results']]==[c['public']['task_id'] for c in plan['cases']]
+    assert r['success_count']==sum(x['success'] for x in r['results'])
+    for i,(result,case) in enumerate(zip(r['results'],plan['cases']),1):
+        directory=path.parent/('case_%02d'%i)
+        assert result==read(directory/'result.json')
+        assert result['run_id']==case['run_id']
+        assert result['raw_sha256']==sha(directory/'raw.json')
     assert not any(x['error'] or x['inflight'] or x['budget'].get('unknown_usage_calls') or
         x.get('stop_reasons',[]) or (x.get('provider_failures') and not x.get('known_output_length_quality_failure'))
         for x in r['results'])
