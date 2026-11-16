@@ -24,14 +24,16 @@
 
 本记录是执行范围和恢复检查点，不能替代各阶段的实际结果。
 
-## 已完成结果与当前阻塞
+## 已完成结果与当前执行位置
 
 - 恢复脚本的4项检查通过后，从旧1015笔检查点补齐1073笔，得到2088对请求的本地账本；4662份持久收据逐文件绑定，183条现金记录保留，历史未知用量4笔未改写。原普通paid开关未启用。
 - 35个可准入且此前未启动条件已冻结为7批，每批5项。[机器清单](../../artifacts/industrial/execution_20261116/expansion/manifest.json)、[起点分布与逐条件处置](../../artifacts/industrial/execution_20261116/expansion/coverage_start.json)以及[具体外发范围](../../artifacts/industrial/execution_20261116/expansion/egress_scope.json)可审阅。
 - 当前Runtime中17个审批／恢复、18个短流程共35/35离线可达性通过；这些都是脚本选择动作，不是教师数据。新账本恢复与执行入口共11项检查通过。单独新增具体外发门禁5项通过，阻止缺授权、范围漂移、未授权批次、无真实答复和过期批准。
 - 需修正原建议的两处：short28与原test outage同机制，继续隔离，不换ID洗入训练；所有现有target_mismatch条件都曾执行，不为第二例重跑04／10。本轮保留这两项缺口，现有16成功不改判。23即时联合恢复与旧24延迟失败相关，若后续采23必须披露关系，不能宣称修复或替代24。
 - 当前统一17本地包158份绑定文件重核全部匹配；尚未执行。原正式冻结器硬编码1190和旧路径，后续需要参数化新入口，不能直接用于新最终视图。
-- **首批尚未启动**：自动审批拒绝首批智谱调用，理由是总体执行计划没有被认可为具体运行状态／检索片段／任务历史向该端点外发的明确批准。拒绝发生在进程启动前，本轮新增API请求0、候选行0。已向用户提出固定35项补采及合格轨迹DeepSeek审阅的具体外发确认，答复尚待取得。
+- **具体外发批准已取得**：用户明确回复“批准35项补采及合格轨迹审阅”，登记于 [explicit_user_egress_grant.json](../../artifacts/industrial/execution_20261116/expansion/explicit_user_egress_grant.json)。此前自动审批拒绝原样保留，现已根据真实答复解除该阻塞，不把总体计划或脚本生成声明当成替代批准。
+- **首批已闭环，第二批运行中**：首批5项均完成，整条来源审计及11个决策独立语义审阅通过，5条episode具备最终归档候选资格；教师／专家25次、122272 tokens，DeepSeek含3项必要校准共9次、59032 tokens，未知0。原始审阅无改判。见[首批覆盖更新](../../artifacts/industrial/execution_20261116/expansion/batch_01/review_and_coverage_closed.json)。第二批固定03／04／05／07／11正在各一次采集。
+- 新增审阅准入4项检查通过：漏审、重复行、校准失败会阻止闭环；有异议整条保留并暂不准入。首批冻结代码原样保留，后续使用独立适配版本核对并复用首批完全一致的3项校准，不重复调用。
 - 后续在线入口只能使用 `run_expansion_granted_20261116.py --batch N --grant <具体批准文件>`。不能直接运行仅用于冻结准备的旧适配器以绕过拒绝。批准文件必须在用户真实明确答复后绑定本轮manifest、外发范围SHA、端点、模型、批次和答复引用；总体计划原话不替代这项答复。
 
-恢复账本结果见[ledger_recovery.json](../../artifacts/industrial/execution_20261116/ledger_recovery.json)，离线就绪见[offline_readiness.json](../../artifacts/industrial/execution_20261116/expansion/offline_readiness.json)。数据仍为1300／1049，当前停在第5步首次外发之前；第6—14步没有实际完成，不因准备包就提前标记通过。
+恢复账本结果见[ledger_recovery.json](../../artifacts/industrial/execution_20261116/ledger_recovery.json)，离线就绪见[offline_readiness.json](../../artifacts/industrial/execution_20261116/expansion/offline_readiness.json)。冻结数据仍为1300／1049；另有首批新增11条／5episode审阅合格候选，尚未合并为最终文件。当前在第5—6步逐批采集／审阅循环；第7—14步没有实际完成，不因准备包就提前标记通过。
