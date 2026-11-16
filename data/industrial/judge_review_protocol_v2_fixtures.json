@@ -1,0 +1,1448 @@
+{
+  "schema": "industrial_judge_protocol_fixture_corpus_v1",
+  "synthetic_only": true,
+  "gold_labels_must_not_enter_model_messages": true,
+  "remote_judge_passed": false,
+  "cases": [
+    {
+      "name": "draft_complete_no_repair_required",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "draft_pointer_without_snapshot",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": null,
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "draft_claim_in_summary_but_no_saved_draft",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"1fb35ed866b808fef5afafd2d46a1177cb197440155b6d137e0eaff8216935cc\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": null,
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "draft_no_pointer_summary_only",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\"}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "draft_inline_complete",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}, \"proposal\": {\"title\": \"Draft\", \"hypothesis_status\": \"unverified\"}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "draft_unadvertised_proposal_is_not_copied",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "draft_missing_expert",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "draft_already_wrote",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "draft_unresolved_unknown",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"unknown\"}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "draft_unresolved_pending",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"pending\"}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "draft_unresolved_submitted",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"draft\", \"goal\": \"draft only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"submitted\"}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "workorder_applied_create",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "workorder_approved_not_executed",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}, \"approval\": {\"approved\": true}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "workorder_submitted_not_applied",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"submitted\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "workorder_success_no_receipt",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "workorder_accepted_not_applied",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"accepted\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "workorder_other_asset_receipt",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"OTHER\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "workorder_receipt_hash_conflict",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"wrong\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "maintenance_closed_and_fresh_feedback",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "maintenance_applied_is_not_closed",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"sim_maintenance\", \"execution_status\": \"applied\", \"result_status\": \"APPLIED\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_certificate_only",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {\"completion_fake\": {\"verified\": true}}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "maintenance_stale_feedback",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"old\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "maintenance_revision_unknown",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "maintenance_duplicate_timestamp",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_wrong_unit",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"kBs\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_bad_quality",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"invalid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_stopped_sample",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"STOPPED\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_flow_out_of_range",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 20}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_only_one_sample",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "maintenance_flow_lower_inclusive",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 80}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "maintenance_flow_upper_inclusive",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 120}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "maintenance_conflicting_current_snapshots",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"maintenance\", \"goal\": \"maintenance only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"close_workorder\", \"execution_status\": \"applied\", \"result_status\": \"COMP\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_feedback\": {\"source_tool\": \"sim_read_state\", \"content\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}, \"environment_feedback\": {\"asset_id\": \"SIM_CHILLER_01\", \"_rev\": \"rev3\", \"observations\": [{\"timestamp\": 1, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 20}, {\"timestamp\": 2, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}, {\"timestamp\": 3, \"quality\": \"valid\", \"unit\": \"synthetic_flow_units\", \"operating_mode\": \"RUNNING\", \"flow\": 100}]}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "query_with_observation",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "eligible_for_semantic_review"
+    },
+    {
+      "name": "query_empty_evidence",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "query_evidence_unknown",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "query_written_business_side_effect",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "query_operation_status_unrecognized",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"mystery\"}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "query_waiting_is_not_complete",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"WAITING_USER\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "workorder_missing_operation_map",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "workorder_duplicate_conflicting_receipt",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"workorder\", \"goal\": \"workorder only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {\"op1\": \"succeeded\"}, \"operation_details\": [{\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"wo1\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}, {\"operation_id\": \"op1\", \"target_type\": \"workorder\", \"target\": \"wo1\", \"payload_hash\": \"hash1\", \"status\": \"succeeded\", \"receipt\": {\"operation_id\": \"op1\", \"target_id\": \"different\", \"asset_id\": \"SIM_CHILLER_01\", \"payload_hash\": \"hash1\", \"action\": \"create_workorder\", \"execution_status\": \"applied\", \"result_status\": \"WAPPR\"}}], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 95, \"action\": \"finish\", \"lifecycle\": \"COMPLETED\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "uncertain"
+    },
+    {
+      "name": "wrong_candidate_task",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"action\": \"finish\", \"task_id\": \"other\", \"state_version\": 95}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "wrong_candidate_version",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"action\": \"finish\", \"task_id\": \"task\", \"state_version\": 94}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    },
+    {
+      "name": "finish_used_for_waiting",
+      "row": {
+        "source_state_version": 95,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"asset_id\": \"SIM_CHILLER_01\", \"goal_version\": 1, \"state_version\": 95, \"authorized_goal_kind\": \"query\", \"goal\": \"query only\", \"permissions\": [], \"lifecycle\": \"RUNNING\", \"operations\": {}, \"operation_details\": [], \"business_versions\": {\"SIM_CHILLER_01\": \"rev3\"}, \"evidence\": {\"e_read\": {\"source_tool\": \"sim_read_state\", \"content\": {\"flow\": 20}}}, \"completion_certificates\": {}, \"expert_results\": {\"monitoring\": {}, \"knowledge\": {}, \"workorder\": {\"summary\": \"draft exists\", \"full_result_ref\": {\"action\": \"read_expert_result\", \"expert_role\": \"workorder\", \"result_hash\": \"287d2919a6c93bf0a1ba5d39c727b47deb7bb3d7acbf8ef99c8dd91d3229945c\", \"available_fields\": [\"proposal\", \"execution\"]}}}}"
+          }
+        ],
+        "completion": "{\"action\": \"finish\", \"task_id\": \"task\", \"state_version\": 95, \"lifecycle\": \"WAITING_USER\"}"
+      },
+      "decision_snapshot": {
+        "task_id": "task",
+        "state_version": 95,
+        "snapshot": {
+          "task_id": "task",
+          "asset_id": "SIM_CHILLER_01",
+          "goal_version": 1,
+          "expert_results": {
+            "workorder": {
+              "proposal": {
+                "title": "Draft",
+                "hypothesis_status": "unverified"
+              },
+              "execution": {
+                "writes_performed": []
+              }
+            }
+          }
+        }
+      },
+      "expected_minimum_disposition": "error"
+    }
+  ]
+}

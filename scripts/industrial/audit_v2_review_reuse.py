@@ -1,0 +1,32 @@
+"""Read-only evidence inventory: no paid calls, source rewriting, or acceptance."""
+import base64,hashlib,importlib,json,sqlite3
+from pathlib import Path
+R=Path(__file__).resolve().parents[2];A=R/'artifacts/industrial';C=A/'shared_teacher_v4_filtered_candidate_v2_20261109';B=A/'candidate_v2_reuse_acceptance_20261109';M=A/'candidate_v2_row873_material_v4_20261109';read=lambda p:json.loads(p.read_text());digest=lambda x:hashlib.sha256(x).hexdigest()
+from industrial_agent.contract_probe import sha
+raw=(C/'sft_data/train.jsonl').read_bytes();orig=(A/'shared_teacher_v4_20261105/sft_data/train.jsonl').read_bytes();rows=raw.splitlines();source=orig.splitlines();assert digest(raw)=='f2204fb48499250980cea6bd3d9b0d67a4fa0791da8a5826714c7112a2e0e0da' and digest(orig)=='42985cf57f680b6542d57fd890aa28d7a2ccf2bff35905445ffae9db049ea41b'
+m=read(M/'stratified_reconciliation.json');cfg=read(Path('/opt/data/private/industrial-persistent/api_spending_control.json'));response_files={p.name.removesuffix('_response.json'):p for p in A.glob('*/*/*_response.json')};legacy_index={x['path']:x['sha256'] for x in read(A/'v4_audit_20261105/semantic_adjudication_v1_20261105/reviewed_source_reports.json')}
+modules={'judge_candidate_v4_sampling':'judge_candidate_v4_sampling','judge_candidate_remaining3':'judge_candidate_remaining3','judge_row1072_16k_probe':'judge_row1072_16k_probe','judge_approval_focus_v2_row1200':'judge_approval_focus_v2_campaign','judge_delegate_v2_row1171':'judge_delegate_v2_campaign','judge_delegate_80k_row984':'judge_delegate_80k_row984','judge_delegate_material_v4_sample':'judge_delegate_material_v4_campaign','judge_stage':'judge_stages'}
+output=[]
+for item in m['rows']:
+ try:
+  idx=item['candidate_row'];src=item['source_row'];row=json.loads(rows[idx]);assert rows[idx]==source[src] and row['sample_hash']==item['sample_hash'];s=json.loads(row['messages'][-1]['content']);action=json.loads(row['completion']);trace=Path(row['source_trace']);tl=[json.loads(x) for x in trace.read_text().splitlines()];hits=[i for i,x in enumerate(tl) if x.get('messages')==row['messages'] and any(y.get('action')==action for y in tl[i+1:i+4])];assert len(hits)==1
+  entry={'candidate_row':idx,'parent_row':item['parent_row'],'source_row':src,'group':item['group'],'action':action['action'],'sample_hash':row['sample_hash'],'source_trace_sha256':digest(trace.read_bytes()),'actor_input_line_1based':hits[0]+1,'original_row_and_trace_match':True,'versions':[],'limitations':[],'problems':[]}
+  for z in item.get('legacy_evidence',[]):
+   p=R/z['path'];b=p.read_bytes();assert digest(b)==z['sha256']==legacy_index[z['path']];d=json.loads(b);j=d['judgment'];issues=[q for q in j.get('issues',[]) if q.get('row')==src];assert d['status']=='reviewed' and src in d['rows'] and src in j['reviewed_rows'] and not issues and d['data_sha256']==digest(orig)
+   entry['versions'].append({'kind':'historical_group_judge','artifact':z['path'],'sha256':z['sha256'],'row_no_flag':True,'report_usage_present':bool(d.get('usage')),'scope':'historical grouped review, not v4 and not an independent raw-response/settlement proof'});entry['limitations'].append('historical report alone does not provide independently verified original response bytes and financial settlement')
+  e=item.get('newer_evidence') or item.get('new_review')
+  if e:
+   rid=e['reservation_id'];p=response_files[rid];saved=read(p);body=base64.b64decode(saved['original_response_body_b64']);assert digest(body)==saved['raw_response_sha256'] and json.loads(body)==saved['data'];plan=read(p.parent/'plan.json');case=next(c for c in plan['cases'] if c['case_id']==saved['case_id']);settled_path=Path(cfg['receipt_directory'])/(rid+'_settled.json');settled=read(settled_path);data=saved['data'];assert saved['wire_body_sha256']==case['body_sha256']==sha(case['body']) and saved['actual_request_url']==case['endpoint'] and data['model']==case['body']['model']=='deepseek-flash' and data['choices'][0]['finish_reason']=='stop' and settled['http_status']==200 and settled['halt_reason'] is None and settled['cash_usage']['usage_based_peak_upper_micro_cny'] is not None
+   kind=case['validation']['kind'];validate=importlib.import_module('industrial_agent.'+modules[kind]).validate_response;value=validate(case,data['choices'][0]['message']);value=value if isinstance(value,dict) else json.loads(data['choices'][0]['message']['content']);assert value['verdict']=='acceptable' and value['row']==item['parent_row'] if kind!='judge_delegate_material_v4_sample' else value['verdict']=='acceptable' and value['row']==idx
+   pp=case['validation'].get('packet');payload=json.loads(case['body']['messages'][1]['content']);pp=pp or (payload if 'original_actor_visible_state' in payload else None)
+   if pp is not None:assert pp['candidate_action']==action and pp['original_actor_visible_state']==s
+   elif kind=='judge_stage':
+    sv=case['validation']['source'];sp=Path(sv['path']);assert digest(sp.read_bytes())==sv['sha256'] and sv['sample_hash']==row['sample_hash']
+   else:raise ValueError('cannot bind review packet to original state')
+   refs=value.get('evidence_refs',[]);expanded={k for k in s.get('evidence',{})};ops={'operation:'+k for k in s.get('operations',{})};assert set(refs)<=(expanded|ops|{'visible_state'})
+   entry['versions'].append({'kind':kind,'reservation_id':rid,'raw_response_sha256':saved['raw_response_sha256'],'settlement_sha256':digest(settled_path.read_bytes()),'judge_verdict':value['verdict'],'refs':refs,'original_protocol_validated':True,'business_scope':'one actor-visible coordinator decision'})
+  entry['assessment']='legacy_report_limited_evidence' if not e else 'individual_protocol_validated_needs_action_risk_source_review'
+ except Exception as e:
+  entry={'candidate_row':item['candidate_row'],'parent_row':item['parent_row'],'source_row':item['source_row'],'group':item['group'],'assessment':'unresolved_audit_failure','problems':[type(e).__name__+': '+str(e)[:220]]}
+ output.append(entry)
+out={'candidate_sha256':digest(raw),'original_sha256':digest(orig),'rows':output,'counts':{k:sum(x['assessment']==k for x in output) for k in sorted({x['assessment'] for x in output})},'review_scope':'read-only provenance, protocol and settlement inventory; not semantic acceptance','calls':0,'candidate_accepted':False};(B/'inventory.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print(json.dumps(out['counts']))

@@ -1,0 +1,70 @@
+# 待实现训练入口的设计示例；所有 REQUIRED_* 必须在P00/P10填入真实固定值。
+# 非现有项目可直接运行的训练配置；--mode smoke 应切换为单rank并隔离输出。
+profile: h2_qwen3_8b_qlora_sft
+budget_profile: controlled_budget_20261105.yaml
+hardware:
+  expected_gpu_count: 2
+  expected_gpu_class: RTX_3090_24GB_each
+  planned_host_memory_gb: 64
+  planned_cpu_cores: 32
+  verify_actual_cgroup_and_topology: true
+execution:
+  mode: ddp
+  world_size: 2
+  model_placement: single_gpu_per_local_rank
+  device_map_auto_for_training: false
+  independent_train_environment: true
+  stop_unrelated_services_on_allocated_gpus: true
+model:
+  repo: Qwen/Qwen3-8B
+  revision: REQUIRED_PIN_AT_P00
+  tokenizer_revision: REQUIRED_PIN_AT_P00
+  enable_thinking: false
+  freeze_template_and_thinking_mode_for_comparisons: true
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: bfloat16
+  fallback_fp16_requires_gradient_scaling_validation: true
+lora:
+  rank: 16
+  alpha: 32
+  target_modules: all-linear
+  dropout: 0.0
+  trainable_parameters: adapters_only
+data:
+  train_manifest: REQUIRED_TRAIN_MANIFEST
+  dev_manifest: REQUIRED_DEV_MANIFEST
+  visible_state_renderer: REQUIRED_RENDERER_VERSION
+  hidden_labels_in_input: false
+  prompt_labels_ignore_index: -100
+training:
+  total_sequence_tokens_initial: 8192
+  total_sequence_tokens_target: 16384
+  completion_reserve_tokens: 1024
+  overflow_policy: report_and_expand_or_reconfigure_without_silent_truncation
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  effective_global_decision_batch_size: 16
+  gradient_checkpointing: true
+  gradient_checkpointing_use_reentrant: false
+  use_cache: false
+  optimizer: adamw_torch
+  learning_rate_initial: 0.00005
+  epochs_development_candidates: [1, 2, 3]
+  ddp_find_unused_parameters: false
+  dataloader_workers_per_rank_initial: 0
+  dataloader_workers_total_target_max: 4
+smoke:
+  override_world_size: 1
+  override_execution_mode: single_gpu
+  optimization_steps_min: 20
+  optimization_steps_max: 50
+  check_planned_long_sequence: true
+  separate_artifact_namespace: true
+checkpoint:
+  output_dir: artifacts/industrial/{run_id}/sft_8b
+  save_optimizer_scheduler_rng_data_position: true
+  require_save_reload_and_rank_consistency_check: true
+  freeze_base_quantization_tokenizer_versions: true

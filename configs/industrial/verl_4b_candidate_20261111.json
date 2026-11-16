@@ -1,0 +1,24 @@
+{
+  "experiment_id": "verl_qwen3_4b_candidate_20261111",
+  "status": "candidate_not_accepted",
+  "route": "verl",
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "3101254bbe4169895668a0e7653c3fd1f313576e",
+  "model_path": "/opt/data/private/industrial-models/Qwen3-4B",
+  "data_path": "artifacts/industrial/workorder_intent_candidate_v3_20261110/sft_data/train.jsonl",
+  "data_sha256": "7c574269f60caf766c7d27f39fa9e17ad8489bb0684d4e351be95cdc3b13f37c",
+  "context": 49152,
+  "formal_sft_started": false,
+  "pending": [
+    "4B resumed step2 numerical tolerance failed; investigate and resolve",
+    "data control-boundary acceptance",
+    "formal 4B dispatcher and experiment acceptance",
+    "whole-task budget and current protocol base dev"
+  ],
+  "verified": [
+    "official model weight hashes and persistent copy",
+    "1170-row tokenizer, mask and no-truncation audit",
+    "49K two-step synthetic capacity diagnostic",
+    "step1/step2 checkpoint persistent SHA readback"
+  ]
+}

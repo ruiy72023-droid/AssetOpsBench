@@ -1,0 +1,53 @@
+# 已选路线A的设计契约；不是跨库事务协调器。
+profile: route_a_sqlite_couchdb
+storage:
+  task_authority: sqlite
+  business_authority: couchdb
+  distributed_transaction: false
+  sqlite_schema_example: route_a_schema.example.sql
+  sqlite_journal_and_sync_policy: validate_against_actual_persistent_filesystem
+  foreign_keys_required: true
+local_transactions:
+  prepare: [operation, outbox, reconciling_business_view, event, snapshot]
+  acknowledge: [operation, outbox, verified_business_view, event, snapshot]
+  http_inside_sqlite_transaction: false
+business_adapter:
+  deterministic_target_id_for_create: required
+  operation_id_payload_hash_with_effect_in_same_atomic_document: required
+  compare_and_swap_revision: required
+  existing_receipt_lookup_before_new_effect: true
+  separate_dedup_document_is_not_atomic_with_effect: true
+  multi_object_workflow: stable_child_operations_and_checkpointed_dependencies
+  unsupported_native_write: explicit_project_adapter_or_fail_closed
+writer:
+  initial_mode: single_gateway_writer
+  serialize_same_asset_or_workorder: true
+  prove_previous_writer_stopped_or_use_validated_fencing: true
+  lease_expiry_alone_proves_no_inflight_request: false
+  http_transport_automatic_write_retries: 0
+reconciliation:
+  scan_unresolved_before_related_writes_on_start: true
+  query_by: [stable_target_id, source_operation_id, payload_hash]
+  read_endpoint: configured_authoritative_business_endpoint
+  not_found_alone_means_failed: false
+  accepted_means_succeeded: false
+  submitted_means_applied: false
+  unknown_or_unavailable: preserve_unknown_and_write_barrier
+  background_schedule_same_for_experiment_groups: true
+  tag_automatic_reconciliation_separately_from_model_decisions: true
+projection:
+  statuses: [fresh, stale, reconciling, unavailable]
+  preserve_source_revision_and_verification_time: true
+  fresh_is_as_of_last_verification_not_permanent_truth: true
+  write_preflight: reread_business_and_validate_current_approval
+  preflight_is_followed_by_business_cas: true
+  stale_cache_or_changes_feed_never_skips_preflight: true
+barrier:
+  scope: affected_asset_workorder_and_dependencies
+  allow_read_verification_wait_handoff: true
+  allow_unrelated_tasks: true
+  prepared_operation_does_not_block_own_first_attempt: true
+  cancellation_after_submission_requires_outcome_reconciliation: true
+budgets:
+  inherit: controlled_budget_20261105.yaml
+  unknown_is_not_permission_to_repeat_side_effect: true

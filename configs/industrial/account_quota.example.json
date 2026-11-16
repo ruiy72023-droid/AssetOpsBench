@@ -1,0 +1,21 @@
+{
+  "schema": "industrial_account_quota_v1",
+  "source": "user_confirmation",
+  "confirmation": "REQUIRED: confirm actual quota and overage settings for this key/provider",
+  "binding": "REQUIRED: account_quota.credential_binding(); key/profile changes invalidate it",
+  "windows": {
+    "five_hour": {"mode": "limited", "limit_points": null, "start_unix": null, "end_unix": null, "window_id": null, "baseline_reference": null},
+    "weekly": {"mode": "limited", "limit_points": null, "start_unix": null, "end_unix": null, "window_id": null, "baseline_reference": null}
+  },
+  "overage": {"enabled": false, "max_extra_cny": null, "source": "REQUIRED: confirm actual backend setting; this file does not change it"},
+  "point_coefficients": {},
+  "point_coefficients_source": null,
+  "notes": [
+    "Template deliberately blocks until filled; zero is not unlimited.",
+    "Unlimited windows use mode=unlimited and limit_points=null explicitly.",
+    "Limited windows are new conservative local allowances from a documented baseline, not inferred platform balances.",
+    "Limited mode requires per-model input/cached_input/output points per 10000 tokens.",
+    "No auto-refill or accounting reset; keep original ledger and receipts.",
+    "A non-null RMB overage cap blocks until cash pricing/usage contract is implemented and verified."
+  ]
+}

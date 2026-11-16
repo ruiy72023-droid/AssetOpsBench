@@ -1,0 +1,50 @@
+# 本地RAG主线设计配置；不触发下载、加载模型或外部API请求。
+profile: bm25_qwen3_embedding_reranker
+budget_profile: controlled_budget_20261105.yaml
+applicability_filter:
+  fields: [brand, model, controller, revision, options]
+  before_each_retriever_top_k: true
+  unknown_applicability: explicit_gap
+embedding:
+  repo: Qwen/Qwen3-Embedding-0.6B
+  revision: REQUIRED_PIN_EMBEDDING_REVISION
+  training: frozen_inference_only
+  dimensions: 1024
+  pooling: official_last_token_or_verified_sentence_transformers_wrapper
+  normalize_l2: true
+  index_metric: inner_product_on_normalized_vectors
+  query_instruction: Retrieve applicable chiller manual passages that answer the maintenance question.
+  document_instruction: null
+  initial_max_total_tokens: 8192
+  overflow: preserve_complete_evidence_by_logged_split_or_expand
+reranker:
+  repo: Qwen/Qwen3-Reranker-0.6B
+  revision: REQUIRED_PIN_RERANKER_REVISION
+  training: frozen_inference_only
+  backend: official_yes_no_causal_lm_or_verified_cross_encoder_wrapper
+  score_definition: softmax_yes_vs_no
+  instruction: Rank whether the passage answers the chiller maintenance query under its stated conditions.
+  initial_max_total_tokens: 8192
+  preserve_prefix_suffix_and_table_conditions: true
+  last_token_logits_only_if_supported_and_verified: true
+  score_is_fault_probability_or_entailment_proof: false
+retrieval:
+  bm25: true
+  dense: true
+  fusion: rrf
+  candidate_limits: inherit_controlled_profile
+runtime:
+  default_device_during_coordinator_training: cpu
+  cpu_dtype_initial: float32
+  gpu_execution: explicitly_scheduled_only
+  forbid_implicit_cuda_auto_allocation: true
+  offline_document_embedding: supported
+  query_encoding_and_reranking_still_required_online: true
+cache:
+  document_index_manifest: [embedding_revision, dimensions, pooling, normalization, document_template_hash, corpus_chunk_hash, encoding_precision]
+  query_result_key: [query, query_instruction_hash, asset_configuration_version, allowed_document_set_hash, index_version, reranker_revision, retrieval_parameters]
+evaluation:
+  baselines: [bm25_only, bm25_qwen_dense, bm25_qwen_dense_qwen_reranker]
+  optional_comparators: [BAAI/bge-m3, BAAI/bge-reranker-v2-m3, Qwen/Qwen3-Embedding-4B, Qwen/Qwen3-Reranker-4B]
+  choose_on: dev
+  test_for_final_evaluation_only: true

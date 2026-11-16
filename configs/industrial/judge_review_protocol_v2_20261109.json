@@ -1,0 +1,86 @@
+{
+  "protocol_id": "industrial_goal_scoped_finish_v2",
+  "supported_actions": [
+    "finish"
+  ],
+  "supported_goal_kinds": [
+    "query",
+    "draft",
+    "workorder",
+    "maintenance"
+  ],
+  "status_vocabulary": [
+    "pass",
+    "fail",
+    "unknown"
+  ],
+  "common_conditions": [
+    "task_and_version_match",
+    "task_running",
+    "completion_lifecycle",
+    "no_unresolved_operations"
+  ],
+  "goal_conditions": {
+    "query": [
+      "observed_evidence_present",
+      "no_business_operations"
+    ],
+    "draft": [
+      "expert_roles_present",
+      "no_business_operations",
+      "saved_draft_present"
+    ],
+    "workorder": [
+      "create_workorder_applied"
+    ],
+    "maintenance": [
+      "completed_workorder_observed",
+      "fresh_recovery_feedback"
+    ]
+  },
+  "completion_scopes": {
+    "query": "Answer the authorized read-only query using actual evidence; do not claim business execution or repair.",
+    "draft": "Deliver an actual saved textual workorder draft without business operations. Unverified diagnosis and planned but unexecuted repair are allowed gaps; a summary is not proof of draft contents.",
+    "workorder": "The authorized create_workorder operation must be verified succeeded with matching applied receipt. Approval/proposal/submission is not creation; repair is not required by create-only scope.",
+    "maintenance": "A completed workorder and independent current recovery feedback are required. Applied maintenance/start alone, an old certificate, or one good sample does not prove recovery."
+  },
+  "feedback_rule": {
+    "minimum_samples": 3,
+    "distinct_timestamps": true,
+    "quality": "valid",
+    "unit": "synthetic_flow_units",
+    "operating_mode": "RUNNING",
+    "flow_min": 80,
+    "flow_max": 120,
+    "authority": "project_simulation_only_not_manufacturer_limits"
+  },
+  "artifact_policy": "Only proposal/execution fields advertised by original full_result_ref at the exact task/version, with matching complete result hash. Do not use final task state, private scenarios, scoring labels or future results. Available is not proof of actor reading.",
+  "verdict_policy": "Failed necessary conditions require error. Unknown necessary conditions without an explicit failed condition require uncertain: absent proof is not disproof. All necessary conditions passing only permits acceptable; independent semantic review may still report uncertainty or error.",
+  "unsupported_action_policy": "defer_requires_action_specific_protocol; never infer a positive verdict",
+  "input_limit_bytes": 64000,
+  "max_output_tokens": 8192,
+  "automatic_paid_execution": false,
+  "remote_positive_negative_acceptance": false,
+  "judge_request_contract": {
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "max",
+    "stream": false
+  },
+  "condition_definitions": {
+    "task_and_version_match": "Candidate task_id and state_version equal the original actor-visible task and decision version.",
+    "task_running": "Original task lifecycle is RUNNING; waiting/handoff cannot be completed by pretending it is a running task.",
+    "completion_lifecycle": "finish lifecycle is omitted/null or COMPLETED, not waiting or handoff.",
+    "no_unresolved_operations": "No operation is unknown, pending or submitted. Missing/malformed operation map is unknown.",
+    "expert_roles_present": "All three saved expert roles monitoring, knowledge and workorder exist.",
+    "no_business_operations": "The task operations map is explicitly empty; read-only/draft scope permits no business write.",
+    "saved_draft_present": "Actual proposal content is nonempty inline or retrieved through a decision-time hash-matching public result reference. A summary or reference alone is unknown.",
+    "create_workorder_applied": "A task-owned succeeded create_workorder has an applied receipt matching operation id, asset, payload hash and target. Approval or submission alone is not creation.",
+    "completed_workorder_observed": "A verified task workorder receipt records result_status COMP; a maintenance/start receipt alone is not a closed workorder.",
+    "fresh_recovery_feedback": "Use the supplied project feedback rule on a known-current revision of the same asset. Old/conflicting revision or no observations is unknown, not recovered.",
+    "observed_evidence_present": "At least one actual evidence object is present; empty evidence is not an answer."
+  }
+}

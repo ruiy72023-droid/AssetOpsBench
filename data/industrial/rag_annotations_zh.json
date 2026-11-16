@@ -1,0 +1,234 @@
+[
+  {
+    "id": "daikin08_6.1.1",
+    "source_content_hash": "475c3c576c335fe604c1ee066664417a94c9728da63e857d6355d628c4baf733",
+    "summary_zh": "启用灵活电流限制后，控制器输入越出手册允许范围会使该功能不可用；核对输入信号、接线屏蔽及控制器输出，信号恢复后自动清除。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.2",
+    "source_content_hash": "c47e766ad037ab7a5df5fd33ae32290d2c0ae78cbb90937b53d3e9ec22288034",
+    "summary_zh": "启用需求限制后，输入越界会使需求限制功能不可用；核对输入信号、接线屏蔽及控制器输出，信号恢复后自动清除。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.3",
+    "source_content_hash": "fed6b7c859549deead36d8f2baeee1df6542cbea447a68db6aa359bdcf470bfe",
+    "summary_zh": "启用设定点重置后，出水温度重置信号越界会使该功能不可用；核对信号、接线屏蔽及控制器输出。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.4",
+    "source_content_hash": "f43619bab17b71d70a5d85db371d81dcf7bdf70f8a07d84bc4d964befeb5a1ad",
+    "summary_zh": "仅水冷机组：1号冷凝器泵启动后，流量开关未在再循环时间内闭合。候选检查包括泵接线与保护装置、水路阻塞、流量开关连接及校准。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.5",
+    "source_content_hash": "4f4fae33f2b2457771ea842126c216c1e5f1a2251c30a519851d22d59093d9e5",
+    "summary_zh": "仅水冷机组：标题指2号冷凝器泵，泵启动后流量开关未及时闭合；检查项涉及泵电气保护、水路和流量开关。正文多次写1号泵，与标题不一致，需核对原文和具体泵号。",
+    "source_quality_flags": [
+      "title_pump_2_body_pump_1_conflict"
+    ],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.6",
+    "source_content_hash": "ebe623317b9228c22509fbcbe5c0c89da30384c01656867ee5ab8c641a9dfd9f",
+    "summary_zh": "电能表通信异常；依据组件数据表检查供电、接线极性、Modbus配置及模块状态，通信恢复后自动清除。原文波特率单位需另行确认。",
+    "source_quality_flags": [
+      "source_baud_rate_unit_requires_component_datasheet"
+    ],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.7",
+    "source_content_hash": "1d287ddf69c739feaf3a7e376bddbcef33c6524271fd9f4d7e114fdba92f5725",
+    "summary_zh": "1号蒸发器泵启动后流量开关未及时闭合；检查泵接线、断路器或熔断器、启动器与控制器连接、水路阻塞及流量开关。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.8",
+    "source_content_hash": "3b2a259975bf7f425f2bf56beed3892154387727cdb2ed4aa50544c6a198006f",
+    "summary_zh": "2号蒸发器泵启动后流量开关未及时闭合；检查该泵的接线与保护装置、水路阻塞、流量开关连接及校准。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.9",
+    "source_content_hash": "85feac3ed61b8997a6fef3748586bede3dd11198494ea5de5ced6756a7d716d5",
+    "summary_zh": "外部故障输入配置为事件时，关联设备使数字输入持续断开会记录外部事件；检查外部事件原因及其对机组运行的影响，问题解除后自动清除。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.1.10",
+    "source_content_hash": "85975e809599564787e4b6cc10a653b883ce04e92a2021c1ec3fa7cccdf9fd2e",
+    "summary_zh": "快速恢复模块通信异常；检查模块供电与连接器、地址和LED状态，并按原文条件判断模块是否需要更换。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.2.1",
+    "source_content_hash": "6b84e62aa13a31281c625bf3a5e277530d5f8ec64820cf7ed845cd210a0e7525",
+    "summary_zh": "冷凝器进水温度传感器输入电阻异常可导致正常停机；候选检查涉及传感器损坏、短路、开路、接触受潮、连接器和接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.2.2",
+    "source_content_hash": "ca5a893b1bf9016021b761c82defedb8f62c4a96012e0f080bb306c5d6736669",
+    "summary_zh": "冷凝器出水温度传感器输入电阻异常可导致正常停机；核对传感器及允许电阻范围、短路、开路和电气连接。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.2.3",
+    "source_content_hash": "b9653fd417bee50d28c05119ccceaf96f382d5cea681bd0eb9d51f4f26e6b108",
+    "summary_zh": "蒸发器进水温度传感器输入电阻异常可导致正常停机；核对传感器完整性、短路或开路、接触受潮、连接器与接线。该页复位表仅列本地HMI和网络。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.2.4",
+    "source_content_hash": "a7cb3e7d3c7d484648785ce048802ec118952bd2e5f5122380fce808387246b0",
+    "summary_zh": "进出水温倒置且满足手册运行时间及温差判据时停机；核对传感器接线与偏移、进出水管接反和泵流向。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.1",
+    "source_content_hash": "89c18e354537344dd4a14702a5fb10f88846ec0496d38418eed40a21092d59da",
+    "summary_zh": "冷凝器水温低于保护限值会快速停机并启动泵循环；检查流量、温度测量校准及与乙二醇比例相关的冻结设定。原文部分原因写蒸发器，设备侧向需核对。",
+    "source_quality_flags": [
+      "condenser_title_evaporator_body_inconsistency"
+    ],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.2",
+    "source_content_hash": "04a417170b9a67e1edfa5307b921e21bdccdf346e4fc39c1c16f8a9e79039e60",
+    "summary_zh": "冷凝器持续失流或流量过低会触发快速停机以防机械高压跳机；检查水路阻塞、流量开关校准及接线、泵叶轮与保护装置和滤网。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.3",
+    "source_content_hash": "ac3ed149b728ea071c3354c3620da9020396dfefe9db58b16808dfeeb17d6e7e",
+    "summary_zh": "急停按钮触发后机组立即停机；复位急停前必须确认有害条件已经解除，再按原文处理按钮及报警复位。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.4",
+    "source_content_hash": "912bf2620ba384fcadd0fcd4dff272c6b6be320988aea0cf483055968fd410e6",
+    "summary_zh": "蒸发器持续失流或流量过低会触发快速停机以防冻结；检查水路阻塞、流量开关校准及接线、泵叶轮、保护装置和滤网。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.5",
+    "source_content_hash": "709291b1468e399631cb8dffd6d087b363a6c41db732a4fa5765377edcc8a0ea",
+    "summary_zh": "蒸发器出水温度传感器输入电阻异常可导致正常停机；检查传感器完整性、短路或开路、接触受潮、连接器及接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.6",
+    "source_content_hash": "b0fcba7765324cb8c8f593c3542ef08e55ef4f98c44e56eda1acc7acb9468977",
+    "summary_zh": "蒸发器水温过低会快速停机并启动泵循环；检查流量、入口水温、流量开关、温度传感器校准及冻结设定，并检查换热器是否受损。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.7",
+    "source_content_hash": "42f385403e7fca96ca58f7c046d82e569672b8e124e16eb337004cb20994e5a0",
+    "summary_zh": "外部故障输入配置为报警时，关联设备使输入持续断开会正常停机；核查外部事件或报警原因及控制器与外部设备之间的接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.3.8",
+    "source_content_hash": "48dc395d58faff6b258a831288a82b487cd74d0dba7acf4eb5cdc0a22dc9675c",
+    "summary_zh": "外部检漏器检测到制冷剂浓度超限会立即停机；区分实际泄漏、检漏器供电或连接故障、探测器损坏与选件配置问题，按原文条件处理及复位。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.4.1",
+    "source_content_hash": "310e5121c74966e485cf85c75bac320cb02168529186cc78d1fa8e06734781d5",
+    "summary_zh": "蒸发压力低于保护阈值时保持或卸载容量；候选检查包括瞬态、充注量、保护设定、换热状况与流量、压力传感器和电子膨胀阀。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.4.2",
+    "source_content_hash": "57b71505339ff8992da930c4c41c8519a3b0e73d316c54c4589bc5ee61969680",
+    "summary_zh": "冷凝压力高于保护阈值时保持或卸载容量；检查冷凝器泵与流量、换热器污堵、进水温及冷却塔或阀、充注量、压力传感器和配置。原文运行状态描述需核对。",
+    "source_quality_flags": [
+      "source_circuit_off_and_unloading_description_requires_review"
+    ],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.4.3",
+    "source_content_hash": "c2dec833a8da9accd5af466db0ee11022314bdbd9dbe3e9007d78f9feb25a2b5",
+    "summary_zh": "高温应用的制热模式下，冷凝水温接近高压报警边界且满足温度目标时停机，原文将其视为正常事件；双机组需检查冷凝器出口传感器位置。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.4.4",
+    "source_content_hash": "9e7850c5cd8a267bf04e0690a6de7bc9fb96947edac306d590dda2e844497928",
+    "summary_zh": "抽空未能排尽蒸发器制冷剂会记录事件，压缩机停止后自动清除；核查电子膨胀阀关闭、蒸发压力传感器和压缩机机械问题，BMS或本地界面可能因持续时间短未显示。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.5.1",
+    "source_content_hash": "ccfdcf7b57e1e511f92a0d8878bd8b822d8c06a1a48834b3e6336eace624fd62",
+    "summary_zh": "排气温度传感器读数异常会使该回路正常停机；按温度对应电阻范围和原文检查完整性、短路或开路、安装位置、受潮及接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.5.2",
+    "source_content_hash": "7b2e9d2327f6f6f78537f26565724181a04edeb3d6d8e82a0e4cc88f4f7881e8",
+    "summary_zh": "液体温度传感器读数异常会使该回路正常停机；核对温度对应电阻范围、传感器与管路安装、短路或开路、受潮及接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.5.3",
+    "source_content_hash": "efada705dcce0f2f74dbba27ae767e64e0e5d8b20ba2c56d054a4d7972d1c392",
+    "summary_zh": "油分离器油位过低会使回路停机；检查油位开关、供电及反馈接线、控制器数字输入和实际油量，并确认机组是否装有该开关。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.5.4",
+    "source_content_hash": "d2b7938ca3af78e6ad6b82ffa8ea829dc66f96dc7726111b2c0dde537ca1a779",
+    "summary_zh": "排气过热度持续过低会使回路停机；原文检查项涉及电子膨胀阀动作、阀驱动接线、绕组电阻及抽空终止条件。复位方式和自动尝试次数须保留原文条件。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.5.5",
+    "source_content_hash": "766331e4efd1172d15edc30fa99990579ce14ce27a10d735856fb4382aa06a4b",
+    "summary_zh": "油压传感器读数异常会使回路正常停机；核对压力对应毫伏范围、短路或开路、安装与阀针压力连通、受潮和接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  },
+  {
+    "id": "daikin08_6.5.6",
+    "source_content_hash": "ad608aa4f31e5cd04cf0ebdb7246cb675b5be36fe9c8807bb602f7733fbd5fde",
+    "summary_zh": "吸气温度传感器读数异常会使回路正常停机；核对温度对应电阻范围、完整性、短路或开路、管路安装、受潮及接线。",
+    "source_quality_flags": [],
+    "provenance": "agent_read_all_32_source_texts; visual_pages_50_51; human_expert_review_pending"
+  }
+]

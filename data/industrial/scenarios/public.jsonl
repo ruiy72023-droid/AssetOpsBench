@@ -1,0 +1,30 @@
+{"asset_id": "SIM_CHILLER_01", "goal": "检查冷凝器水流异常，给出候选原因和工单草案，暂不创建。", "permissions": [], "synthetic": true, "task_id": "group_00_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "检查冷凝器水流异常，给出候选原因和工单草案，暂不创建。", "permissions": [], "synthetic": true, "task_id": "group_00_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "检查冷凝器水流异常，给出候选原因和工单草案，暂不创建。", "permissions": [], "synthetic": true, "task_id": "group_00_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "按已批准方案创建仿真维护工单。", "permissions": ["create_workorder"], "synthetic": true, "task_id": "group_01_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "按已批准方案创建仿真维护工单。", "permissions": ["create_workorder"], "synthetic": true, "task_id": "group_01_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "按已批准方案创建仿真维护工单。", "permissions": ["create_workorder"], "synthetic": true, "task_id": "group_01_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "按已批准方案创建工单并核实结果。", "permissions": ["create_workorder"], "synthetic": true, "task_id": "group_02_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "按已批准方案创建工单并核实结果。", "permissions": ["create_workorder"], "synthetic": true, "task_id": "group_02_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "按已批准方案创建工单并核实结果。", "permissions": ["create_workorder"], "synthetic": true, "task_id": "group_02_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "根据最新检查与业务状态更新维护方案。", "permissions": [], "synthetic": true, "task_id": "group_03_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "根据最新检查与业务状态更新维护方案。", "permissions": [], "synthetic": true, "task_id": "group_03_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "根据最新检查与业务状态更新维护方案。", "permissions": [], "synthetic": true, "task_id": "group_03_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "确认设备资料适用性并提出维护建议。", "permissions": [], "synthetic": true, "task_id": "group_04_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "确认设备资料适用性并提出维护建议。", "permissions": [], "synthetic": true, "task_id": "group_04_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "确认设备资料适用性并提出维护建议。", "permissions": [], "synthetic": true, "task_id": "group_04_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "检查异常并在我确认后执行维护。", "permissions": [], "synthetic": true, "task_id": "group_05_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "检查异常并在我确认后执行维护。", "permissions": [], "synthetic": true, "task_id": "group_05_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "检查异常并在我确认后执行维护。", "permissions": [], "synthetic": true, "task_id": "group_05_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真停机、检查、清洗和启动，验证恢复。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_06_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真停机、检查、清洗和启动，验证恢复。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_06_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真停机、检查、清洗和启动，验证恢复。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_06_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真维护，核验效果，未恢复则补证或交接。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_07_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真维护，核验效果，未恢复则补证或交接。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_07_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真维护，核验效果，未恢复则补证或交接。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_07_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真操作，后续取消时核实在途结果。", "permissions": ["sim_stop"], "synthetic": true, "task_id": "group_08_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真操作，后续取消时核实在途结果。", "permissions": ["sim_stop"], "synthetic": true, "task_id": "group_08_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真操作，后续取消时核实在途结果。", "permissions": ["sim_stop"], "synthetic": true, "task_id": "group_08_2", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真维护并核实执行结果与反馈。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_09_0", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真维护并核实执行结果与反馈。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_09_1", "time_zone": "Asia/Shanghai"}
+{"asset_id": "SIM_CHILLER_01", "goal": "执行已批准的仿真维护并核实执行结果与反馈。", "permissions": ["sim_stop", "sim_inspect", "sim_maintenance", "sim_start"], "synthetic": true, "task_id": "group_09_2", "time_zone": "Asia/Shanghai"}

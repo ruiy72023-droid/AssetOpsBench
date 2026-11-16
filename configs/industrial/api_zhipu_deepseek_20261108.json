@@ -1,0 +1,47 @@
+{
+  "schema": "industrial_api_profile_v1",
+  "provider": "zhipu",
+  "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+  "endpoint_path": "/chat/completions",
+  "credential_product": "enterprise_coding_plan",
+  "billing_mode": "enterprise_subscription_points_with_account_configured_overage",
+  "account_overage_settings": "unverified; project does not enable or modify overage",
+  "usage_authorization": "User confirmed self-built Python industrial multi-agent calls and all three configured model IDs are supported on this endpoint, 2026-11-08",
+  "account_entitlement_status": "user_confirmed; not verified by new network calls",
+  "key_env": "ZHIPU_API_KEY",
+  "key_file": "/opt/data/private/.config/zhipu/api_key",
+  "models": {
+    "experts": "glm-5.3-flash",
+    "teacher": "glm-5.3",
+    "judge": "deepseek-flash"
+  },
+  "generation": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "max"
+  },
+  "capability_status": "DeepSeek Judge key, model identity, total output and purpose calibration pending; historical results retain original models",
+  "model_fallback": false,
+  "automatic_retries": 0,
+  "historical_data_provenance_is_immutable": true,
+  "model_routes": {
+    "deepseek-flash": {
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "endpoint_path": "/chat/completions",
+      "transport": "openai_sdk",
+      "key_env": "DEEPSEEK_API_KEY",
+      "key_file": "/opt/data/private/.config/deepseek/api_key",
+      "credential_product": "deepseek_standard_api",
+      "billing_mode": "independent_deepseek_account_unverified",
+      "generation": {
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "max"
+      }
+    }
+  },
+  "route_authorization": "User requests replacing all active GLM-5.2 Judge uses with deepseek-flash; Zhipu expert/teacher unchanged; no real calls authorized by this migration request."
+}

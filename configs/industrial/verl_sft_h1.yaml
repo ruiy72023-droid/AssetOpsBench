@@ -1,0 +1,62 @@
+# Official verl SFTTrainer/engine configuration candidate; capacity not yet accepted.
+defaults:
+  - sft_trainer_engine
+  - _self_
+
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+  job:
+    chdir: false
+
+data:
+  train_batch_size: 8
+  micro_batch_size_per_gpu: 1
+  max_token_len_per_gpu: 32768
+  # Upstream token-based batching supports jagged no_padding tensors; the
+  # static TensorDict.split path fails on dim=0 with the measured Torch 2.7.
+  use_dynamic_bsz: true
+  train_files: ???
+  val_files: null
+  max_length: 32768
+  truncation: error
+  pad_mode: no_padding
+
+model:
+  path: /opt/industrial-models/Qwen3-1.7B
+  enable_gradient_checkpointing: true
+  use_remove_padding: false
+  use_fused_kernels: false
+  override_config:
+    attn_implementation: sdpa
+    use_cache: false
+  lora_rank: 8
+  lora_alpha: 16
+  target_modules: all-linear
+
+engine:
+  strategy: fsdp2
+  # FSDP2 requires uniform original parameter dtypes. PEFT adapters are FP32;
+  # use the upstream FP32 master-weight setting and BF16 mixed-precision compute.
+  # Its longer-context memory cost still requires a separate capacity audit.
+  model_dtype: fp32
+  dtype: bfloat16
+  ulysses_sequence_parallel_size: 1
+  use_torch_compile: false
+
+optim:
+  lr: 0.0001
+  lr_scheduler_type: constant
+  clip_grad: 1.0
+
+trainer:
+  project_name: industrial_simulation
+  experiment_name: h1_verl_sft
+  logger: [console]
+  total_epochs: 2
+  seed: 73
+  save_freq: 20
+  test_freq: -1
+  resume_mode: disable
+  max_ckpt_to_keep: 2
+  default_local_dir: ???

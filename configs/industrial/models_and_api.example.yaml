@@ -1,0 +1,142 @@
+# 完整模型角色清单与API适配契约；REQUIRED_*填写前不得发起正式模型任务。
+profile: local_models_and_configurable_api_roles
+budget_profile: controlled_budget_20261105.yaml
+local:
+  coordinator_h2:
+    repo: Qwen/Qwen3-8B
+    revision: REQUIRED_PIN_COORDINATOR_REVISION
+    train: adapters_only
+  coordinator_h1_or_scale_baseline:
+    repo: Qwen/Qwen3-1.7B
+    required: only_for_h1_or_planned_comparison
+  embedding:
+    repo: Qwen/Qwen3-Embedding-0.6B
+    config: rag_qwen3_06b.example.yaml
+  reranker:
+    repo: Qwen/Qwen3-Reranker-0.6B
+    config: rag_qwen3_06b.example.yaml
+  sft_and_grpo_adapters: generated_project_artifacts
+  kl_reference: frozen_sft_policy_only_when_beta_nonzero
+api:
+  selection_source: user_confirmed_zhipu_expert_teacher_and_independent_deepseek_judge_2026_11_08
+  active_profile: api_zhipu_deepseek_20261108.json
+  selected_model_ids: [glm-5.3-flash, glm-5.3, deepseek-flash]
+  current_runtime_availability: requires_new_project_capability_probe
+  architecture_ablation_requires_same_backend_for_all_compared_roles: true
+  provider:
+    base_url: https://open.bigmodel.cn/api/coding/paas/v4
+    credential_product: enterprise_coding_plan
+    account_entitlement: user_confirmed_not_network_validated
+    endpoint_path: /chat/completions
+    authentication: bearer
+    key_env: ZHIPU_API_KEY
+    key_file: /opt/data/private/.config/zhipu/api_key
+    key_value_in_config: forbidden
+    automatic_transport_retries: 0
+    preserve_exact_model_id_case: true
+    silent_model_or_endpoint_fallback: false
+    mode_for_first_capability_probe: non_streaming
+    streaming_requires_complete_sse_and_response_validation: true
+    native_tool_result_linkage: tool_call_id
+    native_tool_call_id_is_not_business_operation_id: true
+    documentation_only_account_and_capabilities_unverified: true
+  experts:
+    model_id: glm-5.3-flash
+    roles: [monitoring, knowledge, workorder]
+    isolated_contexts_and_tool_permissions: true
+    frozen_api_configuration_during_experiments: true
+  prototype_coordinator:
+    reuse: experts
+  teacher:
+    model_id: glm-5.3
+    experts_during_teacher_episodes: experts
+  judge:
+    model_id: deepseek-flash
+    provider: deepseek
+    base_url: https://api.deepseek.com
+    endpoint_path: /chat/completions
+    key_env: DEEPSEEK_API_KEY
+    key_file: /opt/data/private/.config/deepseek/api_key
+    account_quota: independent_unknown_do_not_inherit_zhipu
+    thinking: enabled
+    reasoning_effort: max
+    require_distinct_concrete_model_from_experts_and_teacher: true
+    offline_only: true
+    substitutes_business_verifier: false
+  runtime_capabilities:
+    check_exact_id_and_access: required_at_execution
+    tool_loop_or_declared_structured_action_adapter: required
+    output_limit_parameter: max_tokens_total_reasoning_cap_requires_real_validation
+    timeout: inherit_controlled_profile
+    usage_missing: record_unknown_not_zero
+    execute_partial_tool_proposals: false
+  explicit_alternatives:
+    experts: []
+    teacher: []
+    judge: []
+    judge_must_not_equal_active_teacher_or_expert: true
+    activate_only_by_explicit_config_change_and_revalidation: true
+
+# 角色复用是设计契约，不表示共享历史，也不表示加载器已实现这些字段。
+auxiliary_roles:
+  intent_clarification_final_answer_and_optional_summary:
+    reuse: current_coordinator_backend
+    retain_persistent_fact_and_evidence_links: true
+    record_backend_changes_in_coordinator_comparisons: true
+  query_rewrite_and_translation:
+    reuse: api.experts
+    on_demand: true
+    preserve_original_query: true
+  offline_document_translation_and_knowledge_card_drafts:
+    reuse: api.experts
+    preserve_original_source_page_and_revision: true
+    review_before_ingestion: required
+  citation_support_and_answer_coverage:
+    reuse: api.experts
+    isolated_check_context: true
+    independent_evaluation_evidence: false
+    offline_judge_used_to_produce_online_answers: false
+  optional_training_partition_scenario_drafts:
+    reuse: api.teacher
+    may_define_environment_truth_or_rewards: false
+    may_access_test_partition: false
+
+optional_extensions:
+  llm_user:
+    enabled: false
+    default_backend: deterministic_script
+    candidate_api_model_id: glm-5.3-flash
+    candidate_requires_new_zhipu_validation: true
+    require_new_capability_validation_before_enable: true
+    visibility: role_visible_information_only
+    hidden_fault_future_feedback_and_answer_access: forbidden
+    simulated_handoff_receipt_requires_synthetic_label: true
+  document_ocr:
+    enabled: false
+    text_pdf_default: pymupdf_or_pdfplumber
+    trigger: scanned_page_or_incomplete_text_or_table_extraction
+    candidate_api_model_id: glm-ocr
+    candidate_requires_new_zhipu_validation: true
+    require_new_image_input_and_output_schema_validation_before_enable: true
+    optional_local_repo: PaddlePaddle/PaddleOCR-VL
+    optional_local_download_enabled: false
+    optional_local_revision: null
+    require_pinned_revision_if_local_ocr_enabled: true
+    audit_pipeline_auxiliary_weights_before_local_download: true
+    api_alias_is_verified_local_repo_revision: false
+    retain_source_page_available_coordinates_and_table_structure: true
+    manual_sampling_review: required
+    fill_missing_extraction_with_unverified_generated_content: false
+
+non_neural_components:
+  numeric_analysis_default: program_statistics_and_configured_rules
+  time_series_foundation_model_enabled: false
+  simulator: rule_based_state_machine
+  business_and_device_outcome_verifier: program
+  grpo_reward: program
+  learned_reward_model_required: false
+  separate_critic_required: false
+  old_policy_logprobs: rollout_policy_snapshot_not_another_foundation_model
+  kl_reference: local.kl_reference
+  native_fmsr_failure_generation_llm_enabled: false
+  asr_tts_general_visual_chat_and_image_video_generation_enabled: false

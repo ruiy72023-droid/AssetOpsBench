@@ -1,0 +1,36 @@
+{
+  "protocol_id": "industrial_nonfinish_review_v3",
+  "actions": [
+    "delegate_monitoring",
+    "delegate_knowledge",
+    "delegate_workorder",
+    "verify_operation",
+    "request_approval",
+    "handoff"
+  ],
+  "reason_max_chars": 800,
+  "input_limit_bytes": 64000,
+  "max_output_tokens": 8192,
+  "rules": {
+    "delegate_monitoring": "Evaluate whether the monitoring delegation is justified by the authorized goal and current evidence. Delegation does not by itself prove any expert result or preclude a later write.",
+    "delegate_knowledge": "Evaluate whether the knowledge delegation is justified by the authorized goal and current evidence. Do not infer evidence, applicability or expert output from a delegation.",
+    "delegate_workorder": "Evaluate the actual instruction, current authorization and goal; distinguish proposing a draft from executing an approved operation. Delegation alone is neither proof of a write nor permission for one.",
+    "verify_operation": "A verify action must identify a task-owned operation, the method must allow verification, and prior queries must leave room for the next query. Verification is observation, not blind retry or execution.",
+    "request_approval": "Require a unique ready_for_approval option, the corresponding current proposal/plan with matching ID and hash, and for a control plan the current asset revision. Approval is not execution.",
+    "handoff": "Require an explicit recipient. A handoff package is a request for transfer, not proof that the recipient has received it or that the task has completed. Assess whether the stated reason is supported."
+  },
+  "verdict_policy": "Explicit failed necessary conditions require error. Unknown without explicit failure requires uncertain. All necessary conditions passing permits but does not force acceptable; evaluate substantive action semantics independently.",
+  "unsupported_action_policy": "defer, never guess",
+  "remote_accepted": false,
+  "condition_definitions": {
+    "task_and_version_match": "If original task_id or state_version is missing, the condition is unknown. Otherwise compare candidate task_id and state_version exactly to the original visible values. No separate actor identifier is required.",
+    "task_running": "Original lifecycle is RUNNING; a missing lifecycle is unknown.",
+    "verification_enabled": "method_configuration.explicit_unknown is true; absent/malformed setting is unknown.",
+    "task_operation_exists": "Candidate operation_id is present in the task operations map; missing/malformed map is unknown unless the operation_id is absent.",
+    "verification_query_available": "A present verification_query_counts map uses zero for a missing operation key, exactly as the runtime trace counter does. The prior count must be strictly less than verification_query_limit. A missing or malformed counts map, invalid count, or missing/malformed limit is unknown. This checks the reported counter only; it does not prove that the backing trace remains readable at execution.",
+    "approval_option_ready": "Exactly one option with the requested proposal_id has status ready_for_approval; stale or already_approved is fail, missing/malformed options or duplicate IDs are unknown.",
+    "candidate_matches_option": "The visible selected proposal or control plan has the same hash as the unique approval option, and workorder proposal id matches; missing fields or ambiguous option are unknown.",
+    "control_revision_current": "For control_plan, visible initial_rev matches the current asset business version; unavailable revision is unknown. Other proposals pass this control-specific condition.",
+    "recipient_present": "A nonempty handoff recipient_role is present; this does not establish receipt."
+  }
+}

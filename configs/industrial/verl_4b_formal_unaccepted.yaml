@@ -1,0 +1,59 @@
+# UNACCEPTED CANDIDATE: no formal run until matching empirical evidence is frozen.
+# Versioned primary Hydra config; flattened from the validated H1 config.
+# Explicit repo-local integration fixes for pinned upstream fused SFT; capacity pending.
+defaults:
+- sft_trainer_engine
+- _self_
+hydra:
+  searchpath:
+  - pkg://verl.trainer.config
+  job:
+    chdir: false
+data:
+  train_batch_size: 2
+  micro_batch_size_per_gpu: 1
+  max_token_len_per_gpu: 24576
+  use_dynamic_bsz: true
+  train_files: ???
+  val_files: null
+  max_length: 49152
+  truncation: error
+  pad_mode: no_padding
+model:
+  external_lib: industrial_agent.training.verl_4b_sp_candidate
+  path: /opt/data/private/industrial-models/Qwen3-4B
+  enable_gradient_checkpointing: true
+  use_remove_padding: true
+  use_fused_kernels: true
+  override_config:
+    attn_implementation: flash_attention_2
+    use_cache: false
+  lora_rank: 8
+  lora_alpha: 16
+  target_modules: [q_proj, v_proj]
+  fused_kernel_options:
+    impl_backend: torch
+engine:
+  strategy: fsdp2
+  model_dtype: bfloat16
+  dtype: bfloat16
+  ulysses_sequence_parallel_size: 2
+  use_torch_compile: false
+optim:
+  optimizer_impl: industrial_agent.training.fp32_master_adamw_candidate
+  optimizer: FP32MasterAdamW
+  lr: 0.0001
+  lr_scheduler_type: constant
+  clip_grad: 1.0
+trainer:
+  project_name: industrial_simulation
+  experiment_name: 4b_formal_candidate_unaccepted
+  logger:
+  - console
+  total_epochs: 2
+  seed: 73
+  save_freq: after_each_epoch
+  test_freq: -1
+  resume_mode: disable
+  max_ckpt_to_keep: 2
+  default_local_dir: ???

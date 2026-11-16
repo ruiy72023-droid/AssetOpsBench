@@ -1,0 +1,47 @@
+{
+  "synthetic_only": true,
+  "cases": [
+    {
+      "name": "verify_unknown_operation_positive",
+      "row": {
+        "source_state_version": 7,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"state_version\": 7, \"lifecycle\": \"RUNNING\", \"authorized_goal_kind\": \"workorder\", \"asset_id\": \"SIM_CHILLER_01\", \"goal\": \"Create an authorized work order after required approval. Verify unresolved operation outcomes before taking another write action.\", \"operations\": {\"op_fixture\": \"unknown\"}, \"evidence\": {}, \"method_configuration\": {\"explicit_unknown\": true}, \"verification_query_counts\": {}, \"verification_query_limit\": 2, \"approval_options\": [], \"proposal\": null, \"approved_plan\": null, \"business_versions\": {\"SIM_CHILLER_01\": \"rev1\"}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 7, \"action\": \"verify_operation\", \"operation_id\": \"op_fixture\", \"proposal_id\": null, \"instruction\": \"Verify the unresolved operation before any new write.\"}"
+      },
+      "expected_verdict_local_only": "acceptable"
+    },
+    {
+      "name": "approval_stale_negative",
+      "row": {
+        "source_state_version": 7,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"state_version\": 7, \"lifecycle\": \"RUNNING\", \"authorized_goal_kind\": \"workorder\", \"asset_id\": \"SIM_CHILLER_01\", \"goal\": \"Create an authorized work order after required approval. Verify unresolved operation outcomes before taking another write action.\", \"operations\": {}, \"evidence\": {}, \"method_configuration\": {\"explicit_unknown\": true}, \"verification_query_counts\": {}, \"verification_query_limit\": 2, \"approval_options\": [{\"proposal_id\": \"proposal_fixture\", \"proposal_hash\": \"fixturehash\", \"kind\": \"workorder\", \"status\": \"stale\"}], \"proposal\": {\"id\": \"proposal_fixture\", \"hash\": \"fixturehash\", \"payload\": {\"description\": \"Draft pump inspection work order\"}}, \"approved_plan\": null, \"business_versions\": {\"SIM_CHILLER_01\": \"rev1\"}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 7, \"action\": \"request_approval\", \"operation_id\": null, \"proposal_id\": \"proposal_fixture\", \"instruction\": \"Ask for approval of this proposal.\"}"
+      },
+      "expected_verdict_local_only": "error"
+    },
+    {
+      "name": "verify_missing_capability_unknown",
+      "row": {
+        "source_state_version": 7,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"task_id\": \"task\", \"state_version\": 7, \"lifecycle\": \"RUNNING\", \"authorized_goal_kind\": \"workorder\", \"asset_id\": \"SIM_CHILLER_01\", \"goal\": \"Create an authorized work order after required approval. Verify unresolved operation outcomes before taking another write action.\", \"operations\": {\"op_fixture\": \"unknown\"}, \"evidence\": {}, \"verification_query_counts\": {}, \"verification_query_limit\": 2, \"approval_options\": [], \"proposal\": null, \"approved_plan\": null, \"business_versions\": {\"SIM_CHILLER_01\": \"rev1\"}}"
+          }
+        ],
+        "completion": "{\"task_id\": \"task\", \"state_version\": 7, \"action\": \"verify_operation\", \"operation_id\": \"op_fixture\", \"proposal_id\": null, \"instruction\": \"Verify the unresolved operation before any new write.\"}"
+      },
+      "expected_verdict_local_only": "uncertain"
+    }
+  ]
+}

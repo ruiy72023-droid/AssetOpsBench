@@ -1,0 +1,16 @@
+{
+  "selected_framework": "verl",
+  "enabled_frameworks": [
+    "verl"
+  ],
+  "requested_by_user": true,
+  "formal_custom_training_enabled": false,
+  "formal_verl_training_enabled": true,
+  "target": "Verl P12-P15; custom code/environment/results retained and inactive",
+  "gpu_execution": "one measured RTX3090 for 1.7B native training; second GPU scheduled independently after resource checks",
+  "source_candidate": "v0.6.1",
+  "source_commit": "d62da4950573d7a4b7ef2362337952e7ab59e78d",
+  "status": "single_route_pretraining_empirical_gates_pending",
+  "previous_custom_implementations": "preserved unchanged with provenance; do not launch formal custom training or claim unrun comparisons",
+  "active_experiment": "configs/industrial/verl_active_experiment.json"
+}

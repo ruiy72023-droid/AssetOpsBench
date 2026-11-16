@@ -1,0 +1,50 @@
+# 设计契约示例，尚不代表 industrial_agent 已实现这些配置字段。
+# 执行前由CLI校验项目额度、真实服务能力与H1/H2资源，并打印最终配置。
+profile: generous
+budget_scope: task
+limits:
+  coordinator_steps: 128
+  expert_steps_per_delegation: 64
+  tool_calls: 4096
+  api_calls: 2048
+  input_plus_output_tokens: 4000000
+  active_wall_seconds: 86400
+  pause_excludes_waiting_time: true
+generation:
+  coordinator_max_new_tokens: 1024
+  expert_max_new_tokens: 8192
+  summary_max_new_tokens: 8192
+  api_target_total_context_tokens: 32768
+  local_inference_target_total_context_tokens: 16384
+  local_inference_extended_total_context_tokens: 32768
+  require_provider_capability_check: true
+timeouts_seconds:
+  model_or_long_retrieval: 900
+  explicitly_long_operation: 1800
+  ordinary_tool: 300
+  control: from_scenario_execution_contract
+recovery:
+  max_verified_retry_attempts: 10
+  max_verification_queries: 32
+  stable_operation_id: required
+  inflight_or_unknown_is_not_retry_permission: true
+  backoff_and_state_recheck: required
+rag:
+  bm25_candidate_k: 100
+  dense_candidate_k: 100
+  rerank_candidate_k: 50
+  final_evidence_units_initial: 16
+  expand_for_requirement_coverage: true
+  enforce_applicability_before_retrieval: true
+spending:
+  limit_source: configured_project_or_batch_budget
+  require_available_project_budget_before_paid_batch: true
+  provider_price_source: actual_configured_model_prices
+  prohibit_hidden_small_task_cost_cap: true
+calibration:
+  development_review_utilization: 0.70
+  suggested_coordinator_steps_after_review: 256
+  log_each_effective_limit_and_stop_reason: true
+  freeze_common_budget_before_formal_comparison: true
+  automatic_test_specific_budget_changes: false
+  boundary_test_profile_is_separate: true

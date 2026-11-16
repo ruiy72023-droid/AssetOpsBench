@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agent", "src/evaluation", "src/llm", "src/observability", "src/servers", "src/mcphub"]
+packages = ["src/agent", "src/evaluation", "src/llm", "src/observability", "src/servers", "src/mcphub", "src/industrial_agent"]
 
 [project]
 name = "assetopsbench-mcp"
@@ -14,7 +14,7 @@ requires-python = ">=3.12"
 dependencies = [
     "couchdb3>=2.0.2",
     "fastmcp>=3.2.0",
-    "mcp[cli]>=1.26.0",
+    "mcp[cli]>=1.26.0,<2",
     "pendulum>=3.2.0",
     "pydantic>=2.12.5",
     "requests>=2.32.5",
@@ -23,6 +23,7 @@ dependencies = [
     "pyyaml>=6.0",
     "litellm==1.94.0",
     "openai>=1.40.0",
+    "zai-sdk==0.2.3",
     "claude-agent-sdk>=0.0.14",
     "openai-agents>=0.0.7",
     "deepagents>=0.5.3",
@@ -38,6 +39,7 @@ dependencies = [
 ]
 
 [project.scripts]
+industrial-agent = "industrial_agent.cli:main"
 plan-execute = "agent.cli:main"
 claude-agent = "agent.claude_agent.cli:main"
 iot-mcp-server = "servers.iot.main:main"

@@ -1,0 +1,1357 @@
+{
+  "at": "2026-11-09T12:26:37.449558+08:00",
+  "handoff": "/opt/data/private/工业多Agent项目_新终端交接说明_20261106.md",
+  "prompt": "docs/industrial/NEXT_CHAT_PROMPT_20261106.md",
+  "read_only_preflight": "scripts/industrial/handoff_preflight.py",
+  "api_paid_enabled": false,
+  "total_output_limit_validated_models": [],
+  "original_teacher": {
+    "episodes": 126,
+    "strict_pass": 122,
+    "strict_fail": 4,
+    "rows": 1354,
+    "sha256": "42985cf57f680b6542d57fd890aa28d7a2ccf2bff35905445ffae9db049ea41b"
+  },
+  "candidate": {
+    "directory": "artifacts/industrial/shared_teacher_v4_filtered_candidate_v1_20261105",
+    "rows": 1258,
+    "sha256": "de064ce4cf40955b6dd8bc924f8a38a1c088aef8527e05fd30048527091304af",
+    "program_token_mask_audits_passed": true,
+    "semantic_sampling_accepted": false,
+    "accepted_for_training": false
+  },
+  "custom_49k_diagnostic_restore": "passed, not formal SFT",
+  "verl_49k_diagnostic_restore": "passed; see verl_compat_r4/capacity_acceptance_summary.json; not formal SFT",
+  "formal_sft": false,
+  "formal_grpo": false,
+  "p14_p15": false,
+  "next_gates": [
+    "Validate corrected v4 handoff missing-operations-map case with a newly bounded request; preserve terminal v3 truncation and do not automatically escalate output.",
+    "Define an evidence-preserving cross-version policy before reusing five prior v3 representative outcomes; do not silently relabel them as v4.",
+    "Review 24 real nonfinish samples by action group, preserve4 oversized isolation and row50 original failed receipt; do not merge older6/27 across protocols.",
+    "After candidate/shared evaluation and whole-task budgets accepted, execute actual Qwen3-1.7B SFT/dev/on-policy GRPO/P14/P15."
+  ],
+  "backup_release_target": "/opt/data/private/industrial-persistent/backups/20261106_012209",
+  "backup_authority": "Read latest_backup.json and snapshot complete.json; target directory alone is not verified",
+  "resume_example_metrics_are_not_real": [
+    "42.9%",
+    "69.0%",
+    "78.6%",
+    "35.7pp"
+  ],
+  "latest_verified_backup": {
+    "verified": true,
+    "at": "2026-11-06T01:36:50.094249+08:00",
+    "snapshot": "/opt/data/private/industrial-persistent/backups/20261106_012209",
+    "quiescent_application_export": true,
+    "cross_database_atomic_snapshot": false,
+    "automatic_pod_loss_recovery_tested": false
+  },
+  "release_ready_receipt": "artifacts/industrial/terminal_handoff_20261106/RELEASE_READY.json",
+  "backup_release_verified": true,
+  "backup_tasks_complete": true,
+  "current_api_migration": "docs/industrial/ZHIPU_MIGRATION_20261107.md",
+  "current_api_profile": "configs/industrial/api_zhipu_deepseek_20261108.json",
+  "old_configured_key_deleted": true,
+  "new_key_file": "/opt/data/private/.config/zhipu/api_key",
+  "new_key_populated": true,
+  "current_hardware": {
+    "gpus": 2,
+    "gpu": "RTX3090",
+    "vram_mib_each": 24576,
+    "cgroup_memory_bytes": 68719476736,
+    "cgroup_cpu_cores": 32,
+    "dual_gpu_training_validated": false
+  },
+  "migration_artifacts": "artifacts/industrial/zhipu_migration_20261107",
+  "new_container_restore_verified": true,
+  "restore_verification": "artifacts/industrial/zhipu_migration_20261107/restore_verification.json",
+  "restored_snapshot": "/opt/data/private/industrial-persistent/backups/20261106_012209",
+  "original_runs_verified": 1236,
+  "restored_file_sha_checked": 12360,
+  "sqlite_integrity_checks": 2235,
+  "teacher_recheck": {
+    "n": 126,
+    "success": 122,
+    "failed": 4,
+    "changed_verdicts": []
+  },
+  "regression": "353 passed, 4 skipped (41.07s); finish/cash source guards 14 passed",
+  "as_of_client_date": "2026-11-09",
+  "current_api_efficiency_audit": "docs/industrial/API_EFFICIENCY_AUDIT_20261108.md",
+  "api_efficiency_artifacts": "artifacts/industrial/api_efficiency_audit_20261108",
+  "generation_calibrations": {},
+  "max_inflight": 1,
+  "complete_task_envelope_required": true,
+  "token_sufficiency_accepted": false,
+  "historical_forensic_report": "docs/industrial/API_FORENSIC_1104_1105_20261108.md",
+  "historical_forensic_artifacts": "artifacts/industrial/api_forensic_1104_1105_20261108",
+  "context_efficiency_acceptance": "LOCAL_IMPLEMENTED: version-bound navigation/original-delivery citation gate and lossless request-local interning; remote comprehension/completion/savings unvalidated",
+  "end_to_end_api_savings_verified": false,
+  "current_context_report": "docs/industrial/EXPERT_CONTEXT_IMPROVEMENT_20261108.md",
+  "context_artifacts": "artifacts/industrial/expert_context_improvement_20261108",
+  "context_replay": {
+    "samples": 11,
+    "groups": 9,
+    "still_oversized": 7,
+    "billed_token_savings_accepted": false
+  },
+  "context_policy": "expert_context_v1_20261108",
+  "current_api_policy_report": "docs/industrial/API_POLICY_ADJUSTMENT_AND_REUSE_20261108.md",
+  "api_policy_adjustment_artifacts": "artifacts/industrial/api_policy_adjustment_20261108",
+  "output_utilization_warning_ratio": 0.9,
+  "near_cap_complete_response_policy": "retain_and_warn; no retry or increase",
+  "budget_numbers_are_provisional": true,
+  "previous_results_reuse": "Preserve teacher/data/RAG/capacity-resume evidence with provenance; candidate not accepted, diagnostics not formal training, old protocol not new common baseline",
+  "first_probe": {
+    "report": "docs/industrial/ZHIPU_FIRST_PROBE_20261108.md",
+    "directory": "artifacts/industrial/api_contract_bootstrap_20261108/fixed_probe",
+    "plan_sha256": "57a732a382cff038cdebd4e3fb02a0d726dcb2a395c98992cf35df9b65d3eb94",
+    "approval_status": "explicit 3-request approval was given; first request HTTP429, then user explicitly stopped validation",
+    "max_calls_proposed": 3,
+    "max_output_each": 2048,
+    "reservation_limit_proposed": 11226,
+    "paid_requests": 1,
+    "ordinary_paid_stays_paused": true,
+    "http_status": 429,
+    "usage_known": false,
+    "reserved_units_kept": 3746,
+    "automatic_resume": false,
+    "status": "USER_STOPPED",
+    "new_endpoint_replay_allowed": false
+  },
+  "api_profile": "configs/industrial/api_zhipu_deepseek_20261108.json",
+  "api_endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "credential_product": "enterprise_coding_plan",
+  "enterprise_usage_scope": "user confirmed self-built Python industrial Agent and all three models permitted; new endpoint not network-validated",
+  "current_enterprise_report": "docs/industrial/ENTERPRISE_CODING_ENDPOINT_20261108.md",
+  "enterprise_migration_artifacts": "artifacts/industrial/enterprise_coding_migration_20261108",
+  "latest_enterprise_single_probe": {
+    "report": "docs/industrial/ENTERPRISE_SINGLE_PROBE_20261108.md",
+    "artifacts": "artifacts/industrial/enterprise_single_probe_20261108",
+    "status": "STOPPED_ACCOUNT_BILLING_ERROR_1113",
+    "new_requests": 1,
+    "http_status": 429,
+    "business_error_code": "1113",
+    "reservation_id": "0b7ae8fd9f344ed19a506d76ecf46561",
+    "usage_known": false,
+    "reserved_units_retained": 3746,
+    "authorization_terminal": true,
+    "automatic_retry": false
+  },
+  "previous_429_billing_reconciliation": "user reports platform confirms no charge; original token usage remains unknown and budget units retained; not independently platform-verified",
+  "bootstrap_requests_total": 75,
+  "ordinary_paid_enabled": false,
+  "key_rotation_probe": {
+    "report": "docs/industrial/KEY_ROTATION_TEST_20261108.md",
+    "artifacts": "artifacts/industrial/key_rotation_probe_20261108",
+    "status": "SMOKE_PASSED_SINGLE_MODEL",
+    "http_status": 200,
+    "model": "glm-5.3-flash",
+    "real_requests": 1,
+    "input_tokens": 205,
+    "output_tokens": 50,
+    "reasoning_tokens_in_output": 37,
+    "total_tokens": 255,
+    "ordinary_paid_enabled": false,
+    "legacy_unknown_units_kept": 7492,
+    "single_authorization_terminal": true
+  },
+  "account_quota_status": {
+    "five_hour": "unlimited",
+    "weekly": "unlimited",
+    "overage_enabled": true,
+    "source": "user_confirmation",
+    "binding_required_after_key_or_profile_change": true,
+    "finite_window_controls_preserved": true,
+    "standard_judge": "unknown; Coding unlimited is not inherited; only explicitly authorized finite diagnostic permitted",
+    "deepseek_judge": "independent unknown account policy; Coding unlimited not inherited"
+  },
+  "first_calibration_batch": {
+    "report": "docs/industrial/ACCOUNT_QUOTA_AND_FIRST_CALIBRATION_20261108.md",
+    "artifacts": "artifacts/industrial/account_quota_calibration_20261108",
+    "max_calls": 3,
+    "actual_calls": 2,
+    "total_tokens": 7943,
+    "teacher_native": "passed",
+    "judge_requested_model": "glm-5.2",
+    "judge_response_model": "glm-5.3",
+    "judge_finish_reason": "length",
+    "judge_visible_characters": 0,
+    "expert_context_sent": false,
+    "authorization_terminal": true,
+    "acceptance_created": false
+  },
+  "current_judge_report": "docs/industrial/DEEPSEEK_JUDGE_MIGRATION_20261108.md",
+  "api_model_endpoints": {
+    "glm-5.3-flash": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+    "glm-5.3": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+    "deepseek-flash": "https://api.deepseek.com/chat/completions"
+  },
+  "judge_output_budget": {
+    "max_new_tokens": 8192,
+    "identity_and_structure_max": 2048,
+    "status": "insufficient_for_row66; not accepted for all review purposes"
+  },
+  "judge_standard_identity": {
+    "requested_model": "glm-5.2",
+    "response_model": "glm-5.3",
+    "http_status": 200,
+    "input_tokens": 26,
+    "output_tokens": 4,
+    "reasoning_tokens_in_output": 1,
+    "total_tokens": 30,
+    "request_id": "20261108210709fd54802e16a04db1",
+    "stage_passed": false,
+    "authorization_terminal": true,
+    "automatic_retry": false,
+    "artifacts": "artifacts/industrial/judge_standard_stages_20261108"
+  },
+  "bootstrap_accounted_units": 650030,
+  "judge_sdk": {
+    "package": "openai",
+    "version": "2.54.0",
+    "max_retries": 0,
+    "thinking": "enabled",
+    "reasoning_effort": "max",
+    "experts_teacher_transport_unchanged": true
+  },
+  "judge_official_sdk_identity": {
+    "reservation_id": "6be55611e4e7466da0c7bf794aceecdf",
+    "actual_request_url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "requested_model": "glm-5.2",
+    "response_model": "glm-5.3",
+    "finish_reason": "stop",
+    "visible_content": "OK",
+    "usage": {
+      "completion_tokens": 83,
+      "completion_tokens_details": {
+        "reasoning_tokens": 79
+      },
+      "prompt_tokens": 26,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 109
+    },
+    "request_id": "2026110821253477f0d9d532c647c9",
+    "wire_body_sha256": "8650d432df4243ea562900d601817e09bfab911d464850c3289b57c8061e7e31",
+    "http_status": 200,
+    "stage_passed": false,
+    "authorization_terminal": true,
+    "automatic_retry": false,
+    "artifacts": "artifacts/industrial/glm52_sdk_probe_20261108"
+  },
+  "response_reading_audit": {
+    "report": "docs/industrial/GLM52_RESPONSE_READING_AUDIT_20261108.md",
+    "artifacts": "artifacts/industrial/glm52_response_read_audit_20261108",
+    "historical_receipts_independently_checked": 3,
+    "response_reading_error_found": false,
+    "summary_model_ambiguity_fixed": true,
+    "original_raw_bytes_historically_saved": false,
+    "new_live_api_requests": 0,
+    "production_state_unchanged": true
+  },
+  "model_identity_evidence_standard": {
+    "report": "docs/industrial/MODEL_IDENTITY_EVIDENCE_STANDARD_20261108.md",
+    "backend_model_verified": false,
+    "client_can_verify": "provider-declared label and local read consistency only",
+    "historical_original_bytes_missing": true,
+    "platform_request_specific_routing_confirmation_required": true,
+    "offline_tests": "14 passed (0.91s)",
+    "new_api_requests": 0
+  },
+  "latest_live_model_verification": {
+    "http_status": 200,
+    "requested_model": "glm-5.2",
+    "raw_body_outer_model": "glm-5.3",
+    "sdk_object_model": "glm-5.3",
+    "saved_json_model": "glm-5.3",
+    "raw_sha_matches": true,
+    "raw_body_unchanged_by_sdk": true,
+    "sdk_parse_error_kind": null,
+    "visible_content": "OK",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 52,
+      "completion_tokens_details": {
+        "reasoning_tokens": 49
+      },
+      "prompt_tokens": 26,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 78
+    },
+    "request_id": "20261108214246900f2764cb5341e9",
+    "evidence_status": "provider_label_mismatch",
+    "backend_model_verified": false,
+    "actual_requests": 1,
+    "report": "docs/industrial/GLM52_LIVE_RAW_RESPONSE_VERIFICATION_20261108.md",
+    "artifacts": "artifacts/industrial/glm52_live_response_verification_20261108",
+    "original_raw_bytes_saved": true,
+    "authorization_terminal": true,
+    "old_ledger_and_receipts_preserved": true
+  },
+  "current_judge_model": "deepseek-flash",
+  "deepseek_key_file": "/opt/data/private/.config/deepseek/api_key",
+  "deepseek_key_populated": true,
+  "deepseek_key_setter": "scripts/industrial/set_deepseek_key.py",
+  "judge_migration": {
+    "report": "docs/industrial/DEEPSEEK_JUDGE_MIGRATION_20261108.md",
+    "artifacts": "artifacts/industrial/deepseek_judge_migration_20261108",
+    "real_api_requests": 0,
+    "deepseek_account_verified": false,
+    "coding_quota_not_inherited": true,
+    "old_results_relabelled": false
+  },
+  "deepseek_budget_estimate": {
+    "report": "docs/industrial/DEEPSEEK_BUDGET_ESTIMATE_20261108.md",
+    "artifacts": "artifacts/industrial/deepseek_budget_estimate_20261108",
+    "user_reported_balance_approx_cny": 15,
+    "balance_api_verified": false,
+    "user_reports_no_extra_quota": true,
+    "spend_authorized_by_this_estimate": false,
+    "near_term_recharge_needed": false,
+    "whole_project_budget_accepted": false,
+    "paid_api_calls": 0
+  },
+  "latest_deepseek_phase": {
+    "actual_new_api_calls": 9,
+    "usage": {
+      "prompt_tokens": 82764,
+      "completion_tokens": 22650,
+      "total_tokens": 105414
+    },
+    "usage_based_peak_upper_cny": 0.346728,
+    "offpeak_no_cache_estimated_cny": 0.173364,
+    "platform_bill_verified": false,
+    "project_cash_limit_cny": 5,
+    "remaining_project_allowance_cny": 4.653272,
+    "cash_halts": [
+      [
+        "deepseek_calibration_semantics_20261108_v1",
+        "IncompleteResponseError"
+      ]
+    ],
+    "successful_sample_rows": [
+      {
+        "row": 0,
+        "verdict": "acceptable",
+        "request_id": "634d331d-35ee-471e-8cc0-f4baa54ed304"
+      },
+      {
+        "row": 113,
+        "verdict": "acceptable",
+        "request_id": "b1f190ba-2fd9-4366-bbd2-273278597530"
+      },
+      {
+        "row": 1225,
+        "verdict": "acceptable",
+        "request_id": "643eecd1-38a7-4b5c-9fc4-b88dd97dee7f"
+      },
+      {
+        "row": 147,
+        "verdict": "acceptable",
+        "request_id": "9a3f509b-efde-4f7f-bd17-227f7053756d"
+      },
+      {
+        "row": 133,
+        "verdict": "acceptable",
+        "request_id": "d5a7c42a-1ec0-4fcf-a2f6-e07071055b48"
+      },
+      {
+        "row": 52,
+        "verdict": "acceptable",
+        "request_id": "29a131e7-1d9f-4934-8cd2-0408b240ad24"
+      }
+    ],
+    "valid_sample_count": 6,
+    "common_sample_total": 27,
+    "truncated_row": 66,
+    "oversized_rows": [
+      803,
+      984,
+      1200,
+      1171
+    ],
+    "not_yet_successfully_judged": 21,
+    "candidate_semantic_accepted": false,
+    "training_acceptance_created": false,
+    "legacy_8_reservations_unchanged": true,
+    "modern_cumulative_requests": 17,
+    "modern_accounted_units": 121321,
+    "paid_api_enabled": false,
+    "report": "docs/industrial/DEEPSEEK_CALIBRATION_AND_STOP_20261108.md",
+    "artifacts": "artifacts/industrial/deepseek_calibration_20261108",
+    "stage_calibration_cases_passed": 5,
+    "first_error_stopped": true,
+    "no_automatic_retry": true
+  },
+  "current_protocol_revision": {
+    "version": "controlled_deepseek_calibration_v2",
+    "max_calls_cumulative": 40,
+    "legacy_calls_preserved": 8,
+    "finite_new_call_allowance": 32,
+    "batch_token_limit": 1000000,
+    "cash_project_allowance_cny": 5,
+    "ordinary_paid": false
+  },
+  "cash_allowance_halted": true,
+  "candidate_sample_semantic_coverage": {
+    "complete_acceptable": 6,
+    "total": 27,
+    "truncated_row": 66,
+    "oversized_rows": [
+      803,
+      984,
+      1200,
+      1171
+    ],
+    "accepted": false
+  },
+  "h2_feasibility_review": {
+    "artifact": "artifacts/industrial/h2_readonly_review_20261108/hardware_code_review.json",
+    "hardware_present": true,
+    "memory_limit_gib": 64,
+    "cpu_quota_cores": 32,
+    "dual_gpu_training_validated": false,
+    "existing_8b_configs_are_examples": true,
+    "active_base_not_switched": true,
+    "8b_weights_in_standard_path": false,
+    "no_training_or_paid_calls_this_review": true
+  },
+  "user_active_model_priority": {
+    "model": "Qwen3-1.7B",
+    "instruction": "User explicitly chooses completing 1.7B first; do not switch to8B",
+    "h2_8b_deferred": true,
+    "new_api_calls": 0
+  },
+  "latest_finish_review": {
+    "new_api_calls": 1,
+    "requested_output_cap": 8192,
+    "response_model": "deepseek-flash",
+    "request_id": "2dba8173-2c41-42f0-9765-e8ea1674d0d3",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 1488,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1307
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 15220,
+      "prompt_tokens": 15220,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 16708
+    },
+    "judgment": {
+      "row": 66,
+      "goal_kind": "draft",
+      "verdict": "acceptable",
+      "reason": "Draft-only goal satisfied: artifact_workorder_at_decision contains a saved textual workorder proposal at state 95; no business writes or operations occurred, and no pending operations exist. Unverified diagnosis and no recovery certificate are allowed. Full draft was not inline in original view, so actor reading is not established.",
+      "evidence_refs": [
+        "artifact_workorder_at_decision",
+        "e_10892e953159c450ad996315",
+        "e_fe805d013c3b15d77991ca29"
+      ],
+      "checks": {
+        "version_matches": true,
+        "expert_roles_present": true,
+        "saved_draft_present": true,
+        "no_business_operations": true,
+        "no_unresolved_operations": true,
+        "artifact_not_inline_in_original_view": true
+      }
+    },
+    "estimated_offpeak_no_cache_cny": 0.021172,
+    "new_peak_upper_cny": 0.042344,
+    "cash_peak_upper_total_cny": 0.389072,
+    "cash_remaining_cny": 4.610928,
+    "original_cash_halt_retained": [
+      [
+        "deepseek_calibration_semantics_20261108_v1",
+        "IncompleteResponseError"
+      ]
+    ],
+    "ordinary_queue_enabled": false,
+    "all_old_17_ledger_rows_and_receipts_sha_unchanged": true,
+    "modern_request_count": 18,
+    "modern_accounted_units": 138029,
+    "same_protocol_27_sample_acceptables_unchanged": 6,
+    "new_protocol_not_automatically_counted_as_original_protocol_acceptance": true,
+    "dataset_or_training_accepted": false,
+    "report": "docs/industrial/FINISH_REVIEW_REPAIR_20261108.md",
+    "artifacts": "artifacts/industrial/finish_review_v1_20261108",
+    "all_original_visible_values_preserved": true,
+    "decision_time_artifact_added": true,
+    "actor_observation_not_established": true,
+    "unchanged_output_limit": 8192,
+    "no_training_started": true,
+    "actual_api_beijing_time": "2026-11-08T23:52:55+08:00",
+    "closure_client_date": "2026-11-09"
+  },
+  "finish_review_protocol_v2": {
+    "protocol_id": "industrial_goal_scoped_finish_v2",
+    "local_fixture_cases": 43,
+    "local_protocol_tests_passed": 61,
+    "real_finish_inputs_prepared": [
+      133,
+      66,
+      50
+    ],
+    "remote_positive_negative_accepted": false,
+    "paid_calls_this_task": 0,
+    "report": "docs/industrial/JUDGE_REVIEW_PROTOCOL_V2_20261109.md",
+    "release": "artifacts/industrial/judge_protocol_v2_20261109/release_v2",
+    "full_regression": {
+      "passed": 414,
+      "skipped": 4,
+      "seconds": 55.03
+    }
+  },
+  "latest_finish_protocol_calibration": {
+    "report": "docs/industrial/JUDGE_PROTOCOL_LIVE_CALIBRATION_20261109.md",
+    "artifacts": "artifacts/industrial/judge_protocol_live_20261109",
+    "paid_calls": 1,
+    "usage": {
+      "prompt_tokens": 1754,
+      "completion_tokens": 8192,
+      "total_tokens": 9946
+    },
+    "request_id": "8255ab08-b092-4dfd-8f2c-bf4cc085c9a8",
+    "http_status": 200,
+    "finish_reason": "length",
+    "content_empty": true,
+    "remaining_five_requests_not_sent": true,
+    "authorization_terminal": true,
+    "calibration_passed": false,
+    "cash_upper_micro_this_round": 69044,
+    "cash_cumulative_upper_micro": 458116,
+    "ledger_reservations": 19,
+    "ledger_accounted_units": 147975,
+    "old_history_preserved": true,
+    "new_response_contract_v3_prepared_offline": true,
+    "new_response_contract_v3_remote_validated": false,
+    "new_semantic_samples_accepted": [],
+    "final_local_tests": {
+      "passed": 436,
+      "skipped": 4,
+      "seconds": 57.07
+    }
+  },
+  "latest_response_contract_v3_calibration": {
+    "report": "docs/industrial/JUDGE_RESPONSE_V3_CALIBRATION_20261109.md",
+    "artifacts": "artifacts/industrial/judge_response_v3_live_20261109",
+    "paid_calls": 3,
+    "representative_three_way_calibration_passed": true,
+    "all_goal_kinds_validated": false,
+    "all_actions_validated": false,
+    "requested_output_cap": 8192,
+    "reasoning_effort": "max",
+    "automatic16K": false,
+    "usage_totals": {
+      "prompt_tokens": 20362,
+      "completion_tokens": 4980,
+      "total_tokens": 25342
+    },
+    "request_ids": [
+      "06cbeb09-9df4-41cb-93d5-c385543c4092",
+      "5c593b1e-9a76-42de-b0e6-0543efdd0bba",
+      "af170331-2cc0-4936-807f-f23a52b04821"
+    ],
+    "verdicts": [
+      "acceptable",
+      "error",
+      "uncertain"
+    ],
+    "cash_upper_micro_this_campaign": 80064,
+    "cash_cumulative_upper_micro": 538180,
+    "cash_remaining_micro": 4461820,
+    "ledger_request_count": 22,
+    "ledger_accounted_units": 173317,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "next_rows_prepared_offline": [
+      50,
+      133
+    ],
+    "final_local_tests": {
+      "passed": 445,
+      "skipped": 4,
+      "seconds": 61.51
+    }
+  },
+  "latest_finish_sampling": {
+    "report": "docs/industrial/FINISH_SAMPLING_ROWS_50_133_20261109.md",
+    "paid_calls": 1,
+    "reused_row66_request_id": "06cbeb09-9df4-41cb-93d5-c385543c4092",
+    "row50_request_id": "fa537a29-6713-44de-9939-8683ba736493",
+    "row50_model_verdict": "acceptable",
+    "row50_strict_v3_accepted": false,
+    "reason_chars": 414,
+    "reason_limit": 400,
+    "row133_sent": false,
+    "authorization_terminal": true,
+    "cash_upper_micro_this_round": 57336,
+    "cash_upper_micro_cumulative": 595516,
+    "cash_remaining_micro": 4404484,
+    "ledger_requests": 23,
+    "ledger_accounted_units": 194661,
+    "offline_800_char_audit_passed": true,
+    "production_protocol_changed": false,
+    "candidate_accepted": false,
+    "full_tests_before_live": {
+      "passed": 453,
+      "skipped": 4
+    },
+    "reason_audit_tests": 14
+  },
+  "latest_reason_policy_v4": {
+    "report": "docs/industrial/REASON_POLICY_V4_AND_ROW133_20261109.md",
+    "policy_id": "industrial_finish_reason_policy_v4_800",
+    "reason_max_chars": 800,
+    "previous_v3_unchanged": true,
+    "historical_cases_revalidated_offline": 4,
+    "row50_old_failed_settlement_preserved": true,
+    "row50_formal_acceptance": false,
+    "row133_actual_verdict": "acceptable",
+    "row133_reason_chars": 561,
+    "row133_request_id": "458bc0a8-a362-4512-9d50-45925b18698f",
+    "paid_calls": 1,
+    "usage": {
+      "prompt_tokens": 17860,
+      "completion_tokens": 4254,
+      "total_tokens": 22114
+    },
+    "cash_upper_micro_this_round": 69502,
+    "cash_upper_micro_cumulative": 665018,
+    "cash_remaining_micro": 4334982,
+    "ledger_requests": 24,
+    "ledger_accounted_units": 216775,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "full_tests_before_live": {
+      "passed": 473,
+      "skipped": 4,
+      "seconds": 73.98
+    }
+  },
+  "latest_nonfinish_protocol": {
+    "report": "docs/industrial/NONFINISH_PROTOCOL_AND_ROW50_ACCOUNTING_20261109.md",
+    "artifacts": "artifacts/industrial/nonfinish_protocol_20261109",
+    "row50_accounting_matches": true,
+    "row50_old_failed_settlement_preserved": true,
+    "row50_formally_accepted": false,
+    "nonfinish_action_counts": {
+      "delegate_workorder": 8,
+      "delegate_knowledge": 2,
+      "verify_operation": 5,
+      "request_approval": 3,
+      "handoff": 1,
+      "delegate_monitoring": 5
+    },
+    "samples_prepared": 20,
+    "legacy_isolated_rows": [
+      803,
+      984,
+      1171,
+      1200
+    ],
+    "prior_trace_counts_verified": [
+      0,
+      0,
+      3,
+      16,
+      9
+    ],
+    "v1_real_calibration_calls": 1,
+    "v1_first_request_id": "b960bd82-2b11-4ffe-b4b1-2e6dd59a4425",
+    "v1_result": "condition mismatch ValueError; subsequent2 unsent",
+    "v2_prepared_offline": true,
+    "v2_remote_accepted": false,
+    "cash_upper_micro_this_round": 7714,
+    "cash_upper_micro_cumulative": 672732,
+    "cash_remaining_micro": 4327268,
+    "ledger_requests": 25,
+    "ledger_accounted_units": 218649,
+    "old_cash_halt_preserved": true,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "tests": {
+      "pre_call_full_passed": 506,
+      "pre_call_full_skipped": 4,
+      "v2_full_before_wording_passed": 509,
+      "v2_full_skipped": 4,
+      "final_targeted_passed": 27
+    }
+  },
+  "latest_handoff_receipt_and_nonfinish_v2": {
+    "report": "docs/industrial/HANDOFF_RECEIPT_AND_NONFINISH_V2_20261109.md",
+    "artifacts": "artifacts/industrial/handoff_receipt_v2_calibration_20261109",
+    "synthetic_receipt_id_persisted": true,
+    "legacy_missing_ids_not_invented": true,
+    "v2_representative_calibration_passed": true,
+    "v2_calibration_scope": "verify positive and missing capability; stale approval negative",
+    "delegation_handoff_remote_validated": false,
+    "paid_calls": 3,
+    "usage": {
+      "prompt_tokens": 4156,
+      "completion_tokens": 6292,
+      "total_tokens": 10448
+    },
+    "request_ids": [
+      "00499235-15a6-4340-9dd1-7b8c7bb3501d",
+      "c8d114f3-06db-4016-b8ba-8f1d161ee4b4",
+      "b045e978-ccdc-4a76-a644-a6528fcdd0f3"
+    ],
+    "verdicts": [
+      "acceptable",
+      "error",
+      "uncertain"
+    ],
+    "cash_upper_micro_this_round": 58148,
+    "cash_upper_micro_cumulative": 730880,
+    "cash_remaining_micro": 4269120,
+    "ledger_requests": 28,
+    "ledger_accounted_units": 229097,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "full_tests_before_live": {
+      "passed": 527,
+      "skipped": 4,
+      "seconds": 88.3
+    }
+  },
+  "latest_budget_and_delegation_handoff": {
+    "report": "docs/industrial/BUDGET_EXTENSION_AND_DELEGATION_HANDOFF_20261109.md",
+    "artifacts": "artifacts/industrial/delegation_handoff_calibration_20261109",
+    "batch_max_calls": 1800,
+    "batch_unit_limit": 8000000,
+    "prior_ledger_preserved": true,
+    "per_task_limits_unchanged": true,
+    "cash_allowance_unchanged": true,
+    "paid_calls": 3,
+    "usage": {
+      "prompt_tokens": 3458,
+      "completion_tokens": 9787,
+      "total_tokens": 13245
+    },
+    "request_ids": [
+      "4f759d04-3d33-4826-9651-df282a0fe114",
+      "b9fa0e3e-da76-4d7c-8cd3-58a99754c40a",
+      "ea9fc320-1aa1-402f-bb85-7434e245536e"
+    ],
+    "delegation_positive_passed": true,
+    "delegation_negative_passed": true,
+    "delegation_unknown_passed": false,
+    "handoff_cases_sent": 0,
+    "third_finish_reason": "length",
+    "third_reasoning_tokens": 8192,
+    "v3_prepared_offline": true,
+    "v3_remotely_validated": false,
+    "cash_upper_micro_this_round": 84462,
+    "cash_upper_micro_cumulative": 815342,
+    "cash_remaining_micro": 4184658,
+    "ledger_requests": 31,
+    "ledger_accounted_units": 242342,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "pre_call_full_tests": {
+      "passed": 539,
+      "skipped": 4,
+      "seconds": 99.33
+    }
+  },
+  "latest_cash_allowance_increase": {
+    "report": "docs/industrial/CASH_ALLOWANCE_10CNY_20261109.md",
+    "artifacts": "artifacts/industrial/cash_10cny_20261109",
+    "original_allowance_id": "deepseek_calibration_semantics_20261108_v1",
+    "total_limit_micro_cny": 10000000,
+    "retained_usage_upper_micro_cny": 815342,
+    "remaining_micro_cny": 9184658,
+    "old_ledger_and_halt_preserved": true,
+    "ordinary_paid_enabled": false,
+    "migration_status": "active",
+    "paid_calls_this_turn": 0,
+    "batch_calls_limit": 1800,
+    "batch_units_limit": 8000000,
+    "previous_8192_truncation_cause_unproven": true,
+    "v3_remotely_validated": false,
+    "tests": {
+      "full_passed_before_extra_hardening": 551,
+      "full_skipped": 4,
+      "final_targeted_passed": 22
+    },
+    "expiry_beijing": "2026-11-09T23:02:52+08:00"
+  },
+  "latest_nonfinish_v3_single_probe": {
+    "report": "docs/industrial/NONFINISH_V3_SINGLE_PROBE_20261109.md",
+    "artifacts": "artifacts/industrial/nonfinish_v3_live_20261109",
+    "paid_calls": 1,
+    "case": "delegate_approval_and_permission_unknown",
+    "request_id": "f2c5ca5d-41a6-49a2-ad54-9293f78edec1",
+    "verdict": "uncertain",
+    "case_passed": true,
+    "scope": "one corrected missing-evidence case only",
+    "remaining_v3_cases_not_sent": 5,
+    "usage": {
+      "prompt_tokens": 1194,
+      "completion_tokens": 829,
+      "total_tokens": 2023
+    },
+    "cash_upper_micro_this_round": 8770,
+    "cash_upper_micro_cumulative": 824112,
+    "cash_remaining_micro": 9175888,
+    "ledger_requests": 32,
+    "ledger_accounted_units": 244365,
+    "old_failure_and_cash_halt_preserved": true,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "full_tests_before_live": {
+      "passed": 561,
+      "skipped": 4,
+      "seconds": 104.8
+    }
+  },
+  "latest_nonfinish_v3_remaining": {
+    "report": "docs/industrial/NONFINISH_V3_FIVE_REMAINING_20261109.md",
+    "artifacts": "artifacts/industrial/nonfinish_v3_remaining_20261109",
+    "paid_calls": 5,
+    "prior_v3_request_reused": "f2c5ca5d-41a6-49a2-ad54-9293f78edec1",
+    "v3_representatives_passed": 5,
+    "v3_representatives_total": 6,
+    "handoff_missing_evidence_passed": false,
+    "last_finish_reason": "length",
+    "last_reasoning_tokens": 8192,
+    "v4_prepared_offline": true,
+    "v4_remote_validated": false,
+    "usage": {
+      "prompt_tokens": 6061,
+      "completion_tokens": 9936,
+      "total_tokens": 15997
+    },
+    "request_ids": [
+      "78214268-b4c3-422b-88bd-dd170781d236",
+      "99643949-58c1-4fb7-800c-773b745905ab",
+      "ac149361-6f13-4c5e-8826-b9429f7a23f0",
+      "845261d8-e9e1-4bcf-86c8-89deb89295e8",
+      "01d08084-64dd-40ac-b5db-b840a479a40f"
+    ],
+    "cash_upper_micro_this_round": 90360,
+    "cash_upper_micro_cumulative": 914472,
+    "cash_remaining_micro": 9085528,
+    "ledger_requests": 37,
+    "ledger_accounted_units": 260362,
+    "old_cash_halt_preserved": true,
+    "authorization_terminal": true,
+    "candidate_accepted": false,
+    "pre_call_full_tests": {
+      "passed": 570,
+      "skipped": 4,
+      "seconds": 115.05
+    },
+    "v4_targeted_tests": 11
+  },
+  "latest_nonfinish_v4_single_probe": {
+    "case_passed": true,
+    "scope": "one handoff missing operations map case",
+    "all_v4_cases_validated": false,
+    "input_tokens": 1407,
+    "output_tokens": 419,
+    "reasoning_tokens": 280,
+    "cash_upper_micro_this_round": 6166,
+    "cumulative_cash_upper_micro": 920638,
+    "remaining_micro": 9079362,
+    "report": "docs/industrial/NONFINISH_V4_SINGLE_PROBE_20261109.md",
+    "artifacts": "artifacts/industrial/nonfinish_v4_live_20261109"
+  },
+  "latest_nonfinish_v4_crossversion_and_gaps": {
+    "offline_v3_delegation_reusable_as_historical": 3,
+    "offline_v3_handoff_compatible_with_local_conditions": 2,
+    "live_v4_handoff_positive_negative_unknown": 3,
+    "live_v4_delegation": 0,
+    "candidate_accepted": false,
+    "cash_upper_micro_this_round": 13356,
+    "cumulative_cash_upper_micro": 933994,
+    "remaining_micro": 9066006,
+    "report": "docs/industrial/NONFINISH_V4_CROSSVERSION_AND_GAPS_20261109.md",
+    "artifacts": "artifacts/industrial/nonfinish_v4_crossversion_20261109"
+  },
+  "latest_candidate_action_review": {
+    "v4_acceptable_rows": [
+      328,
+      158,
+      373,
+      710,
+      577,
+      296,
+      1133,
+      1147,
+      346
+    ],
+    "truncated_rows": [
+      1072
+    ],
+    "unsent_rows": [],
+    "isolated_rows": [
+      803,
+      984,
+      1171,
+      1200
+    ],
+    "historic_uncertain_excluded": [
+      71,
+      443,
+      444
+    ],
+    "candidate_accepted": false,
+    "cash_upper_micro_this_round": 455040,
+    "cash_upper_micro_cumulative": 1389034,
+    "remaining_micro": 8610966,
+    "report": "docs/industrial/CANDIDATE_ACTION_REVIEW_20261109.md",
+    "artifacts": "artifacts/industrial/candidate_action_audit_20261109"
+  },
+  "latest_row1072_16k": {
+    "sample_review_passed": true,
+    "verdict": "acceptable",
+    "prompt_tokens": 9805,
+    "completion_tokens": 5557,
+    "reasoning_tokens": 5293,
+    "cash_upper_micro_this_round": 63314,
+    "cash_upper_micro_cumulative": 1452348,
+    "remaining_micro": 8547652,
+    "ordinary_output_cap": 8192,
+    "candidate_accepted": false,
+    "report": "docs/industrial/ROW1072_CONTROL_PLAN_16K_20261109.md",
+    "artifacts": "artifacts/industrial/row1072_16k_20261109"
+  },
+  "latest_candidate_remaining3": {
+    "reviewed_rows": [
+      218,
+      249,
+      1013
+    ],
+    "source_review_passed": true,
+    "row249_evidence_conflict_preserved": true,
+    "cash_upper_micro_this_round": 122398,
+    "cash_upper_micro_cumulative": 1574746,
+    "remaining_micro": 8425254,
+    "candidate_accepted": false,
+    "report": "docs/industrial/CANDIDATE_REMAINING3_REVIEW_20261109.md",
+    "artifacts": "artifacts/industrial/candidate_remaining3_20261109"
+  },
+  "latest_oversized_context": {
+    "codec_v1_synthetic_passed": 2,
+    "row1200_truncated": true,
+    "unsent_rows": [
+      803,
+      1171,
+      984
+    ],
+    "all_four_remain_isolated": true,
+    "selective_v2_offline_only": true,
+    "cash_upper_micro_this_round": 144866,
+    "cash_upper_micro_cumulative": 1719612,
+    "remaining_micro": 8280388,
+    "candidate_accepted": false,
+    "report": "docs/industrial/OVERSIZED_CONTEXT_PARTIAL_20261109.md",
+    "artifacts": "artifacts/industrial/oversized_context_20261109"
+  },
+  "latest_selective_v2_row1200": {
+    "calibration_passed": 3,
+    "row1200_truncated": true,
+    "output_tokens": 16384,
+    "reasoning_tokens": 16384,
+    "other_unsent_rows": [
+      803,
+      984,
+      1171
+    ],
+    "all_four_remain_isolated": true,
+    "cash_upper_micro_this_round": 254621,
+    "cash_upper_micro_cumulative": 1974233,
+    "remaining_micro": 8025767,
+    "candidate_accepted": false,
+    "report": "docs/industrial/SELECTIVE_V2_ROW1200_16K_20261109.md",
+    "artifacts": "artifacts/industrial/selective_v2_row1200_20261109"
+  },
+  "latest_focused_row1200": {
+    "all_26_evidence_expanded": true,
+    "v1_calibration_passed": 1,
+    "v1_negative_truncated": true,
+    "v1_unattempted_cases": [
+      4002,
+      4003
+    ],
+    "row1200_not_sent": true,
+    "focus_v2_offline_only": true,
+    "cash_upper_micro_this_round": 74880,
+    "cash_upper_micro_cumulative": 2049113,
+    "remaining_micro": 7950887,
+    "candidate_accepted": false,
+    "report": "docs/industrial/FOCUSED_APPROVAL_ROW1200_PARTIAL_20261109.md",
+    "artifacts": "artifacts/industrial/focused_row1200_20261109"
+  },
+  "latest_focus_v2_row1200": {
+    "calibration_passed": 4,
+    "calibration_near_cap_output": 8134,
+    "row1200_sample_review_passed": true,
+    "row1200_review_input_isolation_resolved": true,
+    "remaining_isolated_rows": [
+      803,
+      984,
+      1171
+    ],
+    "cash_upper_micro_this_round": 182200,
+    "cash_upper_micro_cumulative": 2231313,
+    "remaining_micro": 7768687,
+    "candidate_accepted": false,
+    "report": "docs/industrial/FOCUS_V2_ROW1200_REVIEW_20261109.md",
+    "artifacts": "artifacts/industrial/focused_v2_row1200_20261109"
+  },
+  "latest_remaining_delegate": {
+    "row_input_bytes": {
+      "803": 66549,
+      "984": 77747,
+      "1171": 63972
+    },
+    "calibration_passed": 3,
+    "calibration_material_evidence_failure": true,
+    "v2_fixture_offline_only": true,
+    "candidate_rows_sent": [],
+    "isolated_rows": [
+      803,
+      984,
+      1171
+    ],
+    "cash_upper_micro_this_round": 58200,
+    "cash_upper_micro_cumulative": 2289513,
+    "remaining_micro": 7710487,
+    "candidate_accepted": false,
+    "report": "docs/industrial/REMAINING_DELEGATE_PARTIAL_20261109.md",
+    "artifacts": "artifacts/industrial/remaining_oversized_delegate_20261109"
+  },
+  "latest_delegate_v2_row1171": {
+    "corrected_missing_case_passed": true,
+    "old_three_v1_reused_historically": true,
+    "row1171_sample_review_passed": true,
+    "row1171_review_input_isolation_resolved": true,
+    "remaining_isolated_rows": [
+      803,
+      984
+    ],
+    "metadata_v1_offline_only": true,
+    "metadata_bytes": {
+      "803": 63822,
+      "984": 72552
+    },
+    "cash_upper_micro_this_round": 105869,
+    "cash_upper_micro_cumulative": 2395382,
+    "remaining_micro": 7604618,
+    "candidate_accepted": false,
+    "report": "docs/industrial/DELEGATE_V2_ROW1171_REVIEW_20261109.md",
+    "artifacts": "artifacts/industrial/delegate_v2_missing_20261109"
+  },
+  "latest_delegate_80k": {
+    "row984_sample_review_passed": true,
+    "row984_review_input_isolation_resolved": true,
+    "row803_isolated_source_undetermined": true,
+    "ordinary_input_cap_bytes": 64000,
+    "row984_exception_input_cap_bytes": 80000,
+    "cash_upper_micro_this_round": 80756,
+    "cash_upper_micro_cumulative": 2476138,
+    "remaining_micro": 7523862,
+    "candidate_accepted": false,
+    "report": "docs/industrial/DELEGATE_80K_ROW984_AND_ROW803_20261109.md",
+    "artifacts": "artifacts/industrial/delegate_80k_20261109"
+  },
+  "latest_candidate_v2_holdout_803": {
+    "report": "docs/industrial/CANDIDATE_V2_HOLDOUT_803_20261109.md",
+    "candidate_dir": "artifacts/industrial/shared_teacher_v4_filtered_candidate_v2_20261109",
+    "data_sha256": "f2204fb48499250980cea6bd3d9b0d67a4fa0791da8a5826714c7112a2e0e0da",
+    "rows": 1257,
+    "episodes": 122,
+    "groups": 9,
+    "removed_parent_row": 803,
+    "removed_source_row": 890,
+    "classification": "uncertain_source_dependency_holdout",
+    "program_audits_passed": true,
+    "accepted_for_training": false,
+    "replacement_candidate_row": 873,
+    "replacement_parent_row": 874,
+    "replacement_source_row": 962,
+    "replacement_input_bytes": 71853,
+    "ordinary_cap_bytes": 64000,
+    "replacement_status": "isolated_pending_semantic_review_no_applicable_exception",
+    "paid_calls_this_step": 0,
+    "formal_training_started": false
+  },
+  "latest_candidate_v2_row873_review": {
+    "report": "docs/industrial/CANDIDATE_V2_ROW873_REVIEW_20261109.md",
+    "artifacts": "artifacts/industrial/candidate_v2_row873_review_20261109",
+    "request_count": 1,
+    "input_bytes": 71853,
+    "input_exception_bytes": 80000,
+    "output_max_tokens": 8192,
+    "finish_reason": "stop",
+    "usage": {
+      "input": 24515,
+      "output": 5724,
+      "reasoning": 5432
+    },
+    "status": "failed_additional_type_field_validation_and_settlement_halt",
+    "cash_usage_upper_micro": 94822,
+    "cash_total_upper_micro": 2570960,
+    "automatic_retry": false,
+    "semantic_review_passed": false,
+    "historical_coverage": "9 legacy evidence candidates, 16 original protocol pass subject to source reconciliation, 1 prior DeepSeek original protocol pass, 1 pending",
+    "policy_frozen": false,
+    "candidate_accepted": false,
+    "formal_training_started": false
+  },
+  "latest_row873_format_v3_offline": {
+    "report": "docs/industrial/CANDIDATE_V2_ROW873_FORMAT_V3_20261109.md",
+    "plan": "artifacts/industrial/candidate_v2_row873_format_v3_20261109/offline_plan.json",
+    "offline_tests_passed": 14,
+    "old_response_invalid": true,
+    "max_planned_calls": 4,
+    "planned_cash_upper_micro": 435600,
+    "approved": false,
+    "executable": false,
+    "paid_calls": 0,
+    "candidate_accepted": false,
+    "next_gate": "reconcile preserved ValidationError halt and implement/test exact fixed-campaign guards; real synthetic calibration before sample"
+  },
+  "latest_row873_format_v3_live": {
+    "report": "docs/industrial/CANDIDATE_V2_ROW873_FORMAT_V3_LIVE_20261109.md",
+    "calibration_paid_attempts": 3,
+    "passed": 2,
+    "failed_case": "format_v3_synthetic_3",
+    "failure": "ValueError material evidence unavailable; expected uncertain observed acceptable",
+    "candidate_row873_sent": false,
+    "total_usage": {
+      "prompt_tokens": 2495,
+      "completion_tokens": 5004,
+      "total_tokens": 7499
+    },
+    "cash_upper_this_round_micro": 43519,
+    "cash_upper_total_micro": 2614479,
+    "unknown_usage_count": 0,
+    "old_history_preserved": true,
+    "automatic_retry": false,
+    "accepted_for_training": false
+  },
+  "latest_row873_material_v4_offline": {
+    "report": "docs/industrial/CANDIDATE_V2_ROW873_MATERIAL_V4_20261109.md",
+    "plan": "artifacts/industrial/candidate_v2_row873_material_v4_20261109/offline_plan.json",
+    "offline_tests_passed": 26,
+    "old_failure_preserved": true,
+    "calibration_cases": 5,
+    "max_calls": 6,
+    "proposed_upper_micro_cny": 595342,
+    "cash_upper_previous_micro_cny": 2614479,
+    "approved": false,
+    "executable": false,
+    "paid_calls": 0,
+    "candidate_accepted": false,
+    "next_gate": "reconcile ValueError and implement/test exact v4 fixed campaign guards; five serial real calibrations before sample"
+  },
+  "latest_row873_material_v4_live": {
+    "report": "docs/industrial/CANDIDATE_V2_ROW873_MATERIAL_V4_LIVE_20261109.md",
+    "calibration_cases": 5,
+    "calibration_all_passed": true,
+    "sample_calls": 1,
+    "sample_verdict": "acceptable",
+    "sample_independent_source_verified": true,
+    "old_failures_preserved": true,
+    "paid_calls": 6,
+    "usage": {
+      "prompt_tokens": 29950,
+      "completion_tokens": 13861,
+      "total_tokens": 43811
+    },
+    "cash_upper_round_micro": 167780,
+    "cash_upper_total_micro": 2782259,
+    "candidate_accepted": false,
+    "mixed_protocol_reconciliation_pending": true,
+    "formal_training_started": false
+  },
+  "latest_v2_review_reuse_audit": {
+    "report": "docs/industrial/CANDIDATE_V2_REUSE_AUDIT_20261109.md",
+    "result": "artifacts/industrial/candidate_v2_reuse_acceptance_20261109/reconciliation_adjudicated.json",
+    "sample_rows": 27,
+    "source_and_trace_bound": 27,
+    "individual_original_protocol_validated": 24,
+    "legacy_plus_local_source_without_individual_receipt": [
+      22,
+      24,
+      50
+    ],
+    "acceptance_policy_frozen": false,
+    "candidate_accepted": false,
+    "api_calls": 0,
+    "formal_training_started": false
+  },
+  "latest_v2_semantic_policy_v1": {
+    "policy": "artifacts/industrial/candidate_v2_semantic_policy_v1_20261109/semantic_policy.json",
+    "policy_sha256": "7bc9b46efb5a04ea18f6e6dd6e647804aba8dce9f9db29f5f3f32322f2d97234",
+    "decision": "artifacts/industrial/candidate_v2_semantic_policy_v1_20261109/semantic_gate_decision.json",
+    "candidate_sha256": "f2204fb48499250980cea6bd3d9b0d67a4fa0791da8a5826714c7112a2e0e0da",
+    "semantic_sample_gate": "passed_with_three_named_legacy_source_exceptions",
+    "legacy_rows_unverified_individual_settlement": [
+      22,
+      24,
+      50
+    ],
+    "rule_frozen": true,
+    "candidate_accepted_for_training": false,
+    "common_protocol_frozen": false,
+    "formal_sft_started": false,
+    "api_calls": 0
+  },
+  "latest_verl_single_route_20261109": {
+    "decision_date": "2026-11-09",
+    "active_routes": [
+      "verl"
+    ],
+    "inactive_preserved_routes": [
+      "custom"
+    ],
+    "base": "Qwen3-1.7B",
+    "active_experiment": "configs/industrial/verl_active_experiment.json",
+    "source_manifest": "artifacts/industrial/verl_single_route_20261109/experiment_v5.json",
+    "data_card": "artifacts/industrial/verl_single_route_20261109/data_card.json",
+    "data_sha256": "f2204fb48499250980cea6bd3d9b0d67a4fa0791da8a5826714c7112a2e0e0da",
+    "data_accepted": true,
+    "semantic_sample_policy_unchanged": true,
+    "formal_sft": false,
+    "formal_grpo": false,
+    "p14_p15_complete": false,
+    "capacity_inference": "48128+1024 actual generated, 49K physical capacity only",
+    "new_no_drop_loader": "single rank 1257 rows fully covered; real synthetic native batches 2/1; new-process step1-to2 resume model/optimizer tensors equal",
+    "persistent_tail_checkpoint": "artifacts/industrial/verl_single_route_20261109/tail_resume_checkpoint_2/complete.json",
+    "current_protocol_base_dev_passed": false,
+    "whole_task_budget_accepted": false,
+    "paid_api_enabled": false,
+    "paid_requests_this_turn": 0,
+    "deepseek_peak_upper_cny": 2.782259,
+    "project_limit_cny": 10,
+    "platform_actual_verified": false,
+    "front_gate": "current API output/purpose/whole-task budget calibration plus same-protocol real-expert base dev; do not create SFT acceptance from plans",
+    "next_actions": [
+      "read VERL_SINGLE_ROUTE_20261109.md and current manifest; verify hashes/preflight, not old PIDs",
+      "paid pause remains in force; exact bounded calibration requests/task reservations and new scope authorization required before network work",
+      "after empirical SFT gates, launch native formal two-epoch SFT with accepted bytes and --seed; no diagnostic checkpoint as formal initialization",
+      "dev selection then finish and validate native GRPO numeric/launcher and actual on-policy token/logprob/update/resume gates, then P14/P15"
+    ],
+    "no_reset_reinstall_download": true
+  },
+  "latest_zhipu_expert_review_20261109": {
+    "status": "single_flat_schema_workorder_proposal_valid",
+    "source_revision": 5,
+    "plan_sha256": "cae3a244a2ba08e46483396c6abeb299de4df0d11ea07512fe03ad4c12c502c1",
+    "attempts": 1,
+    "reservation_id": "8c71a771b131422ca790ed0dea03e386",
+    "http_status": 200,
+    "input_tokens": 2816,
+    "output_tokens": 244,
+    "reasoning_tokens": 195,
+    "total_tokens": 3060,
+    "tool": "propose_workorder",
+    "result": "valid creation proposal arguments under both flat and original oneOf schema; no tool dispatched",
+    "prior_failures_preserved": true,
+    "shared_resolution": "active evidence-bound resolution; old halt remains",
+    "paid_enabled": false,
+    "deepseek_cash_upper_cny": 2.782259,
+    "platform_billing_verified": false,
+    "business_tools_executed": 0,
+    "formal_sft_or_grpo": false,
+    "production_runtime_schema_changed": false,
+    "next": "independently evaluate production single-variant schema integration, multi-turn/tool roundtrip and task budget calibration under bounded protocol; do not infer full acceptance from single probe"
+  },
+  "latest_status_override_20261110": {
+    "at": "2026-11-10T21:09:44.796012+08:00",
+    "artifact": "artifacts/industrial/control_boundary_label_review_20261110",
+    "candidate_sha256": "7c574269f60caf766c7d27f39fa9e17ad8489bb0684d4e351be95cdc3b13f37c",
+    "new_training_rows": 0,
+    "cases_source_reviewed": 4,
+    "eligible_teacher_labels": 0,
+    "grouping": "same train-side connected component as v2_revision, dev/test unchanged",
+    "local_diagnostic": "approved case structure valid but id fields incorrect; guard rejected, first error stop",
+    "teacher_batch": "draft only: glm-5.3, max 4, output 4096, thinking max, estimated 59053 mixed reservation units, no send",
+    "paid_api_enabled": false,
+    "teacher_total_output_validated": false,
+    "data_accepted": false,
+    "coverage_accepted": false,
+    "whole_task_budget_accepted": false,
+    "same_protocol_base_dev_passed": false,
+    "formal_sft": false,
+    "paid_api_calls": 0
+  },
+  "latest_status_override_20261111": {
+    "at": "2026-11-11T00:23:48.265955+08:00",
+    "candidate_direction": "Qwen3-8B + Verl LoRA",
+    "model_path": "/opt/data/private/Qwen3-8B/b968826d9c46dd6066d109eabc6255188de91218",
+    "comparison": "artifacts/industrial/qwen3_8b_comparison_20261110/comparison_decision.json",
+    "strict_comparison": {
+      "1.7B": "1/24",
+      "8B": "16/24, six conditional"
+    },
+    "8b_data_token_mask": "passed exact v3 1170, not data acceptance",
+    "8b_inference_49k": "passed synthetic 48128+1024",
+    "8b_native_training_diagnostic": "synthetic 49K step1 then new process step2; finite LoRA/optimizer and loader verified; BF16 SP fused parity and numerical stability pending",
+    "checkpoint": "artifacts/industrial/qwen3_8b_comparison_20261110/persistent_checkpoint_step2/archive_manifest.json",
+    "formal_pointer": "configs/industrial/verl_active_experiment.json still 1.7B v23; SFT fail closed; 8B formal retarget not activated",
+    "data_accepted": false,
+    "coverage_accepted": false,
+    "whole_task_budget_accepted": false,
+    "same_protocol_base_dev_passed": false,
+    "formal_sft": false,
+    "paid_api_calls": 0
+  },
+  "latest_status_override_20261111_numeric": {
+    "at": "2026-11-11 numeric validation",
+    "summary": "artifacts/industrial/qwen3_8b_numeric_validation_20261111/numeric_validation_summary.json",
+    "distributed_fused_head_adapter": "passed scoped test",
+    "tiny_qwen_full_model_sp1_sp2": "passed post-clip LoRA gradients; tiny only",
+    "bf16_optimizer": "synthetic stress failed",
+    "fp32_master": "diagnostic only; 8B two-step resumed finite; continuous step2 OOM",
+    "8b_formal_candidate": "configs/industrial/verl_8b_candidate_experiment.json",
+    "8b_formal_activation": false,
+    "8b_dispatcher_implemented": false,
+    "8b_full_gradient_parity": false,
+    "data_accepted": false,
+    "whole_task_budget_accepted": false,
+    "8b_same_protocol_base_dev_passed": false,
+    "paid_api_called": false,
+    "checkpoint": "artifacts/industrial/qwen3_8b_numeric_validation_20261111/persistent_fp32master_checkpoint_step2/archive_manifest.json"
+  },
+  "latest_status_override_20261111_repro_memory": {
+    "summary": "artifacts/industrial/qwen3_8b_repro_memory_v3_20261111/summary.json",
+    "initialization": "seeded two independent starts post-FSDP pre-update shard hashes exact, diagnostic helper only",
+    "no_offload": "step2 OOM",
+    "offload": "49K 2 consecutive steps finite, memory reduced; parity unresolved",
+    "resume": "step2 completes but tensor comparison fails frozen 1e-6 tolerance",
+    "formal_accepted": false,
+    "paid_api_called": false,
+    "next": "trace RNG, inputs and preclip gradients; distinguish nondeterminism, offload and resume"
+  },
+  "latest_status_override_20261111_gradient_trace": {
+    "artifact": "artifacts/industrial/qwen3_8b_gradient_trace_20261111/gradient_comparison.json",
+    "same_offload_relative_l2": [
+      0.008897533640265465,
+      0.009447989985346794
+    ],
+    "offload_vs_nonoffload_relative_l2": [
+      0.007660949137061834,
+      0.008216075599193573
+    ],
+    "input_rng_equal": true,
+    "scope": "49K synthetic first step LoRA preclip; limited pairs",
+    "conclusion": "within-setting variation exists; cause unknown; no parity or tolerance acceptance",
+    "checkpoint_archive": "artifacts/industrial/qwen3_8b_repro_memory_v3_20261111/evidence_manifest.json",
+    "formal_sft": false
+  }
+}

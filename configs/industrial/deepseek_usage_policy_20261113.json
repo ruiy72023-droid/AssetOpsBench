@@ -1,0 +1,29 @@
+{
+  "schema": "assetopsbench_user_deepseek_usage_policy_v1",
+  "effective_date": "2026-11-13",
+  "authorization_source": "user instruction in this project session",
+  "user_instruction": "不要舍不得用Deepseek的API，需要的时候尽管用，额度不要限制的太死。",
+  "use_when_needed": [
+    "semantic review",
+    "difficult evidence and action cases",
+    "Judge calibration and validation",
+    "protocol failure analysis",
+    "later agreed experiment reviews"
+  ],
+  "avoid_underusing_for_small_cost_savings": true,
+  "routine_necessary_calls_require_repeated_user_confirmation": false,
+  "budget_mode": "phase-sized and adjustable according to concrete work",
+  "initial_cumulative_project_allowance_cny": 50,
+  "authorization_window_days": 30,
+  "migration_result": {
+    "path": "/opt/data/private/AssetOpsBench/artifacts/industrial/deepseek_budget_renewal_20261113/result.json",
+    "sha256": "27daa94136d5425c71b1b8763f6c4a6751727cd5434ea58c9f27525e89c7fc70"
+  },
+  "platform_balance_or_payment_claim": false,
+  "record_requests_responses_usage_and_cost": true,
+  "preserve_old_spend_unknown_usage_and_failures": true,
+  "retain_error_stop_and_explicit_batch_traceability": true,
+  "evaluation_protocol_changes_require_common_validation": true,
+  "frozen_base_and_sft_evaluation_protocol_must_match": true,
+  "current_data_sha256": "d5b78f0b80fb262cbc8902ba2d883e51423a3c70bcf010b183640c765c25d3ac"
+}

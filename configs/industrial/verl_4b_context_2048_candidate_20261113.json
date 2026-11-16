@@ -1,0 +1,17 @@
+{
+  "status": "candidate_requires_final_technical_and_budget_acceptance",
+  "base_model": "Qwen/Qwen3-4B",
+  "base_revision": "3101254bbe4169895668a0e7653c3fd1f313576e",
+  "context": 49152,
+  "output_reserve": 2048,
+  "model_overrides": {
+    "max_position_embeddings": 65536,
+    "rope_scaling": {
+      "rope_type": "yarn",
+      "factor": 2.0,
+      "original_max_position_embeddings": 32768,
+      "rope_theta": 1000000.0
+    }
+  },
+  "status_note": "Same numerical RoPE configuration as the 21-update 4B diagnostic; output reserve increased only as audited on exact 1190 rows."
+}

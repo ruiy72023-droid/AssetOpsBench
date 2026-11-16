@@ -1,0 +1,14 @@
+{
+  "schema": "industrial_api_profile_v1",
+  "provider": "zhipu",
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "endpoint_path": "/chat/completions",
+  "key_env": "ZHIPU_API_KEY",
+  "key_file": "/opt/data/private/.config/zhipu/api_key",
+  "models": {"experts": "glm-5.3-flash", "teacher": "glm-5.3", "judge": "glm-5.2"},
+  "generation": {"thinking": {"type": "enabled"}, "reasoning_effort": "max"},
+  "capability_status": "documentation_checked_only; account, tools, usage and total reasoning/output cap NOT validated",
+  "model_fallback": false,
+  "automatic_retries": 0,
+  "historical_data_provenance_is_immutable": true
+}

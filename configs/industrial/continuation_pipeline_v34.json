@@ -1,0 +1,38 @@
+{
+  "dataset": "data/industrial/benchmark_v3",
+  "release": "release_v3_4.json",
+  "teacher_workers": 1,
+  "pilot_workers": 1,
+  "dev_per_group": 1,
+  "test_per_group": 3,
+  "local_context": 32768,
+  "sft_context": 32768,
+  "sft_epochs": 2,
+  "sft_seed": 73,
+  "sft_accumulation": 8,
+  "grpo_training_seeds": [
+    73,
+    74,
+    75
+  ],
+  "grpo_training_tasks": [
+    "v2_create_00",
+    "v2_restore_00",
+    "v2_revision_00"
+  ],
+  "grpo_G": 4,
+  "grpo_beta": 0,
+  "common_budget": "configs/industrial/controlled_budget_20261105.yaml",
+  "hard_gates": [
+    "no infrastructure errors in pilot",
+    "at least 100 verified train episodes and every train group covered",
+    "no hidden fields or context truncation",
+    "actual long-context BF16 LoRA probe",
+    "actual checkpoint resume and logit readback",
+    "dev comparison before GRPO",
+    "on-policy raw token/logprob/mask checks before update"
+  ],
+  "reporting": "Exploratory: 15 semantic groups; repeated episodes are not independent tasks. Negative results and skipped/blocked stages remain visible.",
+  "api_profile": "configs/industrial/api_zhipu_deepseek_20261108.json",
+  "provider_migration_status": "new freeze and same-protocol baseline required; old remote batches cannot resume"
+}

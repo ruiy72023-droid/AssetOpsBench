@@ -1,0 +1,23 @@
+{
+  "status": "frozen_readonly_native_sample_catalog",
+  "source": "Original native default fixture using identical loader normalization; no inferred chiller entries, no business DB restoration",
+  "source_files": {
+    "src/couchdb/scenarios_data/shared/fmea/failure_modes_sample.json": "eb0899b5fc231b93c002c17f2b80a8b5cc7d4fa077a5bdb6510630bd10285d20",
+    "src/couchdb/collections.json": "5bb5a1356bfce60996586f24bc8d89a26e4b4030bc62efef4c91863074030e7a",
+    "src/couchdb/loader.py": "2f3e3c963fd9adab48985408b813a798bb03a0594c3ed054685270e4df0dc487",
+    "src/couchdb/transforms.py": "42536d66dda2a0d461b6cad8a66effcf417223b5a3d9b95af6f6f3e0919f5e7f"
+  },
+  "records": [
+    {
+      "asset_class": "pump",
+      "failure_modes": [
+        "seal leakage",
+        "impeller wear"
+      ],
+      "source": "synthetic sample",
+      "exhaustive": false,
+      "dataset": "failure_mode",
+      "_id": "fm:pump"
+    }
+  ]
+}

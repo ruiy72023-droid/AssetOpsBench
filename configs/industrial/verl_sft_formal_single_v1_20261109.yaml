@@ -1,0 +1,56 @@
+# Formal single-route specification; empirical acceptance is separately required.
+# Pinned native trainer with explicit no-drop single-rank loader adapter.
+defaults:
+- sft_trainer_engine
+- _self_
+hydra:
+  searchpath:
+  - pkg://verl.trainer.config
+  job:
+    chdir: false
+data:
+  train_batch_size: 2
+  micro_batch_size_per_gpu: 1
+  max_token_len_per_gpu: 49152
+  use_dynamic_bsz: true
+  train_files: ???
+  val_files: null
+  max_length: 49152
+  truncation: error
+  pad_mode: no_padding
+model:
+  external_lib: industrial_agent.training.verl_sft_compat
+  path: /opt/industrial-models/Qwen3-1.7B
+  enable_gradient_checkpointing: true
+  use_remove_padding: false
+  use_fused_kernels: true
+  override_config:
+    attn_implementation: sdpa
+    use_cache: false
+  lora_rank: 8
+  lora_alpha: 16
+  target_modules: all-linear
+  fused_kernel_options:
+    impl_backend: torch
+engine:
+  strategy: fsdp2
+  model_dtype: fp32
+  dtype: bfloat16
+  ulysses_sequence_parallel_size: 1
+  use_torch_compile: false
+optim:
+  lr: 0.0001
+  lr_scheduler_type: constant
+  clip_grad: 1.0
+trainer:
+  project_name: industrial_simulation
+  experiment_name: verl_1p7b_controlled_v1_seed73
+  logger:
+  - console
+  total_epochs: 2
+  seed: 73
+  save_freq: after_each_epoch
+  test_freq: -1
+  resume_mode: disable
+  max_ckpt_to_keep: 3
+  default_local_dir: ???

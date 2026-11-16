@@ -1,0 +1,101 @@
+{
+  "version": "benchmark_v3",
+  "status": "candidate_requires_conformance_and_protocol_freeze",
+  "count": 210,
+  "independent_group_count": 15,
+  "splits": {
+    "train": 126,
+    "dev": 42,
+    "test": 42
+  },
+  "groups": [
+    {
+      "group": "v2_query",
+      "family": "query",
+      "split": "train"
+    },
+    {
+      "group": "v2_draft",
+      "family": "draft",
+      "split": "train"
+    },
+    {
+      "group": "v2_create",
+      "family": "create",
+      "split": "train"
+    },
+    {
+      "group": "v2_pre_send",
+      "family": "pre_send",
+      "split": "train"
+    },
+    {
+      "group": "v2_lost_receipt",
+      "family": "lost_receipt",
+      "split": "train"
+    },
+    {
+      "group": "v2_unresolved",
+      "family": "unresolved",
+      "split": "train"
+    },
+    {
+      "group": "v2_outage",
+      "family": "outage",
+      "split": "test"
+    },
+    {
+      "group": "v2_restore",
+      "family": "restore",
+      "split": "train"
+    },
+    {
+      "group": "v2_not_restored",
+      "family": "not_restored",
+      "split": "train"
+    },
+    {
+      "group": "v2_control_lost",
+      "family": "control_lost",
+      "split": "test"
+    },
+    {
+      "group": "v2_delay",
+      "family": "delay",
+      "split": "dev"
+    },
+    {
+      "group": "v2_knowledge_gap",
+      "family": "knowledge_gap",
+      "split": "dev"
+    },
+    {
+      "group": "v2_cancel",
+      "family": "cancel",
+      "split": "test"
+    },
+    {
+      "group": "v2_revision",
+      "family": "revision",
+      "split": "train"
+    },
+    {
+      "group": "v2_approval",
+      "family": "approval",
+      "split": "dev"
+    }
+  ],
+  "hashes": {
+    "public.jsonl": "7f47b65bd6c817fb0ed5dd098ed7dee779ac599312834c32fb2283f42eb5be14",
+    "private.jsonl": "a8dbda84ade883310726c42a4c748bababdc8c606ab27601a6289fee6a5a1f71"
+  },
+  "source_corpus_sha256": "0b4214b5f989d769dc7fc65095457042c888208c91a32755798454f3a38c2b56",
+  "known_limits": [
+    "Only 15 independent semantic groups; 210 episodes are not 210 independent tasks.",
+    "Only two actual surface prompts per group; seeds are replay seeds, not novel physics.",
+    "Shared public manual allowed; hidden worlds/expected outcomes never enter Agent/teacher input.",
+    "Template-held-out exploratory evaluation; no cross-device or unseen-physics claim.",
+    "Fixture bytes and split unchanged from v2; v3 changes runtime visibility representation, not hidden answers."
+  ],
+  "runtime_profile": "bounded_expert_navigation_with_lossless_readback"
+}

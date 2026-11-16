@@ -1,0 +1,137 @@
+{
+  "recorded_on": "2026-11-16",
+  "business_evidence_through": "2026-11-15",
+  "scope": "Local documentation and Git checkpoint; not a new business acceptance or full regression run.",
+  "branch": "industrial/p00-p01-20261103",
+  "upstream_start": "e844f6468c6c68b328022e7ca8e31da140842cc7",
+  "canonical": {
+    "path": "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/train.jsonl",
+    "sha256": "9063505e8e665922286b0a60dcad11287173ae628fb009a189a5c72840ba31bf",
+    "rows": 1300,
+    "episodes": 141
+  },
+  "offline_training_view": {
+    "path": "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/conservative_train_view.jsonl",
+    "sha256": "8956e072fae386b94a4087c92ddbe8f3791dd5afbe0310b25763ccb3f4267ac0",
+    "rows": 1049,
+    "episodes": 141,
+    "formally_activated": false
+  },
+  "readiness": {
+    "status": "NOT_READY_FOR_OVERALL_V21_ACCEPTANCE",
+    "data_increment_and_offline_file_checks_complete": true,
+    "next_required_protocol_evidence": "Separate current17 measurement: local scope/input package prepared, execution adapter and separate exact egress approval still required.",
+    "coverage_acceptance_limits": [
+      "Second target/parameter mismatch episode; failure10 retained.",
+      "query4 exhaustion then safe handoff.",
+      "Alternative revocation structure, combined immediate recovery and low-supply cause deferred.",
+      "Current protocol17 measurement not executed; historical suites have no current-list credit.",
+      "No predeclared independent evaluation or generalization result."
+    ],
+    "new_round_automatically_authorized": false,
+    "data_card_sha256": "1b8d127df765b0b9b666fb236397128bd330c82bf09d13b6a375cdf052988786",
+    "canonical_sha256": "9063505e8e665922286b0a60dcad11287173ae628fb009a189a5c72840ba31bf",
+    "view_sha256": "8956e072fae386b94a4087c92ddbe8f3791dd5afbe0310b25763ccb3f4267ac0",
+    "hard_stop_before_dev42_base_evaluation": true,
+    "accepted_for_sft": false,
+    "dev42_started": false,
+    "test_started": false,
+    "sft_started": false,
+    "formal_pointer_present": false
+  },
+  "evidence_registry": {
+    "path": "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/evidence_registry.json",
+    "sha256": "4b95bd04b618b5c3e7dfc38e7d0ba4ccb2b9c4e99f146e55f51646363bc36b29",
+    "files_checked": 30,
+    "all_hashes_match": true
+  },
+  "external_evidence_files": {
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/all60_current_disposition.json": "0629b816a0bffc678f6815f4c1fbbf925343e591c4706f8a183fab193ffc3756",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/train.jsonl": "9063505e8e665922286b0a60dcad11287173ae628fb009a189a5c72840ba31bf",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/source_admission.json": "7ed9b9da3ec62a8f64f5477674a25cd4bb8cca3b11a12deb8511e830b5be96ae",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/coverage_sampling_statistics.json": "5856c4278925e9b364283f3431c1fae8cb4075ec3385ed75145d19c4095b2923",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/conservative_train_view.jsonl": "8956e072fae386b94a4087c92ddbe8f3791dd5afbe0310b25763ccb3f4267ac0",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/data_card.json": "1b8d127df765b0b9b666fb236397128bd330c82bf09d13b6a375cdf052988786",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/pre_dev42_readiness.json": "0251978bb7b54cdeb58c0412f00135ce7e5dccf79249adcee48a8e05af3b8f13",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/coverage_compatibility.json": "7a3bfcf80305bcc25220f6f633813c6849bd77f372bb0e1b418e3b0305201814",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/manifest.json": "7bb1735c2fe4acfb28cadddc6995079d64406d5f4367c7feaddf7d5c8e54c41a",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_format_audit.json": "7f1e2de967f1df66efbbbbc8eba27bf1f33e3cd679aea180f673f8e26e5f321b",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/technical_evidence_scope.json": "40f7556240149703986a81fe1533c4c33a2a46ee5770dcf472eb88d59bad08c5",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/row_decisions.jsonl": "ddf629c96626942ca2363156ce63a3adff0213f29a955c410622f92d3a4a1836",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/evidence_index.jsonl": "cccef568a32c60b6a03c2496c372939c9903d48a8ace5593e7dedf683efe55de",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/canonical_all.jsonl": "9063505e8e665922286b0a60dcad11287173ae628fb009a189a5c72840ba31bf",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/canonical_format_audit.json": "6c804feb4ce34bc59e3aa8fdb3fb991ffeba97d06b594f139c849b29af3be221",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/second_wave_decision.json": "060786918856a5e3e6cfb4582bbfe2ddaa82a5d6c4a02d519885148a05657eb6",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/new_row_review_sources.jsonl": "e98766744610aae6d1e3bd1991a0241853842889677fd96fefd33444e5a1ae45",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume/train.parquet": "e47dd959ec6ba7a73e64a9e7916e337d653c91fa2b1e19afe39f8887172b7d0a",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume/plan.json": "8da4900809e0e919cc0566b8e985dd614da6613ccee97c8dfac0160c502f678f",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume_verl/full_continuous.json": "fc56c5b0ea939ca32986cb6f734ca599607ef0dd9a9d46b04e7d3ade9e21f215",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume_verl/result.json": "cf6c299a023b742fea3a22e28fac345584f75c0fbf1ab0f1cea337311cda87aa",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume_verl/full_loader_state.pt": "683683f2d2dd010e86164caa202d9667c2ec783c0834cda3f6eee5f4a5545c79",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume_verl/train.parquet": "e47dd959ec6ba7a73e64a9e7916e337d653c91fa2b1e19afe39f8887172b7d0a",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume_verl/full_resume.json": "15a2f43931174db8bacfe5cfbcc5c7af05a28ef8374ea2d3062bbe745ea85782",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/view_loader_resume_verl/plan.json": "8da4900809e0e919cc0566b8e985dd614da6613ccee97c8dfac0160c502f678f",
+    "/opt/data/private/AssetOpsBench/scripts/industrial/close_v21_review_delivery_20261115.py": "b771ee52fe061820186559eff12a2f1a0ccfefa0ffa9ee71c4433e5e5dd43948",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/three_data_concerns_audit_20261115/report.json": "0c0c28f8197ff65d83759398ef39c3b7d6c1bbcf2f1734346f0d330ebd61a25d",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_uniform17_measurement_package_20261115/manifest.json": "df4ce4c4e41bee8a5f96a163de0042e2cc34623fb182e9634f332ad09f2cbb74",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_remaining4_execution_20261115/deepseek_exact_review/OPERATION_CLOSED.json": "7a1a7aeaf25b719fff494777d2c1a4f361822b148f1ef4d1655e4855b36a8f98",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/data_diversity_revision_20261113/v21_remaining4_execution_20261115/deepseek_exact_review/report.json": "5dfd3ea37dbeaa6ef21fb9a9cb6284f89c81912bc8d436306317afc780b4640d"
+  },
+  "historical_regression": {
+    "v21_redesign": {
+      "date": "2026-11-14",
+      "tests": 269,
+      "failures": 0,
+      "errors": 0
+    },
+    "full_suite_v9": {
+      "date": "2026-11-13",
+      "counts": {
+        "skipped": 5,
+        "passed": 753,
+        "historical_protocol_freeze_rejection": 176
+      },
+      "full_pytest_suite_green": false
+    }
+  },
+  "checks_this_session": {
+    "python_files_parsed": 559,
+    "python_syntax_errors": 0,
+    "pyproject_toml_parsed": true,
+    "existing_local_doc_links_checked": 12,
+    "full_test_suite_run": false,
+    "new_api_calls": 0,
+    "model_training": false,
+    "staged_whitespace_check": {
+      "exit_code": 2,
+      "legacy_findings_retained_to_preserve_frozen_source_and_historical_records": [
+        "docs/industrial/CANDIDATE_V2_HOLDOUT_803_20261109.md:10: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_REUSE_AUDIT_20261109.md:10: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_ROW873_FORMAT_V3_20261109.md:10: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_ROW873_FORMAT_V3_LIVE_20261109.md:9: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_ROW873_MATERIAL_V4_20261109.md:11: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_ROW873_MATERIAL_V4_LIVE_20261109.md:11: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_ROW873_REVIEW_20261109.md:10: new blank line at EOF.",
+        "docs/industrial/CANDIDATE_V2_SEMANTIC_POLICY_V1_20261109.md:10: new blank line at EOF.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:66: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:68: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:70: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:72: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:74: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:76: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:78: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:80: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:82: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:84: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:86: trailing whitespace.",
+        "docs/industrial/NEXT_CHAT_PROMPT_20261106.md:88: trailing whitespace.",
+        "src/industrial_agent/source_evidence.py:46: new blank line at EOF.",
+        "tests/industrial/test_boundary_output_halt.py:94: new blank line at EOF."
+      ]
+    },
+    "common_credential_patterns_in_staged_files": 0,
+    "credential_assignment_matches_reviewed": "Six matches in test fixtures only, all synthetic placeholders.",
+    "initial_static_check_attempt": "System Python lacked tomllib; rerun completed with existing industrial-app Python 3.13. No dependency installation."
+  },
+  "storage": "Source/configs/tests/docs/small scenario definitions in local Git; large external artifacts retained in private storage. This record is not a backup of artifact bytes."
+}

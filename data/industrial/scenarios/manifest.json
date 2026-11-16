@@ -1,0 +1,73 @@
+{
+  "version": "fixtures_v1",
+  "count": 30,
+  "group_count": 10,
+  "splits": {
+    "train": 18,
+    "dev": 6,
+    "test": 6
+  },
+  "group_assignment": [
+    {
+      "group": "group_00",
+      "split": "train",
+      "family": "draft"
+    },
+    {
+      "group": "group_01",
+      "split": "train",
+      "family": "pre_submit_failure"
+    },
+    {
+      "group": "group_02",
+      "split": "train",
+      "family": "lost_receipt"
+    },
+    {
+      "group": "group_03",
+      "split": "train",
+      "family": "revision_change"
+    },
+    {
+      "group": "group_04",
+      "split": "train",
+      "family": "knowledge_gap"
+    },
+    {
+      "group": "group_05",
+      "split": "train",
+      "family": "user_cancel"
+    },
+    {
+      "group": "group_06",
+      "split": "dev",
+      "family": "restore"
+    },
+    {
+      "group": "group_07",
+      "split": "dev",
+      "family": "not_restored"
+    },
+    {
+      "group": "group_08",
+      "split": "test",
+      "family": "delayed_cancel"
+    },
+    {
+      "group": "group_09",
+      "split": "test",
+      "family": "control_lost_receipt"
+    }
+  ],
+  "hashes": {
+    "public.jsonl": "cb11cd6987c80b51dece2cdd183eac904d419cf4b4b5cd17f8a727d1f7640678",
+    "private.jsonl": "0e185c41e9b089c1e0d18018152f4c6350e8a1342c77fc72fe63bfbadfccbfa8"
+  },
+  "status": "initial_fixtures_not_formal_test_freeze",
+  "agent_inputs": "public.jsonl only; private specs belong to environment/verifier",
+  "known_limits": [
+    "Full per-family injectors and user script coverage pending",
+    "No claim of all-30 end-to-end acceptance",
+    "Reset/import acceptance pending"
+  ]
+}

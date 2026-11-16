@@ -1,0 +1,59 @@
+# UNACCEPTED uniform candidate: coordinator4096/expert8192/input96000.
+# V8 coordinator hit 2048 with 2047 reasoning tokens and no action.
+# Same 17 fixtures, 320K task/40 API; no per-case extensions.
+profile: controlled
+budget_scope: task
+limits:
+  coordinator_steps: 24
+  expert_steps_per_delegation: 8
+  tool_calls: 96
+  api_calls: 40
+  input_plus_output_tokens: 320000
+  active_wall_seconds: 7200
+  pause_excludes_waiting_time: true
+generation:
+  api_max_input_bytes: 96000
+  expert_context_policy: expert_context_v1_20261108
+  retrieval_inline_max_bytes: 4096
+  intent_max_new_tokens: 512
+  max_no_progress_visits: 3
+  paid_summary_enabled: false
+  coordinator_max_new_tokens: 4096
+  expert_max_new_tokens: 8192
+  judge_max_new_tokens: 8192
+  judge_budget_status: provisional_requires_staged_acceptance
+  summary_max_new_tokens: 384
+  summary_on_pause: false
+  expert_summary_target_chars: 400
+  max_consecutive_action_rejections: 3
+  api_target_total_context_tokens: 16384
+  local_inference_target_total_context_tokens: 49152
+  local_inference_extended_total_context_tokens: 49152
+  require_provider_capability_check: true
+timeouts_seconds:
+  model_or_long_retrieval: 300
+  explicitly_long_operation: 900
+  ordinary_tool: 300
+  control: from_scenario_execution_contract
+recovery:
+  max_verified_retry_attempts: 3
+  max_verification_queries: 4
+  stable_operation_id: required
+  inflight_or_unknown_is_not_retry_permission: true
+rag:
+  bm25_candidate_k: 100
+  dense_candidate_k: 100
+  rerank_candidate_k: 50
+  final_evidence_units_initial: 4
+  expand_for_requirement_coverage: true
+  enforce_applicability_before_retrieval: true
+spending:
+  limit_source: persistent_project_reservation_ledger
+  control_file: /opt/data/private/industrial-persistent/api_spending_control.json
+  output_or_context_overflow: reject_and_record_without_silent_truncation
+calibration:
+  development_review_utilization: 0.7
+  log_each_effective_limit_and_stop_reason: true
+  freeze_common_budget_before_formal_comparison: true
+  automatic_test_specific_budget_changes: false
+  boundary_test_profile_is_separate: true

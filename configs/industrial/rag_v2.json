@@ -1,0 +1,29 @@
+{
+  "schema": "industrial_rag_v2",
+  "corpus": "/opt/industrial-rag/corpus_v2_20261103.jsonl",
+  "corpus_sha256": "0b4214b5f989d769dc7fc65095457042c888208c91a32755798454f3a38c2b56",
+  "relevance_policy": {
+    "min_dense_similarity": 0.5,
+    "min_reranker_score": 0.5
+  },
+  "source_authority": "official_product_manual",
+  "source_policy": "verbatim_no_silent_correction",
+  "interpretation": "Preserve table column and conditional/alternative symptom grouping; do not infer simultaneity.",
+  "calibration": {
+    "report": "artifacts/industrial/rag_corrections_20261103/calibration.json",
+    "scope": "32 development positives +12 no-answer development negatives",
+    "positive_min_expected_reranker": 0.9648551344871521,
+    "negative_max_reranker": 0.36296921968460083,
+    "decision": "0.50 is a development relevance gate, not a probability of truth; dense-only cannot separate all no-answer queries"
+  },
+  "review_acceptance": {
+    "path": "data/industrial/rag_review_acceptance.json",
+    "sha256": "16dca1886783ffdebff524e0820c7210bcff2a04dda3bb276881212edf98725a",
+    "status": "closed_by_user_confirmation"
+  },
+  "alarm_identifier_policy": {
+    "preserve_source_case": true,
+    "auto_merge_case_variants": false,
+    "assume_exact_identifier_equivalence": false
+  }
+}

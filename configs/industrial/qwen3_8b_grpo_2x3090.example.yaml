@@ -1,0 +1,77 @@
+# 待实现多轮GRPO入口的设计示例；并非直接兼容任意版本TRL的参数字典。
+# 加载后应按锁定训练器映射、验证跨rank分组/归一化与动作token mask。
+profile: h2_qwen3_8b_qlora_multiturn_grpo
+budget_profile: controlled_budget_20261105.yaml
+model:
+  repo: Qwen/Qwen3-8B
+  revision: REQUIRED_SAME_BASE_REVISION_AS_SFT
+  sft_adapter: REQUIRED_DEV_SELECTED_SFT_ADAPTER
+  quantization: REQUIRED_SAME_NF4_CONFIG_AS_SFT
+  trainable_parameters: adapters_only
+  enable_thinking: false
+  dropout: 0.0
+execution:
+  mode: ddp
+  world_size: 2
+  model_placement: single_gpu_per_local_rank
+  rollout_backend: same_transformers_quantized_policy
+  schedule: sample_then_release_generation_cache_then_recompute_and_update
+  vllm_enabled: false
+  dedicated_rollout_server_is_separate_optional_profile: true
+rollout:
+  group_size: 4
+  development_group_size_target: 8
+  episodes_per_rank_at_group4: 2
+  episode_budget: inherit_controlled_task_limits
+  max_coordinator_actions: 128
+  action_max_new_tokens: 1024
+  total_context_action_tokens_initial: 8192
+  total_context_action_tokens_target: 16384
+  temperature: 1.0
+  top_p: 1.0
+  fixed_policy_version_within_group: true
+  independent_database_device_clock_queue_rng_per_episode: true
+  rollout_artifacts_on_cpu_or_disk: true
+  partial_group_resume_requires_original_policy_version: true
+loss:
+  objective: clipped_group_relative_policy_optimization
+  epsilon: 0.2
+  beta: 0.0
+  reference_when_beta_nonzero: frozen_sft_policy_with_matched_base_and_quantization
+  coordinator_action_token_mask: 1
+  observation_expert_tool_user_padding_token_mask: 0
+  normalization: per_episode_valid_action_tokens_then_group_episode_mean
+  cross_rank_complete_group_rewards: required
+  zero_variance_group: log_and_skip_uninformative_update
+  old_logprob_and_sampling_policy_consistency: required
+  updates_per_rollout_group: 1
+  discard_rollout_after_update: true
+optimization:
+  per_device_recompute_microbatch: 1
+  gradient_checkpointing: true
+  use_cache_during_backward: false
+  learning_rate_initial: 0.000005
+  single_policy_update_after_complete_group: true
+  gradient_accumulation_and_global_normalization: from_validated_episode_token_counts
+environment:
+  train_manifest: REQUIRED_TRAIN_MANIFEST
+  simulator_version: REQUIRED_FROZEN_SIMULATOR_VERSION
+  expert_api_configuration: REQUIRED_FROZEN_EXPERT_CONFIG
+  real_frozen_api_experts_required_for_formal_rollout: true
+  reward_source: independent_business_and_device_verifier
+  hidden_labels_visible_to_policy: false
+smoke:
+  override_world_size: 1
+  override_execution_mode: single_gpu
+  group_size: 2
+  groups_min: 2
+  groups_max: 5
+  separate_artifact_namespace: true
+checkpoint:
+  output_dir: artifacts/industrial/{run_id}/grpo_8b
+  save_optimizer_scheduler_all_rank_rng_and_group_state: true
+  require_resume_policy_version_and_rank_consistency: true
+evaluation:
+  select_checkpoint_on: dev
+  planned_training_seeds: 3
+  frozen_test_for_final_evaluation_only: true

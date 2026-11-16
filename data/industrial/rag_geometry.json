@@ -1,0 +1,1294 @@
+[
+  {
+    "id": "daikin08_6.1.1",
+    "section": "6.1.1",
+    "title": "Bad Current Limit Input",
+    "locations": [
+      {
+        "pdf_page": 46,
+        "bbox": [
+          45.0,
+          334.14,
+          550.0,
+          557.44
+        ]
+      }
+    ],
+    "pdf_page": 46,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "475c3c576c335fe604c1ee066664417a94c9728da63e857d6355d628c4baf733",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.2",
+    "section": "6.1.2",
+    "title": "Bad Demand Limit Input",
+    "locations": [
+      {
+        "pdf_page": 46,
+        "bbox": [
+          45.0,
+          558.44,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 47,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 46,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "c47e766ad037ab7a5df5fd33ae32290d2c0ae78cbb90937b53d3e9ec22288034",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.3",
+    "section": "6.1.3",
+    "title": "Bad Leaving Water Temperature Reset Input",
+    "locations": [
+      {
+        "pdf_page": 47,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          271.82
+        ]
+      }
+    ],
+    "pdf_page": 47,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "fed6b7c859549deead36d8f2baeee1df6542cbea447a68db6aa359bdcf470bfe",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.4",
+    "section": "6.1.4",
+    "title": "Condenser Pump #1 Failure (W/C units only)",
+    "locations": [
+      {
+        "pdf_page": 47,
+        "bbox": [
+          45.0,
+          272.82,
+          550.0,
+          528.52
+        ]
+      }
+    ],
+    "pdf_page": 47,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "f43619bab17b71d70a5d85db371d81dcf7bdf70f8a07d84bc4d964befeb5a1ad",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.5",
+    "section": "6.1.5",
+    "title": "Condenser Pump #2 Failure (W/C units only)",
+    "locations": [
+      {
+        "pdf_page": 47,
+        "bbox": [
+          45.0,
+          529.52,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 48,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 47,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "4f4fae33f2b2457771ea842126c216c1e5f1a2251c30a519851d22d59093d9e5",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.6",
+    "section": "6.1.6",
+    "title": "Energy Meter Communication Fail",
+    "locations": [
+      {
+        "pdf_page": 48,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          323.9
+        ]
+      }
+    ],
+    "pdf_page": 48,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "ebe623317b9228c22509fbcbe5c0c89da30384c01656867ee5ab8c641a9dfd9f",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.7",
+    "section": "6.1.7",
+    "title": "Evaporator Pump #1 Failure",
+    "locations": [
+      {
+        "pdf_page": 48,
+        "bbox": [
+          45.0,
+          324.9,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 49,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 48,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "1d287ddf69c739feaf3a7e376bddbcef33c6524271fd9f4d7e114fdba92f5725",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.8",
+    "section": "6.1.8",
+    "title": "Evaporator Pump #2 Failure",
+    "locations": [
+      {
+        "pdf_page": 49,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          314.55
+        ]
+      }
+    ],
+    "pdf_page": 49,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "3b2a259975bf7f425f2bf56beed3892154387727cdb2ed4aa50544c6a198006f",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.9",
+    "section": "6.1.9",
+    "title": "External Event",
+    "locations": [
+      {
+        "pdf_page": 49,
+        "bbox": [
+          45.0,
+          315.55,
+          550.0,
+          539.32
+        ]
+      }
+    ],
+    "pdf_page": 49,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "85feac3ed61b8997a6fef3748586bede3dd11198494ea5de5ced6756a7d716d5",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.1.10",
+    "section": "6.1.10",
+    "title": "Rapid Recovery Module Communication Fail",
+    "locations": [
+      {
+        "pdf_page": 49,
+        "bbox": [
+          45.0,
+          540.32,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 50,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          81.36
+        ]
+      }
+    ],
+    "pdf_page": 49,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "85975e809599564787e4b6cc10a653b883ce04e92a2021c1ec3fa7cccdf9fd2e",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.2.1",
+    "section": "6.2.1",
+    "title": "Condenser Entering Water Temperature (EWT) sensor fault",
+    "locations": [
+      {
+        "pdf_page": 50,
+        "bbox": [
+          45.0,
+          82.36,
+          550.0,
+          297.38
+        ]
+      }
+    ],
+    "pdf_page": 50,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "6b84e62aa13a31281c625bf3a5e277530d5f8ec64820cf7ed845cd210a0e7525",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.2.2",
+    "section": "6.2.2",
+    "title": "Condenser Leaving Water Temperature (LWT) sensor fault",
+    "locations": [
+      {
+        "pdf_page": 50,
+        "bbox": [
+          45.0,
+          298.38,
+          550.0,
+          521.56
+        ]
+      }
+    ],
+    "pdf_page": 50,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "ca5a893b1bf9016021b761c82defedb8f62c4a96012e0f080bb306c5d6736669",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.2.3",
+    "section": "6.2.3",
+    "title": "Evaporator Entering Water Temperature (EWT) sensor fault",
+    "locations": [
+      {
+        "pdf_page": 50,
+        "bbox": [
+          45.0,
+          522.56,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 51,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 50,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "b9653fd417bee50d28c05119ccceaf96f382d5cea681bd0eb9d51f4f26e6b108",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.2.4",
+    "section": "6.2.4",
+    "title": "Evaporator Water Temperatures inverted",
+    "locations": [
+      {
+        "pdf_page": 51,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          305.67
+        ]
+      }
+    ],
+    "pdf_page": 51,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "a7cb3e7d3c7d484648785ce048802ec118952bd2e5f5122380fce808387246b0",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.1",
+    "section": "6.3.1",
+    "title": "Condenser Water Freeze alarm",
+    "locations": [
+      {
+        "pdf_page": 51,
+        "bbox": [
+          45.0,
+          306.67,
+          550.0,
+          562.39
+        ]
+      }
+    ],
+    "pdf_page": 51,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "89c18e354537344dd4a14702a5fb10f88846ec0496d38418eed40a21092d59da",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.2",
+    "section": "6.3.2",
+    "title": "Condenser Water Flow Loss alarm",
+    "locations": [
+      {
+        "pdf_page": 51,
+        "bbox": [
+          45.0,
+          563.39,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 52,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.81
+        ]
+      }
+    ],
+    "pdf_page": 51,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "04a417170b9a67e1edfa5307b921e21bdccdf346e4fc39c1c16f8a9e79039e60",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.3",
+    "section": "6.3.3",
+    "title": "Emergency Stop",
+    "locations": [
+      {
+        "pdf_page": 52,
+        "bbox": [
+          45.0,
+          58.81,
+          550.0,
+          301.82
+        ]
+      }
+    ],
+    "pdf_page": 52,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "ac3ed149b728ea071c3354c3620da9020396dfefe9db58b16808dfeeb17d6e7e",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.4",
+    "section": "6.3.4",
+    "title": "Evaporator Flow Loss alarm",
+    "locations": [
+      {
+        "pdf_page": 52,
+        "bbox": [
+          45.0,
+          302.82,
+          550.0,
+          517.12
+        ]
+      }
+    ],
+    "pdf_page": 52,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "912bf2620ba384fcadd0fcd4dff272c6b6be320988aea0cf483055968fd410e6",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.5",
+    "section": "6.3.5",
+    "title": "Evaporator Leaving Water Temperature (LWT) sensor fault",
+    "locations": [
+      {
+        "pdf_page": 52,
+        "bbox": [
+          45.0,
+          518.12,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 53,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 52,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "709291b1468e399631cb8dffd6d087b363a6c41db732a4fa5765377edcc8a0ea",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.6",
+    "section": "6.3.6",
+    "title": "Evaporator Water Freeze alarm",
+    "locations": [
+      {
+        "pdf_page": 53,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          282.99
+        ]
+      }
+    ],
+    "pdf_page": 53,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "b0fcba7765324cb8c8f593c3542ef08e55ef4f98c44e56eda1acc7acb9468977",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.7",
+    "section": "6.3.7",
+    "title": "External alarm",
+    "locations": [
+      {
+        "pdf_page": 53,
+        "bbox": [
+          45.0,
+          283.99,
+          550.0,
+          518.08
+        ]
+      }
+    ],
+    "pdf_page": 53,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "42f385403e7fca96ca58f7c046d82e569672b8e124e16eb337004cb20994e5a0",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.3.8",
+    "section": "6.3.8",
+    "title": "Gas Leakage Alarm",
+    "locations": [
+      {
+        "pdf_page": 53,
+        "bbox": [
+          45.0,
+          519.08,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 54,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          118.43
+        ]
+      }
+    ],
+    "pdf_page": 53,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "48dc395d58faff6b258a831288a82b487cd74d0dba7acf4eb5cdc0a22dc9675c",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.4.1",
+    "section": "6.4.1",
+    "title": "Low Evaporator Pressure Hold/Unload",
+    "locations": [
+      {
+        "pdf_page": 54,
+        "bbox": [
+          45.0,
+          119.43,
+          550.0,
+          523.48
+        ]
+      }
+    ],
+    "pdf_page": 54,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "310e5121c74966e485cf85c75bac320cb02168529186cc78d1fa8e06734781d5",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.4.2",
+    "section": "6.4.2",
+    "title": "High Condenser Pressure Hold/Unload",
+    "locations": [
+      {
+        "pdf_page": 54,
+        "bbox": [
+          45.0,
+          524.48,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 55,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.81
+        ]
+      }
+    ],
+    "pdf_page": 54,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "57b71505339ff8992da930c4c41c8519a3b0e73d316c54c4589bc5ee61969680",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.4.3",
+    "section": "6.4.3",
+    "title": "High Pressure Thermostatic Off",
+    "locations": [
+      {
+        "pdf_page": 55,
+        "bbox": [
+          45.0,
+          58.81,
+          550.0,
+          155.63
+        ]
+      }
+    ],
+    "pdf_page": 55,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "c2dec833a8da9accd5af466db0ee11022314bdbd9dbe3e9007d78f9feb25a2b5",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.4.4",
+    "section": "6.4.4",
+    "title": "Failed Pumpdown",
+    "locations": [
+      {
+        "pdf_page": 55,
+        "bbox": [
+          45.0,
+          156.63,
+          550.0,
+          445.24
+        ]
+      }
+    ],
+    "pdf_page": 55,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "9e7850c5cd8a267bf04e0690a6de7bc9fb96947edac306d590dda2e844497928",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.5.1",
+    "section": "6.5.1",
+    "title": "Discharge Temperature Sensor fault",
+    "locations": [
+      {
+        "pdf_page": 55,
+        "bbox": [
+          45.0,
+          446.24,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 56,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 55,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "ccfdcf7b57e1e511f92a0d8878bd8b822d8c06a1a48834b3e6336eace624fd62",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.5.2",
+    "section": "6.5.2",
+    "title": "Liquid Temperature Sensor fault",
+    "locations": [
+      {
+        "pdf_page": 56,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          315.74
+        ]
+      }
+    ],
+    "pdf_page": 56,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "7b2e9d2327f6f6f78537f26565724181a04edeb3d6d8e82a0e4cc88f4f7881e8",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.5.3",
+    "section": "6.5.3",
+    "title": "Low Oil Level fault",
+    "locations": [
+      {
+        "pdf_page": 56,
+        "bbox": [
+          45.0,
+          316.74,
+          550.0,
+          556.36
+        ]
+      }
+    ],
+    "pdf_page": 56,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "efada705dcce0f2f74dbba27ae767e64e0e5d8b20ba2c56d054a4d7972d1c392",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.5.4",
+    "section": "6.5.4",
+    "title": "Low Discharge Superheat fault",
+    "locations": [
+      {
+        "pdf_page": 56,
+        "bbox": [
+          45.0,
+          557.36,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 57,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          57.93
+        ]
+      }
+    ],
+    "pdf_page": 56,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "d2b7938ca3af78e6ad6b82ffa8ea829dc66f96dc7726111b2c0dde537ca1a779",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.5.5",
+    "section": "6.5.5",
+    "title": "Oil Pressure Sensor fault",
+    "locations": [
+      {
+        "pdf_page": 57,
+        "bbox": [
+          45.0,
+          58.93,
+          550.0,
+          335.3
+        ]
+      }
+    ],
+    "pdf_page": 57,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "766331e4efd1172d15edc30fa99990579ce14ce27a10d735856fb4382aa06a4b",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  },
+  {
+    "id": "daikin08_6.5.6",
+    "section": "6.5.6",
+    "title": "Suction Temperature Sensor fault",
+    "locations": [
+      {
+        "pdf_page": 57,
+        "bbox": [
+          45.0,
+          336.3,
+          550.0,
+          806.9199829101562
+        ]
+      },
+      {
+        "pdf_page": 58,
+        "bbox": [
+          45.0,
+          30.0,
+          550.0,
+          81.36
+        ]
+      }
+    ],
+    "pdf_page": 57,
+    "source_id": "D-EOMZC00106-17_08EN",
+    "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+    "source_sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+    "content_hash": "ad608aa4f31e5cd04cf0ebdb7246cb675b5be36fe9c8807bb602f7733fbd5fde",
+    "applicability": {
+      "brand": "Daikin",
+      "models": [
+        "EWWD-VZXS",
+        "EWWD-VZPS",
+        "EWWD-VZSS"
+      ],
+      "controller": "MicroTech",
+      "revision": "08"
+    },
+    "review": {
+      "method": "geometry_table_extraction_and_source_text_match",
+      "human_expert_reviewed": false,
+      "visual_sample_page": 51,
+      "preserve_null_merged_cells": true
+    }
+  }
+]

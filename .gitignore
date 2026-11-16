@@ -204,3 +204,14 @@ src/tmp/
 
 # Observability artifacts (OTLP-JSON traces + per-run trajectory JSON).
 traces/
+
+# Industrial project generated artifacts and runtime secrets
+artifacts/industrial/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+configs/industrial/*.local.*
+
+# Generated Hydra/run outputs; evidence stays in private storage and SHA manifests.
+/outputs/

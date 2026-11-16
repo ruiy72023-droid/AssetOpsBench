@@ -1,0 +1,72 @@
+{
+  "authorization": "User explicitly requests both original custom SFT/GRPO and verl through P15",
+  "routes": [
+    "custom",
+    "verl"
+  ],
+  "hardware": "H1 single RTX3090, measured; GPU training and inference scheduled sequentially",
+  "common_base": "Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "common_teacher": "DeepSeek-V4-Pro-0813",
+  "common_experts": "Qwen3.8-Flash",
+  "common_judge": "GLM-5.3, separate from hard reward",
+  "shared_episodes": "artifacts/industrial/shared_teacher_v4_20261105/episodes/episodes.json",
+  "shared_training_data": "artifacts/industrial/shared_teacher_v4_20261105/sft_data/train.jsonl",
+  "shared_data_card": "artifacts/industrial/shared_teacher_v4_20261105/sft_data/data_card.json",
+  "shared_budget": "configs/industrial/controlled_budget_20261105.yaml",
+  "dataset": "data/industrial/benchmark_v4",
+  "training_seeds": [
+    73,
+    74,
+    75
+  ],
+  "formal_group_size": 4,
+  "beta": 0,
+  "outputs": {
+    "custom": "artifacts/industrial/dual_pipeline_20261104/custom",
+    "verl": "artifacts/industrial/dual_pipeline_20261104/verl",
+    "comparison": "artifacts/industrial/dual_pipeline_20261104/comparison"
+  },
+  "required_per_route": [
+    "accepted train data and actual context audit",
+    "actual SFT adapter updates and checkpoint/resume verification",
+    "same-protocol base/SFT development evaluation and diagnosis",
+    "genuine on-policy multi-turn GRPO with real frozen API experts",
+    "token/mask/old-logprob/version audit and actual GRPO updates",
+    "development selection followed by frozen test evaluation",
+    "P14 ablations, grouped statistics, costs and negative results",
+    "P15 five simulation demonstrations, reproducibility, model/data cards and rollback"
+  ],
+  "comparison_controls": [
+    "same accepted teacher JSONL bytes and split boundaries",
+    "same base/tokenizer files, task permissions, gateway, experts and budget",
+    "same held-out evaluation protocol and paired task seeds",
+    "record precision, LoRA targets, optimization normalization, library versions and rollout protocol",
+    "do not attribute independent-context versus cumulative-context differences solely to framework",
+    "do not treat eval repetitions as independent training seeds"
+  ],
+  "unresolved_before_pure_framework_claim": [
+    "custom and verl GRPO rollout observation protocols currently differ",
+    "SFT base/master dtype and Transformers/operator versions differ; quantify or ablate before pure framework claims",
+    "49K capacity, stability, restore, semantics and local development evaluation pending"
+  ],
+  "acceptance": "Neither route is complete until its actual training, evaluation and delivery evidence exists; negative performance is retained.",
+  "shared_training_sha256": "42985cf57f680b6542d57fd890aa28d7a2ccf2bff35905445ffae9db049ea41b",
+  "release": "data/industrial/benchmark_v4/release_v4.json",
+  "shared_data_audit": "artifacts/industrial/v4_audit_20261105/data_integrity_v3/summary.json",
+  "shared_semantic_audit": "artifacts/industrial/v4_audit_20261105/semantics/summary.json",
+  "formal_training_acceptance": "artifacts/industrial/v4_audit_20261105/training_acceptance.json",
+  "data_acceptance": "integrity passed; semantics and per-route capacity/recovery gates pending; formal training blocked",
+  "common_sft_target": {
+    "context_profile": "configs/industrial/context_v4_49k_candidate.json",
+    "effective_decision_batch": 2,
+    "epochs": 2,
+    "loss_normalization": "batch_action_tokens",
+    "action_target": "full assistant template suffix, including EOS and newline",
+    "sampler": "single-rank torch DistributedSampler seed=0, set_epoch(epoch)",
+    "no_dropped_tail": true,
+    "status": "candidate; native capacity/stability and semantic acceptance pending"
+  },
+  "historical_budget": "configs/industrial/generous.example.yaml",
+  "cost_control_status": "Paid API paused. New cost-controlled common protocol requires fresh freeze and same-protocol baseline; old results preserved.",
+  "semantic_policy": "full program audit plus deterministic group-stratified Judge sample and anomaly review; user selected 2026-11-05; not all-row Judge coverage"
+}

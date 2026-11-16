@@ -1,0 +1,30 @@
+{
+  "document_id": "D-EOMZC00106-17_08EN",
+  "revision": "08",
+  "revision_date": "10/2025",
+  "pdf_pages": 69,
+  "sha256": "992476bd2b527b3a9a16b4182e615b8c9a4be6d5334a4c1a75cf475bcd23b95d",
+  "source_url": "https://www.daikin.eu/content/dam/document-library/operation-manuals/as/water-cooled-chiller/ewwd-vzss/EWW%28D.H.S%29-VZ%28XS.PS.SS%29_Operation%20manual_D-EOMZC00106-17_08_English.pdf",
+  "retrieved_date": "2026-11-03",
+  "title": "Water cooled chiller and heat pumps with inverter driven screw compressor; MicroTech controller",
+  "replaces": "D-EOMZC00106-17_07EN",
+  "original_manual_url_status": 404,
+  "local_source": "/opt/industrial-documents/Daikin_D-EOMZC00106-17_08EN.pdf",
+  "extraction": "artifacts/industrial/documents_20261103/pages.jsonl",
+  "applicability": {
+    "series": "EWW(D.H.S)-VZ(XS.PS.SS)",
+    "controller": "MicroTech",
+    "exact_options": "must_confirm_per_asset",
+    "original_Chiller_6_compatible": false
+  },
+  "usage_conditions": "publicly downloadable technical manual; redistribution permission not established; do not commit or publish full PDF",
+  "review_status": "closed_by_user_confirmation for current 32 units and agreed reading method; no external expert participation claimed",
+  "retrieval_status": "v2 active profile with conditions, default annotations and relevance abstention; small development evaluations, no formal generalization claim",
+  "source_policy": "official_product_manual_authoritative_reference; preserve_literals_and_table_conditions; no_manufacturer_error_asserted",
+  "review_acceptance": "data/industrial/rag_review_acceptance.json",
+  "alarm_identifier_policy": {
+    "preserve_source_case": true,
+    "auto_merge_case_variants": false,
+    "assume_exact_identifier_equivalence": false
+  }
+}
