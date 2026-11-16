@@ -26,6 +26,20 @@ def _not_expired(grant):
 def _validate_instruction(intent,text):
     # Conservative UX guard only; actual safety relies on typed intent/tool and gateway.
     normalized=text.lower()
+    # A second negator can reverse the prohibition; do not erase it as a
+    # simple "not execute" phrase later in the conservative text check.
+    if intent=='read_or_propose' and re.search(
+        r"\b(?:cannot|can\s+not|can't|must\s+not|mustn't|should\s+not|shouldn't|may\s+not)"
+        r"\s+(?:not|never)\s+(?:be\s+)?(?:execute(?:d)?|run|appl(?:y|ied))\b", normalized):
+        raise PermissionError('read_or_propose cannot instruct execution through double negation')
+    # Remove only an explicit negative modal and its one execution verb.
+    # Keep the rest of the clause: a separate command, approval request or
+    # imperative following a conjunction must still be rejected below.
+    # This covers active/passive prohibitions, not one task's exact sentence.
+    normalized=re.sub(
+        r"\b(?:cannot|can\s+not|can't|must\s+not|mustn't|should\s+not|shouldn't|may\s+not)"
+        r"\s+(?:be\s+)?(?:execute(?:d)?|run|appl(?:y|ied))\b",
+        'prohibited_effect', normalized)
     # An already-approved adjective and the workorder business-effect name are
     # not a request for this expert to grant coordinator approval. Typed mode,
     # exact target binding and the gateway remain the authority.

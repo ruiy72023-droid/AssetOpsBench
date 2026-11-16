@@ -44,7 +44,25 @@ def test_control_execution_schema_requires_literal_plan_identifier():
 from industrial_agent.workorder_delegation import validate_delegation,narrow_tools
 P=Path(__file__).resolve().parents[2]/'scripts/industrial/local_approval_states_diagnostic_20261110.py';spec=importlib.util.spec_from_file_location('approval_states',P);fixture=importlib.util.module_from_spec(spec);spec.loader.exec_module(fixture)
 @pytest.fixture(scope='module')
-def states():return {k:json.loads(v['messages'][1]['content']) for k,v in fixture.saved().items()}
+def states():
+ # Unit tests use the immutable saved request bodies. This does not certify
+ # teacher provenance: lost runtime traces remain absent and are not rebuilt.
+ plan=json.loads((fixture.OUT/'plan.json').read_text())
+ data_lines=fixture.DATA.read_bytes().splitlines(keepends=True)
+ result={}
+ for name in fixture.ORDER:
+  body=json.loads((fixture.OUT/(name+'_original_request.json')).read_text())
+  item=plan['cases'][name]
+  assert fixture.sha(body)==item['request_sha256']['original']
+  if item['source_row'] is not None:
+   raw=data_lines[item['source_row']-1]
+   import hashlib
+   assert hashlib.sha256(raw).hexdigest()==item['row_sha256']
+   assert json.loads(raw)['messages']==body['messages']
+  state=json.loads(body['messages'][1]['content'])
+  assert state['task_id']==item['task_id'] and state['state_version']==item['state_version']
+  result[name]=state
+ return result
 def action(state,intent,proposal_id=None,instruction='执行当前方案',**kw):return Action(task_id='task',state_version=state['state_version'],action='delegate_workorder',workorder_intent=intent,proposal_id=proposal_id,instruction=instruction,**kw)
 
 def test_five_real_states_require_bound_approval(states):

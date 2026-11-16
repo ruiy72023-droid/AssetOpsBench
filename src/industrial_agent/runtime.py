@@ -16,6 +16,7 @@ from .recovery_guidance import RECOVERY_GUIDANCE,verification_limit_message
 from .decision_contract import approval_options,coordinator_action_schema,compact_error
 from .budget import Meter,BudgetExhausted
 from .efficiency import LoopGuard, NoProgress, fatal, factual_summary
+from .coordinator_revision_guidance_20261116 import revision_guidance
 from .expert_context import (POLICY as CONTEXT_POLICY, expert_view, retrieval_navigation,
                              intern_messages, require_reviewed_sources)
 from .environment.run import RunEnvironment
@@ -733,6 +734,7 @@ ask_user is only for genuinely missing information and requires missing_fields. 
                         prompt+=' Once an operation is explicitly verified succeeded and the next approved step has its preconditions satisfied, continue the SAME approved plan without extra waiting, re-proposal or fresh approval. Wait only for a pending effect, a required external condition, or distinct-time recovery feedback. Waiting alone never proves an operation applied. A model suggestion or old successful step never overrides a revoked grant.'
                     prompt+=' For submitted control operations, read the latest verification receipt. If it still says pending, advance simulation time with wait_external before checking again; repeated verify/read calls at the same simulation time cannot apply a delayed effect. Use the same operation ID and never resubmit. Continue the approved control plan only after the prior operation is verified applied. For a read_or_propose instruction, a clear example is: "Propose one concrete business transition; draft only, no execution or authorization." The coordinator alone requests user approval in a later action.'
                     prompt+=' Each read_or_propose workorder delegation must request just ONE next canonical proposal, not several transitions or both a workorder and a control plan. For a goal requiring a complete maintenance workorder, propose/approve/execute create (WAPPR), then approve_workorder (APPR), then start_workorder (INPRG), before the equipment control plan. After verified recovery, propose/approve/execute close_workorder with the current certificate. Read current status; avoid unrelated device reads between a fresh completion certificate and close. These steps are guidance, never permission to skip exact user approval. Describe approve_workorder as a business transition, never ask the expert to grant user/coordinator approval.'
+                prompt += revision_guidance(explicit_unknown=self.methods.explicit_unknown)
                 messages=[{'role':'system','content':prompt},{'role':'user','content':json.dumps(view,ensure_ascii=False,separators=(',',':'))}]
                 self.event('coordinator_input',messages=messages,context_state_version=version,methods=self.methods.dump())
                 purpose='teacher_coordinator' if getattr(self.providers['coordinator'],'model',None)==MODELS['teacher'] else 'coordinator'
