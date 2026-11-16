@@ -11,7 +11,40 @@ sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts/industrial')]
 import run_glm_accounting_only_20261114 as pilot
 import durable_collection_io_20261116 as durable
 from local_4b_identity import REVISION, sha, version
+_initial_writer=pilot.write
+import measurement17_scope_correction_20261116 as quality_policy
+pilot.write=_initial_writer
 CONTROL=Path('/opt/data/private/industrial-persistent/api_spending_control.json')
+
+
+def evaluation_disposition(directory,error,failures,score,inflight,model):
+    """Known output caps are quality failures; preserve every raw failure."""
+    remote=[f for f in failures if f['role']!='coordinator']
+    summary={'error':error,'provider_failures':remote,'inflight':inflight,'budget':score['budget']}
+    result=quality_policy.bounded_length_quality(directory,summary,score)
+    local=[f for f in failures if f['role']=='coordinator']
+    known=[]
+    for failure in local:
+        if failure['error_kind']!='IncompleteResponseError':
+            result['stop_reasons'].append('local_model_or_transport_error');continue
+        events=[json.loads(l) for l in (Path(directory)/'coordinator.local.jsonl').read_text().splitlines()]
+        req=[e for e in events if e.get('kind')=='local_request' and e['request']==failure['request']]
+        raw=[e for e in events if e.get('kind')=='local_raw_response' and e['request']==failure['request']]
+        valid=len(req)==len(raw)==1
+        if valid:
+            data=raw[0]['data'];usage=data['usage']
+            valid=(data.get('model')==model and data['choices'][0]['finish_reason']=='length'
+                and usage['completion_tokens']==req[0]['payload']['max_tokens']
+                and usage['total_tokens']==usage['prompt_tokens']+usage['completion_tokens'])
+        if valid:known.append(failure['request'])
+        else:result['stop_reasons'].append('local_failure_without_known_output_cap')
+    if local and not result['stop_reasons']:
+        result['classification']='excluded_failure_gap_continue'
+    if result['stop_reasons']:result['classification']='stop_required'
+    return {'stop_reasons':result['stop_reasons'],
+        'known_output_length_quality_failure':bool(known or result.get('known_output_length_quality_failure')),
+        'local_known_output_length_requests':known,
+        'remote_known_output_length_reservation_ids':result.get('source_bound_reservation_ids',[])}
 
 
 def require_actual_measurement(report_path):
@@ -70,6 +103,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     pilot.write(out/'expert_control.json',cfg)
     from freeze_4b_retrieval_inputs_20261113 import inputs
     retrieval=inputs();files=pilot.source_hashes();files.update(retrieval['files'])
+    files[str(Path(quality_policy.__file__).resolve())]=sha(quality_policy.__file__)
     profile_path=Path(context_profile or ROOT/'configs/industrial/verl_4b_context_4096_candidate_20261113.json').resolve()
     profile=json.loads(profile_path.read_text())
     for p in [Path(__file__),ROOT/'scripts/industrial/serve_local_coordinator.py',ROOT/'scripts/industrial/local_4b_identity.py',profile_path,budget,report_path,calibration/'manifest.json',measurement_path,dataset/'manifest.json',dataset/'public.jsonl',dataset/'private.jsonl']:
@@ -246,15 +280,17 @@ def execute(out,grant):
                 result={**score,'success':score['success'] and error is None,'task_id':case['public']['task_id'],
                         'run_id':case['run_id'],'split':plan['split'],'group':case['private']['group'],
                         'error':error,'provider_failures':provider_failures,'failed_checks':failures,'inflight':inflight,'raw_sha256':sha(directory/'raw.json')}
+                result.update(evaluation_disposition(directory,error,provider_failures,score,inflight,plan['model']))
+                if provider_failures:result['success']=False
                 if raw['state']['lifecycle']!='RUNNING':
                     save_episode_checkpoint(case['run_id'],directory/'checkpoint')
                 pilot.write(directory/'result.json',result);results.append(result)
                 print(json.dumps({'case':i,'task':result['task_id'],'success':result['success'],'lifecycle':result['lifecycle'],'error':error}),flush=True)
                 # Unknown usage or provider/infra failure stops requests. Model
                 # failures handled by Runtime are retained and do not stop dev.
-                if inflight or error or provider_failures or result['budget'].get('unknown_usage_calls'):break
+                if result['stop_reasons']:break
         finally:rag.close()
-    clean=not any(r['inflight'] or r['error'] or r['provider_failures'] or r['budget'].get('unknown_usage_calls') for r in results)
+    clean=not any(r['stop_reasons'] for r in results)
     summary={'status':f"completed_original_{plan['split']}42" if len(results)==42 and clean else 'incomplete_failed_closed',
              'model':plan['model'],'revision':REVISION,'model_kind':plan['model_kind'],'split':plan['split'],
              'evaluation_protocol_sha256':plan['evaluation_protocol_sha256'],'plan_sha256':sha(out/'plan.json'),

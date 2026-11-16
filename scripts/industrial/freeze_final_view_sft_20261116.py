@@ -28,7 +28,9 @@ def require_complete_base(path,readiness):
     assert r['model']=='Qwen3-4B:base' and r['revision']==REVISION
     assert r['n']==42 and r['test_tasks_evaluated']==0 and len(r['results'])==42
     assert len({x['task_id'] for x in r['results']})==42
-    assert not any(x['error'] or x.get('provider_failures') or x['inflight'] or x['budget'].get('unknown_usage_calls') for x in r['results'])
+    assert not any(x['error'] or x['inflight'] or x['budget'].get('unknown_usage_calls') or
+        x.get('stop_reasons',[]) or (x.get('provider_failures') and not x.get('known_output_length_quality_failure'))
+        for x in r['results'])
     assert r['plan_sha256']==sha(planpath)
     assert r['evaluation_protocol_sha256']==plan['evaluation_protocol_sha256']
     assert Path(plan['common_budget_report']).resolve()==Path(readiness).resolve()

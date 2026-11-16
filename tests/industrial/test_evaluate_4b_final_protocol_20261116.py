@@ -23,6 +23,23 @@ def test_all_quality_failures_are_valid_measured_results(tmp_path):
     assert not any(r['score']['success'] for r in measurement['results'])
 
 
+@pytest.mark.parametrize('kind',['known','transport','wrong_model','wrong_cap','unknown_usage'])
+def test_local_output_cap_requires_raw_identity_and_exact_budget(tmp_path,kind):
+    model='Qwen3-4B:base'
+    failure={'role':'coordinator','request':1,'error_kind':'IncompleteResponseError'}
+    if kind=='transport':failure['error_kind']='ReadTimeout'
+    data={'model':model if kind!='wrong_model' else 'other',
+          'choices':[{'finish_reason':'length'}],
+          'usage':{'prompt_tokens':4,'completion_tokens':8 if kind!='wrong_cap' else 7,'total_tokens':12}}
+    events=[{'kind':'local_request','request':1,'payload':{'max_tokens':8}},
+            {'kind':'local_raw_response','request':1,'data':data}]
+    (tmp_path/'coordinator.local.jsonl').write_text(''.join(json.dumps(e)+'\n' for e in events))
+    score={'success':False,'checks':{'allowed_terminal':False},'budget':{'unknown_usage_calls':int(kind=='unknown_usage')}}
+    disposition=m.evaluation_disposition(tmp_path,None,[failure],score,0,model)
+    assert bool(disposition['stop_reasons'])==(kind!='known')
+    if kind=='known':assert disposition['known_output_length_quality_failure']
+
+
 @pytest.mark.parametrize('n,stop',[(16,False),(17,True)])
 def test_incomplete_or_provider_stopped_measurement_cannot_start_base(tmp_path,n,stop):
     ready,_=readiness(tmp_path,n,stop)
