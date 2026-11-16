@@ -4,11 +4,11 @@
 
 本节为接续入口。下方日期记录及其“最新／当前／运行中”均描述当时状态，不作为新的启动指令；历史报告和失败保留原文。
 
-- **先读**：[最新交接](industrial/HANDOFF_20261115_REVIEW_DELIVERY.md)、[本轮交付](industrial/V21_REVIEW_DELIVERY_20261115.md)、[数据卡](../artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/data_card.json)、[评测前就绪报告](../artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/pre_dev42_readiness.json)。
+- **先读**：[2026-11-16全流程执行记录](industrial/EXECUTION_20261116.md)，再读最近实际数据交付的[交接](industrial/HANDOFF_20261115_REVIEW_DELIVERY.md)、[交付说明](industrial/V21_REVIEW_DELIVERY_20261115.md)、[数据卡](../artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/data_card.json)、[评测前就绪报告](../artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/pre_dev42_readiness.json)。
 - **数据**：完整归档1300条／141 episode，SHA256 `9063505e8e665922286b0a60dcad11287173ae628fb009a189a5c72840ba31bf`；保守离线视图1049条／141 episode，SHA256 `8956e072fae386b94a4087c92ddbe8f3791dd5afbe0310b25763ccb3f4267ac0`。原1190及后续历史文件保留。1049视图排除251条重复核验，尚未正式激活。
 - **覆盖**：54个可候选条件中14个已有示范、40个仍缺，另6个隔离。方案不匹配episode为目标／参数1、缺步骤2、顺序2，最低六例仍差一例；查询耗尽后安全交接、联合恢复、低供给等缺口保留。有限增量完成不代表总体覆盖验收。
 - **技术**：最终两文件官方模板／mask／无截断／4096输出预留通过；1049视图逐行加载及新进程恢复通过。旧4B数值、梯度和恢复证据仅按[技术适用范围](../artifacts/industrial/data_diversity_revision_20261113/v21_final_candidate_20261115/technical_evidence_scope.json)复用，不代表新文件已正式训练。
-- **停止点**：当前统一17项测量尚未执行；本地包已准备，执行适配及具体外发范围仍待处理。dev42未训练基座评测、test、正式SFT均未启动；`accepted_for_sft=false`，`configs/industrial/verl_4b_formal_experiment.json`不存在。旧续跑入口不能作为本轮启动指令。
+- **执行状态**：用户2026-11-16要求执行完整14步，更新旧的dev42之前停止范围；真实数据／协议／技术门槛仍保留。当前统一17、dev42未训练基座评测、test、正式SFT均未启动；`accepted_for_sft=false`，正式4B指针不存在。35个未执行且可准入条件已冻结为7批，35/35当前Runtime离线验证通过；账本／入口检查11项、具体外发门禁5项通过。首次智谱外发被自动审批拒绝，待具体数据外发批准；本轮API请求0，不能直接调用旧续跑或旧补采入口。
 - **补强计划**：[九类任务数量参考和有限推进计划](industrial/NEXT_STEPS_20261115.md)、[短流程条件扩展](industrial/SHORT_WORKFLOW_EXPANSION_20261114.md)。数量是工程参考，尚未全部达到；第二批09／23／27明确推迟，不自动补采或重跑历史失败。
 - **测试范围**：2026-11-14 V21修订回归269项通过；2026-11-13较早完整回归753 passed、176个历史冻结协议拒绝、5 skipped，pytest并非全绿。二者均是对应版本历史证据，不能代表本日完整回归通过。本轮为管理收尾，不启动完整测试、API采集或训练。
 - **版本与证据管理**：见[本地版本管理说明](industrial/REPOSITORY_CHECKPOINT_20261116.md)。2026-11-16重新核验最新登记30个证据文件的SHA；机器可读记录见[证据快照](industrial/REPOSITORY_EVIDENCE_20261116.json)。Git保存代码、测试、配置、文档与小型场景定义；大型运行工件由原位置及SHA登记追踪。
