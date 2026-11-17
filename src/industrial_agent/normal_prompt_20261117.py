@@ -27,6 +27,9 @@ class NormalRuntime(Runtime):
     def coordinator_messages(self,messages,view,action_schema):
         if self.prompt_variant=='original':return messages
         if self.prompt_variant=='compact':return compact_messages(view,action_schema)
+        if self.prompt_variant=='chinese':
+            from .current_report_view_20261117 import messages as current_messages, report_versions
+            return current_messages(view, action_schema, report_versions(self.store, view))
         return chinese_messages(view,action_schema,self.prompt_variant)
 
 CHINESE_PROMPT='''你是工业仿真任务的协调者。每次只输出一个符合Schema的JSON动作。依据当前用户目标和真实状态作决定；程序不会替你选路线。以下是通用工具接口规则，不包含当前任务的诊断答案。

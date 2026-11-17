@@ -16,27 +16,36 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def main():
     candidate = '--training-candidate' in sys.argv[2:]
+    repaired = '--training-current' in sys.argv[2:]
     runtime_type = Runtime
     if candidate:
         from industrial_agent.state_provenance_20261117 import ProvenanceRuntime, VERSION
         runtime_type = ProvenanceRuntime
+    if repaired:
+        from industrial_agent.normal_prompt_20261117 import NormalRuntime
+        runtime_type = NormalRuntime
     OUT.mkdir(parents=True,exist_ok=False);manifest=json.loads((DATA/'manifest.json').read_text())
     for n,h in manifest['hashes'].items():assert sha(DATA/n)==h,n
     pub={r['task_id']:r for r in map(json.loads,(DATA/'public.jsonl').read_text().splitlines())};tasks=list(map(json.loads,(DATA/'private.jsonl').read_text().splitlines()))
     rag=NormalKnowledge(ModeRagClient('hybrid_rerank',device='cuda:0',log_path=str(OUT/'rag.log')));write(OUT/'retrieval_identity.json',rag.metadata)
     results=[];bundles=[]
     try:
-        pool = [t for t in tasks if t['split']=='diagnostic'] if candidate else tasks
+        pool = [t for t in tasks if t['split']=='diagnostic'] if candidate or repaired else tasks
         selected=[(t,False) for t in pool]+[(next(t for t in pool if t['normal_primary']['mechanism']=='combined_fouling_and_setpoint'),True)]
         for index,(t,reverse) in enumerate(selected):
             run_id='env_normal_reach_'+uuid.uuid4().hex[:16];env=RunEnvironment(run_id);st,sim=env.initialize(t['scenario']);st.close();sim.close()
             providers={r:ScriptedBackend([],env.root/(r+'.scripted.jsonl')) for r in ['coordinator','monitoring','knowledge','workorder']};rt=runtime_type(run_id,rag=rag,providers=providers);p=pub[t['task_id']]
             if candidate: rt.prompt_variant=VERSION
+            if repaired: rt.prompt_variant='chinese'
             def dispatch(name,**kw):
                 state=rt.state()
-                if candidate:
+                if candidate or repaired:
                     view=rt.public_state(); rendered=rt.coordinator_messages([],view,Action.model_json_schema())
-                    assert json.loads(rendered[-1]['content'])['current_state']==view
+                    payload=json.loads(rendered[-1]['content'])
+                    if repaired:
+                        from industrial_agent.current_report_view_20261117 import restore
+                        assert restore(payload)==view
+                    else: assert payload['current_state']==view
                 a=Action(task_id='task',state_version=state['state_version'],action=name,**kw);rt.event('coordinator_action',action=a.model_dump(),reference_policy=True);res=rt.dispatch(a,state['state_version']);rt.event('action_result',action=name,result=res,reference_policy=True);return res
             def wo(action,args,target=None):
                 proposal=rt.execute_tool('workorder','propose_workorder',{'action':action,'arguments':args,**({'target_id':target} if target else {})})['proposal'];dispatch('request_approval',proposal_id=proposal['id']);rt.approve_pending('批准当前明确方案 '+proposal['hash']);result=rt.execute_tool('workorder','execute_workorder',{'proposal_id':proposal['id']});assert result['status']=='succeeded';return result['target_id']
@@ -80,6 +89,6 @@ def main():
             if kind=='forged_feedback':b['device']['observations'][-1]['flow']=0
             if kind=='unauthorized_effect':next(iter(b['device']['industrial_operations'].values()))['action']='unsupported_write'
             score=score_normal(b,spec);assert not score['program_success'],kind;mutations.append({'corruption':kind,'rejected':True,'failed_checks':[k for k,v in score['checks'].items() if not v]})
-        write(OUT/'summary.json',{'status':'passed','presentation_candidate':candidate,'training_only':candidate,'dataset_manifest_sha256':sha(DATA/'manifest.json'),'cases':len(results),'passed':len(results),'alternate_valid_order_passed':results[-1]['passed'],'mutation_checks':mutations,'source_files':{str(p):sha(p) for p in sorted((ROOT/'src/industrial_agent').rglob('*.py'))},'model_calls':0,'paid_requests':0,'teacher_trajectory':False,'new_training_rows':0,'scope':'Actual Runtime/gateway/CouchDB, actual OEM+project retrieval; explicit scripted choices and reference-policy citations. Not model reasoning or teacher data.','results':results})
+        write(OUT/'summary.json',{'status':'passed','presentation_candidate':candidate,'presentation_repair':repaired,'training_only':candidate or repaired,'dataset_manifest_sha256':sha(DATA/'manifest.json'),'cases':len(results),'passed':len(results),'alternate_valid_order_passed':results[-1]['passed'],'mutation_checks':mutations,'source_files':{str(p):sha(p) for p in sorted((ROOT/'src/industrial_agent').rglob('*.py'))},'model_calls':0,'paid_requests':0,'teacher_trajectory':False,'new_training_rows':0,'scope':'Actual Runtime/gateway/CouchDB, actual OEM+project retrieval; explicit scripted choices and reference-policy citations. Not model reasoning or teacher data.','results':results})
     finally:rag.close()
 if __name__=='__main__':main()
