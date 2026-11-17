@@ -366,6 +366,17 @@ class Runtime:
             available.append(spec)
         return available
 
+    def expert_context(self, role, instruction, *, navigation):
+        """Present live expert state separately from any subclass history view."""
+        view = self.public_state()
+        if navigation:
+            view = expert_view(view, role)
+        return {'instruction': instruction, 'state': view,
+                'authorized_goal_kind': self.spec['kind']}
+
+    def expert_context_guidance(self):
+        return ''
+
     def expert(self,role,instruction,*,workorder_binding=None):
         state=self.state();subtask=uuid.uuid4().hex
         produced_proposal_hashes=set()
@@ -375,8 +386,9 @@ class Runtime:
         context_versions={state['asset_id']+':configuration':str(device_context['configuration_version'])} if role=='knowledge' else {}
         steps=self.meter.config['limits']['expert_steps_per_delegation']
         messages=[{'role':'system','content':EXPERT_PROMPT.format(role=role,step_budget=steps,schema=json.dumps(ExpertResult.model_json_schema()))},
-                  {'role':'user','content':json.dumps({'instruction':instruction,'state':self.public_state(),'authorized_goal_kind':self.spec['kind']},ensure_ascii=False,separators=(',',':'))}]
+                  {'role':'user','content':json.dumps(self.expert_context(role, instruction, navigation=False),ensure_ascii=False,separators=(',',':'))}]
         messages[0]['content']+=' Retrieval explicitly marks whether complete originals are inlined. For navigation-only returns, read_evidence at the advertised hash/version before citing a manual in evidence_ids or hypothesis support/contradict IDs. Cite only needed sources whose complete originals were supplied to you; unused candidates remain saved. State is refreshed each turn; older tool replies retain their own versions. Full tool history is retained; repeated JSON may be shared by a request-local reference pool. Never invent or substitute pool keys for actual evidence IDs.'
+        messages[0]['content'] += self.expert_context_guidance()
         if self.meter.config.get('profile')=='controlled':
             target=self.meter.config['generation'].get('expert_summary_target_chars',400)
             messages[0]['content']+=f' Cost-controlled protocol: aim for a navigation summary under {target} characters. Cite stored evidence IDs instead of repasting documents or the full state. Avoid repeated unchanged queries; retain exact units, identifiers and conditions in the evidence records.'
@@ -421,8 +433,8 @@ class Runtime:
                 checkpoint()
                 self.event('expert_delegation_invalidated',role=role,subtask_id=subtask,lifecycle=current['lifecycle'])
                 return {'status':'delegation_invalidated','lifecycle':current['lifecycle'],'expert_result_accepted':False}
-            messages[1]['content']=json.dumps({'instruction':instruction,'state':expert_view(self.public_state(),role),
-                'authorized_goal_kind':self.spec['kind']},ensure_ascii=False,separators=(',',':'))
+            messages[1]['content']=json.dumps(self.expert_context(role, instruction, navigation=True),
+                ensure_ascii=False,separators=(',',':'))
             self.efficiency.before_model('expert:'+role,self.state(),self.sim.public_state(state['asset_id']),limit=self.meter.config['generation']['max_no_progress_visits'])
             self.meter.add(expert_steps=1)
             wire,stats=intern_messages(messages)

@@ -79,7 +79,7 @@ def require_actual_measurement(report_path):
     return measurement_path,measurement
 
 
-def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=None, context_profile=None, stage='base', expert_settings=None):
+def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=None, context_profile=None, stage='base', expert_settings=None, input_capacity_profile=None):
     out=Path(out).resolve();report_path=Path(budget_report).resolve()
     measurement_path,measurement=require_actual_measurement(report_path)
     calibration=measurement_path.parent
@@ -100,6 +100,11 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         assert sha(budget)==expert_selection['budget_sha256']
         candidate=yaml.safe_load(budget.read_text());assert candidate['generation']['expert_max_new_tokens']==expert_selection['expert_max_tokens']
         normalized=copy.deepcopy(candidate);normalized['generation']['expert_max_new_tokens']=original_budget['generation']['expert_max_new_tokens'];assert normalized==original_budget
+    if input_capacity_profile is None:
+        raise ValueError('New normal operations require a separately verified input capacity profile; old STOP/grants stay closed')
+    from normal_input_capacity_20261117 import validate_capacity
+    capacity_path=Path(input_capacity_profile).resolve()
+    budget,capacity=validate_capacity(capacity_path,budget)
     repair_path=ROOT/'artifacts/industrial/normal_primary_20261117/current_report_repair_v1/repair_readiness_v2.json'
     repair=json.loads(repair_path.read_text())
     assert repair['status']=='software_input_repair_verified_no_model_gain'
@@ -124,8 +129,9 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     out.mkdir(parents=True,exist_ok=False)
     original=CONTROL
     cfg=json.loads(original.read_text());assert cfg['paid_api_enabled'] is False
-    request_cap=plans[0]['max_input_bytes'];assert all(x['max_input_bytes']==request_cap for x in plans)
-    assert type(request_cap) is int and request_cap in {64000,96000}
+    import yaml
+    request_cap=yaml.safe_load(budget.read_text())['generation']['api_max_input_bytes']
+    assert type(request_cap) is int and request_cap==capacity['max_input_bytes']==128000
     cfg.update(paid_api_enabled=True,allowed_models=['glm-5.3','glm-5.3-flash'] if stage=='teacher' else ['glm-5.3-flash'],max_inflight=1,max_input_bytes=request_cap)
     current_readiness=None
     if stage=='base':
@@ -148,6 +154,22 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
             old_private=dict(prior['private']);new_private=dict(c['private'])
             old_private.pop('split',None);new_private.pop('split',None);assert old_private==new_private
             c['prior_failed_attempt']={'run_id':prior['run_id'],'plan_path':str(old_plan_path),'plan_sha256':sha(old_plan_path),'result_path':str(result_path),'result_sha256':sha(result_path),'same_task_new_attempt':True,'old_result_preserved':True}
+    if stage=='teacher':
+        last_root=prereq/'teacher3_current_report_repair_v2'
+        last_plan_path=last_root/'plan.json';last_plan=json.loads(last_plan_path.read_text())
+        disposition=last_root/'user_shutdown_pause_disposition.json'
+        final=json.loads(disposition.read_text())
+        for i,c in enumerate(cases,1):
+            prior=next(x for x in last_plan['cases'] if x['public']['task_id']==c['public']['task_id'])
+            assert prior['public']==c['public']
+            result=last_root/('case_%02d'%i)/'result.json'
+            c['previous_campaign_record']={'run_id':prior['run_id'],
+                'plan_path':str(last_plan_path),'plan_sha256':sha(last_plan_path),
+                'disposition_path':str(disposition),'disposition_sha256':sha(disposition),
+                'disposition':next(x['disposition'] for x in final['cases'] if x['task_id']==c['public']['task_id']),
+                'result_path':str(result) if result.exists() else None,
+                'result_sha256':sha(result) if result.exists() else None,
+                'new_attempt_not_resume':True,'original_failure_chain_retained':True}
     expires=int(time.time())+7*24*3600
     operation_id='normal_'+stage+'_'+generation
     fee={'schema':'current_operation_accounting_only_v1','operation_id':operation_id,
@@ -165,6 +187,13 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         for c in cases:
             for key in ('plan_path','result_path'):
                 path=c['prior_failed_attempt'][key];files[path]=sha(path)
+    files[str(capacity_path)]=sha(capacity_path);files.update(capacity['files'])
+    files[str(ROOT/'scripts/industrial/normal_input_capacity_20261117.py')]=sha(ROOT/'scripts/industrial/normal_input_capacity_20261117.py')
+    if stage=='teacher':
+        for c in cases:
+            record=c['previous_campaign_record']
+            for key in ('plan_path','disposition_path','result_path'):
+                if record[key]:files[record[key]]=sha(record[key])
     if expert_selection:
         files[str(expert_settings)]=sha(expert_settings);files.update(expert_selection['files'])
     if current_readiness:
@@ -179,7 +208,12 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     assert profile['context']==49152 and profile['base_revision']==REVISION
     assert profile['output_reserve']==budget_config['generation']['coordinator_max_new_tokens']
     files[str(repair_path)]=sha(repair_path); files.update(repair['files'])
-    descriptor={'input_presentation':'current_records_historical_reports_v1','presentation_repair_evidence':str(repair_path),'model_gain_claimed':False,'runtime_source_sha256':files.copy(),'rag_mode':'hybrid_rerank',
+    rubric=ROOT/'configs/industrial/normal_complete_episode_review_20261117.json'
+    files[str(rubric)]=sha(rubric)
+    descriptor={'complete_episode_review_rubric_sha256':sha(rubric),
+                'expert_input_presentation':'normal_expert_current_records_historical_reports_v1',
+                'input_capacity_profile_sha256':sha(capacity_path),'api_max_input_bytes':request_cap,
+                'input_presentation':'current_records_historical_reports_v1','presentation_repair_evidence':str(repair_path),'model_gain_claimed':False,'runtime_source_sha256':files.copy(),'rag_mode':'hybrid_rerank',
                 'coordinator_max_tokens':budget_config['generation']['coordinator_max_new_tokens'],
                 'expert_max_tokens':budget_config['generation']['expert_max_new_tokens'],
                 'summary_max_tokens':budget_config['generation']['summary_max_new_tokens'],
@@ -217,6 +251,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         scoped.update(**c,models={**pilot.MODELS,'coordinator':model},
              role_max_tokens={'coordinator':budget_config['generation']['coordinator_max_new_tokens'],'expert':budget_config['generation']['expert_max_new_tokens']},
              operator_stop_path=str(out/'STOP_REQUESTED.json'),source_sha256=pilot.source_hashes(),
+             budget_path=str(budget),budget_sha256=sha(budget),max_input_bytes=request_cap,
              stop_on_first_error=False,stop_on_first_model_rejection=False,
              allow_synthetic_workorder_effects=True,authorization='Exact split evaluation; separate actual egress grant required')
         if expert_selection:scoped.update(expert_generation=expert_selection['expert_generation'],expert_settings_sha256=sha(expert_settings),campaign_request_limit=360 if stage=='teacher' else 1070,expert_http_timeout_seconds=900 if expert_selection['expert_max_tokens']==16384 else 300)
@@ -235,6 +270,8 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
           'model_kind':'teacher_collection' if stage=='teacher' else 'untrained_base','adapter':str(Path(adapter).resolve()) if adapter else None,
           'expert_settings':str(expert_settings) if expert_selection else None,'campaign_request_limit':(360 if stage=='teacher' else 1070) if expert_selection else None,'stage':stage,'prompt_variant':diagnostic['selected_prompt'],'split':split,'scope':'normal_training_supplement3' if stage=='teacher' else 'normal_primary_dev9','test_tasks_evaluated':0,'cases':cases,
           'evaluation_protocol':descriptor,'evaluation_protocol_sha256':protocol_sha,'context_profile':str(profile_path),
+          'complete_episode_review_rubric':str(rubric),
+          'input_capacity_profile':str(capacity_path),
           'common_budget_report':str(report_path),'measurement_report':str(measurement_path),
           'operation_id':operation_id,'budget_path':str(budget),'budget_sha256':sha(budget),
           'frozen_files':files,'original_control_sha256':sha(original),'rag_mode':'hybrid_rerank','retrieval_inputs':retrieval,
@@ -249,6 +286,8 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         'endpoint':'https://open.bigmodel.cn/api/coding/paas/v4/chat/completions',
         'models':['glm-5.3','glm-5.3-flash'] if stage=='teacher' else ['glm-5.3-flash'],'coordinator':model,
         'scope':'Public expert task/state/history, tool schemas, necessary manual excerpts and synthetic approvals only; no private scoring answers, credentials or full repository/corpus. NEW attempt on original failed training tasks; old grants do not authorize this attempt.',
+        'max_input_bytes_per_request':request_cap,
+        'max_task_tokens':plans[0]['reservation_limit'],
         'max_provider_requests':len(cases)*plans[0]['max_calls'],'each_task_once':True,'automatic_retry':False})
     return {'status':plan['status'],'tasks':len(cases),'requests_sent':0}
 
@@ -397,7 +436,7 @@ def execute(out,grant):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['prepare','execute']);p.add_argument('output');p.add_argument('--budget-report');p.add_argument('--adapter');p.add_argument('--split',choices=['dev','test'],default='dev');p.add_argument('--selection-manifest');p.add_argument('--context-profile');p.add_argument('--grant');p.add_argument('--stage',choices=['teacher','base'],default='base');p.add_argument('--expert-settings');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['prepare','execute']);p.add_argument('output');p.add_argument('--budget-report');p.add_argument('--adapter');p.add_argument('--split',choices=['dev','test'],default='dev');p.add_argument('--selection-manifest');p.add_argument('--context-profile');p.add_argument('--grant');p.add_argument('--stage',choices=['teacher','base'],default='base');p.add_argument('--expert-settings');p.add_argument('--input-capacity-profile');a=p.parse_args()
     if a.mode=='prepare' and not a.budget_report:p.error('--budget-report is required for prepare')
     if a.mode=='execute' and not a.grant:p.error('execute requires actual exact-scope grant')
-    print(json.dumps(prepare(a.output,a.budget_report,a.adapter,a.split,a.selection_manifest,a.context_profile,a.stage,a.expert_settings) if a.mode=='prepare' else execute(a.output,a.grant)))
+    print(json.dumps(prepare(a.output,a.budget_report,a.adapter,a.split,a.selection_manifest,a.context_profile,a.stage,a.expert_settings,a.input_capacity_profile) if a.mode=='prepare' else execute(a.output,a.grant)))

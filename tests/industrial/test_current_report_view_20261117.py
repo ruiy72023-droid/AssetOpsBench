@@ -45,3 +45,16 @@ def test_full_saved_result_read_keeps_historical_identity_and_is_lossless():
     assert 'context_supplement' not in p['current_state']
     assert p['historical_expert_result_read']==view['context_supplement']
     assert restore(p)==view
+
+
+def test_historical_context_does_not_claim_a_future_report_reinstallation():
+    db=sqlite3.connect(':memory:')
+    db.execute('create table task_events(seq integer,state_version integer,payload_json text,task_id text)')
+    raw={'summary':'历史报告','gaps':[]}
+    for version, result in ((2,raw),(8,{'summary':'其他报告'}),(12,raw)):
+        db.execute('insert into task_events values(?,?,?,?)',(version,version,
+            json.dumps({'snapshot':{'expert_results':{'workorder':result}}}),'task'))
+    view={'task_id':'task','state_version':4,'expert_results':{'workorder':{
+        **raw,'full_result_ref':{'result_hash':digest(raw)}}}}
+    assert report_versions(SimpleNamespace(connection=db),view)=={'workorder':2}
+    db.close()

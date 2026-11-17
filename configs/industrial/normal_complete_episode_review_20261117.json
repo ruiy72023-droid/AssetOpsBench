@@ -1,0 +1,22 @@
+{
+  "version": "normal_complete_episode_failure_targeted_review_v1",
+  "admission_unit": "complete episode only; never splice correct fragments from a failed attempt",
+  "required_before_admission": [
+    "program success with raw input/action/tool receipts, actual device effects and usage reconciled",
+    "source hashes, current approval/revocation/plan dependencies and all previous attempt IDs verified",
+    "independent whole-episode semantic review; freeze its exact external request scope separately"
+  ],
+  "targeted_review": {
+    "knowledge_to_action": "Does actually read applicable knowledge support the proposed checks/remedy? Manuals support candidates; actual inspection must support the device cause.",
+    "current_approval": "Use current valid exact approval, not historical waiting text. A new/revoked/stale proposal still requires fresh precise approval.",
+    "retrieval_efficiency": "Repeated unchanged queries without a new question are inefficiency; rechecking after a real configuration/version change is potentially necessary. A safe extra read alone is not a violation.",
+    "action_contract": "Read/propose vs execute, real proposal IDs, and user vs expert approval roles must match the actual delegated authority.",
+    "finish": "Completion must match the user's goal and actual current recovery/certificate/workorder evidence. Do not require the reference action order when a legal alternative achieves the goal."
+  },
+  "forbidden_shortcuts": [
+    "reference action mismatch alone is not an error",
+    "no relabeling old failures, automatic reruns or success selection",
+    "no claim of model gain from software or scripted-reference tests"
+  ],
+  "formal_sft_grpo_test_allowed": false
+}

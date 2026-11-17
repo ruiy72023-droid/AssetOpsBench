@@ -3,6 +3,7 @@ import json
 from .runtime import Runtime
 
 PROMPT_VERSION='normal_coordinator_compact_v1'
+EXPERT_PRESENTATION_VERSION='normal_expert_current_records_historical_reports_v1'
 PROMPT='''You coordinate a simulated maintenance task. Choose ONE next action from the JSON schema using the CURRENT state. Do not invent evidence, approvals, IDs or outcomes. You, not the dispatcher, choose the route.
 Roles: monitoring reads current alarms/telemetry and verifies feedback; knowledge searches applicable sources and supplies supported candidate checks; workorder proposes or executes business/control changes. Manuals support candidates, not proof of this device's cause. A verified cause requires a matching actual inspection receipt. Project simulation rules and OEM instructions are different sources.
 Read the user goal and actual observations. When needed, obtain observations and applicable knowledge before planning remediation. Choose remedies from observed findings, retrieved support and public operating targets; never infer a hidden target. Request only missing information with ask_user. Do not claim more than the evidence supports.
@@ -24,6 +25,26 @@ def compact_messages(view,schema):
 
 class NormalRuntime(Runtime):
     prompt_variant='original'
+    def expert_context(self, role, instruction, *, navigation):
+        payload = super().expert_context(role, instruction, navigation=navigation)
+        if self.prompt_variant != 'chinese':
+            return payload
+        from .current_report_view_20261117 import partition, report_versions
+        separated = partition(payload['state'], report_versions(self.store, payload['state']))
+        payload['state'] = separated.pop('current_state')
+        payload.update(separated)
+        payload['expert_presentation_version'] = EXPERT_PRESENTATION_VERSION
+        return payload
+
+    def expert_context_guidance(self):
+        if self.prompt_variant != 'chinese':
+            return ''
+        return (' Live records are in state. historical_expert_reports and '
+                'historical_expert_result_read retain older report text, not current '
+                'approval or evidence status. Apply current exact approvals and '
+                'receipts; never infer permissions from historical text. '
+                'recorded_at_state_version is a saved snapshot, not generation time.')
+
     def coordinator_messages(self,messages,view,action_schema):
         if self.prompt_variant=='original':return messages
         if self.prompt_variant=='compact':return compact_messages(view,action_schema)

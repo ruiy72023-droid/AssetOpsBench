@@ -49,8 +49,8 @@ def report_versions(store, view):
               for role, r in view.get('expert_results', {}).items()}
     versions = {}; previous = {}
     for row in store.connection.execute(
-            'SELECT state_version,payload_json FROM task_events WHERE task_id=? ORDER BY seq',
-            (view['task_id'],)):
+            'SELECT state_version,payload_json FROM task_events WHERE task_id=? AND state_version<=? ORDER BY seq',
+            (view['task_id'], view['state_version'])):
         snapshot = json.loads(row[1]).get('snapshot', {})
         for role, result in snapshot.get('expert_results', {}).items():
             identity = digest(result)
