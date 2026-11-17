@@ -435,7 +435,9 @@ class Runtime:
                 return {'status':'delegation_invalidated','lifecycle':current['lifecycle'],'expert_result_accepted':False}
             messages[1]['content']=json.dumps(self.expert_context(role, instruction, navigation=True),
                 ensure_ascii=False,separators=(',',':'))
-            self.efficiency.before_model('expert:'+role,self.state(),self.sim.public_state(state['asset_id']),limit=self.meter.config['generation']['max_no_progress_visits'])
+            self.efficiency.before_model('expert:'+role,self.state(),self.sim.public_state(state['asset_id']),
+                limit=self.meter.config['generation']['max_no_progress_visits'],
+                workorder_intent=(workorder_binding or {}).get('intent') if role=='workorder' else None)
             self.meter.add(expert_steps=1)
             wire,stats=intern_messages(messages)
             checkpoint(wire,stats)

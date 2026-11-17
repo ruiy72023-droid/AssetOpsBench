@@ -61,7 +61,7 @@ def _validate_instruction(intent,text):
     # Business-state descriptions and explicit future passive clauses are not
     # requests for this expert to authorize itself. Separate imperatives remain.
     if 'workorder_business_effect' in normalized and re.search(r'起草|提案|提出|\b(?:draft|propose|proposal)\b', normalized):
-        normalized=re.sub(r'将工单批准为\s*appr', 'workorder_state_transition', normalized)
+        normalized=re.sub(r'(?:将|把)\s*(?:该|此|当前)?\s*工单\s*批准为\s*appr(?![a-z0-9_])', 'workorder_state_transition', normalized)
     normalized=normalized.replace('需等批准后', 'after_external_confirmation')
     normalized=re.sub(r'\bso it can be approved and executed before\b', 'for_a_later_phase_before', normalized)
     normalized=re.sub(r'\bapproved\b','previously_confirmed',normalized)

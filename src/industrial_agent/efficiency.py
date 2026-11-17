@@ -56,7 +56,10 @@ class LoopGuard:
         identity = digest([role, name, stable(result)])
         self.store.connection.execute('INSERT OR IGNORE INTO efficiency_observations VALUES (?,?)', ('task', identity))
 
-    def before_model(self, scope, state, device, *, limit=3):
+    def before_model(self, scope, state, device, *, limit=3, workorder_intent=None):
+        if workorder_intent is not None and (scope != 'expert:workorder' or workorder_intent not in
+                {'read_or_propose', 'execute_workorder', 'execute_control_plan'}):
+            raise ValueError('progress context requires a canonical workorder intent')
         evidence = sorted({(e['source_tool'], e['source_id'], e['source_version'], e['content_hash'])
                            for e in state.get('evidence', {}).values()
                            if e['source_tool'] != 'search_fault_docs_result'})
@@ -83,6 +86,12 @@ class LoopGuard:
             dependencies.append([identity,node.get('status'),node.get('goal_version'),
                 sorted(node.get('dependencies',[])),node.get('evidence_versions',{}),node.get('business_versions',{})])
         facts['active_dependencies']=sorted(dependencies,key=lambda item:item[0])
+        # A validated delegation can change the available decision without
+        # changing device state: executing the old plan and proposing the next
+        # plan are distinct decisions. Count each canonical intent separately,
+        # persist its old visits, and never credit free text or subtask IDs.
+        if workorder_intent is not None:
+            facts['workorder_intent']=workorder_intent
         observations = [row[0] for row in self.store.connection.execute(
             'SELECT identity FROM efficiency_observations WHERE task=? ORDER BY identity', ('task',))]
         fingerprint = digest([facts, observations])
