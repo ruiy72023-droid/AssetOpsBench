@@ -105,9 +105,31 @@ def require_reviewed_sources(result, evidence, reviewed):
                 raise ValueError('original source not read at current version: '+eid+'; use read_evidence with the advertised hash/version before citing it')
 
 
+def compact_json_messages(messages):
+    """Remove JSON representation whitespace, preserving every parsed value.
+
+    Literal source strings, assistant tool arguments, IDs and message order stay
+    exact. This is not evidence selection or history truncation.
+    """
+    result = copy.deepcopy(messages)
+    for message in result:
+        if message.get('role') not in {'user', 'tool'} or not isinstance(message.get('content'), str):
+            continue
+        try:
+            value = json.loads(message['content'])
+        except ValueError:
+            continue
+        if isinstance(value, (dict, list)):
+            message['content'] = json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    if semantic_messages(result) != semantic_messages(messages):
+        raise ValueError('JSON whitespace compaction changed message semantics')
+    return result
+
+
 def intern_messages(messages):
     """Return smaller wire messages only when exact JSON-value sharing helps."""
-    original = copy.deepcopy(messages)
+    original = compact_json_messages(messages)
+    raw_size = size(messages)
     values = {}
     counts = Counter()
 
@@ -148,7 +170,7 @@ def intern_messages(messages):
     wire=copy.deepcopy(original)
     for index,(kind,value) in values.items():wire[index]['content']=encoded({kind:encode(value)})
     before=size(original)
-    if not pool:return original,{'policy':POLICY,'codec_applied':False,'before_bytes':before,'after_bytes':before,'pool_entries':0}
+    if not pool:return original,{'policy':POLICY,'codec_applied':False,'before_bytes':raw_size,'after_bytes':before,'json_whitespace_compaction_bytes':raw_size-before,'pool_entries':0}
     system_index=next((i for i,m in enumerate(wire) if m.get('role')=='system'),None)
     if system_index is None:wire.insert(0,{'role':'system','content':CODEC_RULE});insert=1
     else:
@@ -156,11 +178,11 @@ def intern_messages(messages):
     wire.insert(insert,{'role':'user','content':encoded({POOL:pool})})
     after=size(wire)
     if before-after < max(1024,before*0.05):
-        return original,{'policy':POLICY,'codec_applied':False,'before_bytes':before,'after_bytes':before,'pool_entries':0}
+        return original,{'policy':POLICY,'codec_applied':False,'before_bytes':raw_size,'after_bytes':before,'json_whitespace_compaction_bytes':raw_size-before,'pool_entries':0}
     # Fail closed locally on any encoding mismatch, before a paid request.
     restored=restore_messages(wire)
     if semantic_messages(restored)!=semantic_messages(original):raise ValueError('context codec round-trip mismatch')
-    return wire,{'policy':POLICY,'codec_applied':True,'before_bytes':before,'after_bytes':after,
+    return wire,{'policy':POLICY,'codec_applied':True,'before_bytes':raw_size,'after_bytes':after,'json_whitespace_compaction_bytes':raw_size-before,
                  'pool_entries':len(pool),'json_semantics_round_trip_verified':True}
 
 

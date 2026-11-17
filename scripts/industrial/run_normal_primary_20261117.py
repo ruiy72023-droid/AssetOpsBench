@@ -13,9 +13,19 @@ import durable_collection_io_20261116 as durable
 from local_4b_identity import REVISION, sha, version
 _initial_writer=pilot.write
 import measurement17_scope_correction_20261116 as quality_policy
-from industrial_agent.evaluation_pause_policy_20261117 import POLICY as PAUSE_POLICY, decide as decide_pause
+from industrial_agent.evaluation_pause_policy_20261117 import POLICY as PAUSE_POLICY, decide as decide_pause, apply_execution_boundary
 pilot.write=_initial_writer
 CONTROL=Path('/opt/data/private/industrial-persistent/api_spending_control.json')
+
+
+def next_campaign_step(records, result, outcome):
+    """The executor must stop before another task for runtime boundary failures."""
+    bounded = apply_execution_boundary(result, outcome)
+    if bounded['stop_reasons']:
+        return {'stop': True, 'pause': False}
+    records.append({'result': bounded, 'outcome': outcome,
+                    'interrupted': bounded.get('interrupted', False)})
+    return {'stop': False, **decide_pause(records)}
 
 
 def evaluation_disposition(directory,error,failures,score,inflight,model):
@@ -352,14 +362,14 @@ def execute(out,grant):
                         'error':error,'provider_failures':provider_failures,'failed_checks':failures,'inflight':inflight,'raw_sha256':sha(directory/'raw.json')}
                 result.update(teacher_disposition(directory,error,provider_failures,score,inflight) if plan['stage']=='teacher' else evaluation_disposition(directory,error,provider_failures,score,inflight,plan['model']))
                 if provider_failures:result['success']=False
+                result=apply_execution_boundary(result,raw['state'].get('outcome'))
                 if raw['state']['lifecycle']!='RUNNING':
                     save_episode_checkpoint(case['run_id'],directory/'checkpoint')
                 pilot.write(directory/'result.json',result);results.append(result)
                 pilot.write(directory/'verdict.json',{'score':score,'summary':{'error':error,'provider_failures':provider_failures,'inflight':inflight,'budget':score['budget']}})
                 print(json.dumps({'case':i,'task':result['task_id'],'success':result['success'],'lifecycle':result['lifecycle'],'error':error}),flush=True)
-                if result['stop_reasons']:break
-                pause_records.append({'result':result,'outcome':raw['state'].get('outcome')})
-                decision=decide_pause(pause_records)
+                decision=next_campaign_step(pause_records,result,raw['state'].get('outcome'))
+                if decision['stop']:break
                 if decision['pause']:
                     quality_pause=decision
                     pilot.write(out/'QUALITY_PAUSE.json',{**decision,'time':time.time(),
@@ -375,7 +385,9 @@ def execute(out,grant):
              'success_rate':sum(x['success'] for x in results)/len(results) if results else None,
              'illegal_proposals':sum(x['illegal_proposals'] for x in results),
              'tokens':sum(x['budget']['tokens'] for x in results),'test_tasks_evaluated':len(results) if plan['split']=='test' else 0,
-             'results':results,'quality_pause':quality_pause,'base_quality_threshold_applied':False,'formal_sft_activated':False,
+             'user_interrupted_count':sum(bool(r.get('interrupted')) for r in results),
+             'engineering_blocked_count':sum(r.get('execution_disposition')=='engineering_blocked' for r in results),
+             'unstarted_count':len(plan['cases'])-len(results),'results':results,'quality_pause':quality_pause,'base_quality_threshold_applied':False,'formal_sft_activated':False,
              'full_split_success_rate_available':len(results)==len(plan['cases']) and clean}
     pilot.write(out/'summary.json',summary)
     pilot.write(out/'source_manifest.json',{'files':plan['frozen_files'],'cases':[{'task_id':c['public']['task_id'],'directory':str(out/f'case_{i:02d}'),'plan_sha256':sha(out/f'case_{i:02d}'/'plan.json')} for i,c in enumerate(plan['cases'],1)]})

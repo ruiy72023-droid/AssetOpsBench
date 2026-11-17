@@ -92,7 +92,11 @@ class ScopedProvider:
    if any(k in options for k in ('thinking','reasoning_effort')):raise SpendingBlocked('per-request expert generation override forbidden')
    body.update(selected)
   size=input_bytes(messages,body)
-  if size>self.plan['max_input_bytes']:raise SpendingBlocked('pilot input bytes exceeded')
+  if size>self.plan['max_input_bytes']:
+   self.event({'kind':'input_gate_blocked','role':self.role,'input_bytes':size,
+     'max_input_bytes':self.plan['max_input_bytes'],'payload':body,
+     'request_sent':False,'reservation_created':False})
+   raise SpendingBlocked('pilot input bytes exceeded')
   if self.plan.get('campaign_request_limit') is not None:
    op=json.loads(Path(self.cfg['operation_fee_waiver']['path']).read_text())['operation_id']
    with sqlite3.connect('file:'+self.cfg['ledger_path']+'?mode=ro',uri=True) as db:
