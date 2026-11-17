@@ -693,6 +693,10 @@ class Runtime:
             return self.store.update_task('task',state['state_version'],event_id=uuid.uuid4().hex,lifecycle='COMPLETED')
         raise ValueError('unsupported coordinator action')
 
+    def coordinator_messages(self,messages,view,action_schema):
+        """Default identity hook; versioned experiments may replace only presentation."""
+        return messages
+
     def run(self):
         if self.state()['lifecycle']!='RUNNING':return self.state()
         consecutive_rejections=0
@@ -736,6 +740,8 @@ ask_user is only for genuinely missing information and requires missing_fields. 
                     prompt+=' Each read_or_propose workorder delegation must request just ONE next canonical proposal, not several transitions or both a workorder and a control plan. For a goal requiring a complete maintenance workorder, propose/approve/execute create (WAPPR), then approve_workorder (APPR), then start_workorder (INPRG), before the equipment control plan. After verified recovery, propose/approve/execute close_workorder with the current certificate. Read current status; avoid unrelated device reads between a fresh completion certificate and close. These steps are guidance, never permission to skip exact user approval. Describe approve_workorder as a business transition, never ask the expert to grant user/coordinator approval.'
                 prompt += revision_guidance(explicit_unknown=self.methods.explicit_unknown)
                 messages=[{'role':'system','content':prompt},{'role':'user','content':json.dumps(view,ensure_ascii=False,separators=(',',':'))}]
+                presentation=getattr(self,'coordinator_messages',None)
+                if presentation is not None:messages=presentation(messages,view,action_schema)
                 self.event('coordinator_input',messages=messages,context_state_version=version,methods=self.methods.dump())
                 purpose='teacher_coordinator' if getattr(self.providers['coordinator'],'model',None)==MODELS['teacher'] else 'coordinator'
                 message=self.meter.chat(self.providers['coordinator'],messages,max_tokens=self.meter.config['generation']['coordinator_max_new_tokens'],_purpose=purpose,response_format={'type':'json_object'})

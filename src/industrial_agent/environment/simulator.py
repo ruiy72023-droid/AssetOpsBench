@@ -59,6 +59,9 @@ class CouchSimulator(CouchWorkorders):
             "operating_mode":"RUNNING","simulation_time":0,"parameters":{"temperature_setpoint":7.0},
             "control_points":{"temperature_setpoint":{"unit":"degC","writable":True,"minimum":5,"maximum":15,"synthetic_limits":True}},
             "alarms":["LOW_CONDENSER_FLOW"],"observations":[],"industrial_operations":{},"pending_events":[],"applied_event_ids":[]}
+        if 'normal_initial_parameters' in self.scenario:
+            from .normal_initial_parameters_20261117 import validate_initial_parameters
+            doc['parameters'].update(validate_initial_parameters(self.scenario['normal_initial_parameters']))
         self._observe(doc,"initial")
         doc['equipment'].update(self.scenario.get('equipment_override',{}))
         self.client.put(quote(asset_id,safe=""),json=doc).raise_for_status()

@@ -1,0 +1,26 @@
+{
+  "schema": "normal_primary_v1",
+  "status": "candidate_before_conformance",
+  "count": 12,
+  "diagnostic_cases": 3,
+  "formal_dev_cases": 9,
+  "independent_mechanisms": 3,
+  "test_cases": 0,
+  "opaque_public_task_ids": true,
+  "hashes": {
+    "public.jsonl": "55c5abf641d60b32266e61f3b101a724b2b495eab673314d115bc692e3edf2eb",
+    "private.jsonl": "abfaa9d2d5bc4c5e84c704f8f442d1f08da439b3b75fb82099083d873fa2cadf",
+    "project_handbook.md": "5aa1952891155c3d6bf4fcd7e5605342049392849d2d96bbadf32faec70c47af",
+    "project_handbook.jsonl": "23d0ce3c73b5c41cde44592ce8d7098e3f216099b7f79f17eba4147bb4cfdff3"
+  },
+  "selection": "all nine predeclared normal dev episodes; no model-success-based filtering",
+  "held_out_mechanisms": false,
+  "old_dev42_changed": false,
+  "training_rows_added": 0,
+  "leakage_boundary": "Public goal has operating target only, no hidden kind/finding/recipe. Private fields are never sent to coordinator or experts.",
+  "known_limits": [
+    "One asset and three shared simulation mechanisms; not nine independent failure types.",
+    "Targets and mechanisms are same-distribution; no unseen-physics/generalization claim.",
+    "Diagnostic cases are not formal dev results."
+  ]
+}

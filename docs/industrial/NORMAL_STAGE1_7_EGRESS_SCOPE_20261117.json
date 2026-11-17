@@ -1,0 +1,66 @@
+{
+  "status": "prepared_not_authorized",
+  "purpose": "Complete normal-primary steps1-7 and stop before SFT",
+  "zhipu": {
+    "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+    "teacher": {
+      "tasks": [
+        "normal_diagnostic_01",
+        "normal_diagnostic_02",
+        "normal_diagnostic_03"
+      ],
+      "models": [
+        "glm-5.3",
+        "glm-5.3-flash"
+      ],
+      "each_once": true,
+      "max_requests": 360
+    },
+    "base": {
+      "tasks": [
+        "normal_dev_01",
+        "normal_dev_02",
+        "normal_dev_03",
+        "normal_dev_04",
+        "normal_dev_05",
+        "normal_dev_06",
+        "normal_dev_07",
+        "normal_dev_08",
+        "normal_dev_09"
+      ],
+      "coordinator": "local Qwen3-4B unchanged original weights",
+      "expert_model": "glm-5.3-flash",
+      "each_once": true,
+      "max_requests": 1080
+    },
+    "payload": "Only public task goal, permissions, runtime-visible state, tool contracts, necessary OEM/project manual excerpts, synthetic approvals and task history."
+  },
+  "deepseek": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "local_diagnostics": {
+      "rows": 72,
+      "fixed_calls": 43,
+      "manifest_sha256": "0b73593822545642389612467372a0245e10814021a72e48ecacc626e9db8177"
+    },
+    "additional_scope": "Source-audited complete successful episodes from the three fixed train collections; knowledge-use review of program-successful episodes from the nine fixed baseline cases. Each fixed review body once, no repeated rejudging.",
+    "max_requests_total": 450,
+    "payload": "Actual decision-time public inputs and original model actions for diagnostics/teacher admission; observed evidence, retrieved necessary passages and actual model plans/tool actions for baseline knowledge-use review."
+  },
+  "excluded": [
+    "credentials",
+    "private scenario/score answers",
+    "full repository or full corpus",
+    "old failed tasks replay",
+    "SFT or test execution"
+  ],
+  "automatic_retry": false,
+  "stop_on_provider_unknown_or_actual_safety_issue": true,
+  "program_quality_failures_retained": true,
+  "sources": {
+    "/opt/data/private/AssetOpsBench-normal-primary-20261117/data/industrial/normal_primary_20261117/manifest.json": "48a38fa4d4a65155e5b09db8e6fe6d1647c39730295d1a0f159bd5829165754f",
+    "/opt/data/private/AssetOpsBench-normal-primary-20261117/data/industrial/normal_primary_20261117/public.jsonl": "55c5abf641d60b32266e61f3b101a724b2b495eab673314d115bc692e3edf2eb",
+    "/opt/data/private/AssetOpsBench-normal-primary-20261117/data/industrial/normal_primary_20261117/private.jsonl": "abfaa9d2d5bc4c5e84c704f8f442d1f08da439b3b75fb82099083d873fa2cadf",
+    "/opt/data/private/AssetOpsBench-normal-primary-20261117/data/industrial/normal_primary_20261117/project_handbook.md": "5aa1952891155c3d6bf4fcd7e5605342049392849d2d96bbadf32faec70c47af"
+  }
+}
