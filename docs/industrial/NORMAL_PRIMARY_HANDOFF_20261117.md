@@ -1,5 +1,11 @@
 # 正常主评测接续入口（2026-11-17）
 
+**最新实际批准（2026-11-17）**：用户call_18942837d1f94fd590e00e2df4d36584/question0批准baseline_train_pairs_d5020e10e3df训练侧完整成对对照；精确grant已写入，本地服务准备中。最多12次任务／1440专家请求／1536万任务tokens，条件化确认及停止规则不变。恢复先查baseline_full_development_v1的started、日志、结果、账本，不重开execute。下方待批准均为旧快照；不含正式基线／外部独立审阅／SFT／GRPO／test。
+
+
+**最新基线性能改进（2026-11-17）**：独立工作区AssetOpsBench-baseline-performance-20261117，软件516dd61。30次本地4B／234804tokens完成，开发参考一致性current 1/6、thinking 3/6、示例2/6；独立确认current 2/6、thinking 3/6。52相关测试及8实际Runtime脚本闭环通过；只支持thinking进入完整任务试验，未证明episode提效或30%。新训练侧成对包baseline_train_pairs_d5020e10e3df冻结600来源，最多12次执行／1440专家请求／1536万任务tokens，具体新批准待核对，0外发／无grant／无started。本地服务已关闭，原225／261／418来源、STOP及数据不变。正常42扩展仅设计，原9和旧42保留，未正式新基线／SFT／GRPO／test。先读[本地结果与完整对照范围](BASELINE_PERFORMANCE_LOCAL_20261117.md)，恢复节点baseline_performance_v1/checkpoint.json。
+
+
 **最新本地准备（2026-11-17）**：交接实际状态复核一致；原始4B至少30%是待测目标，九项完整dev须至少3成功，不能作为反复重跑或启动门槛。独立修复源17e5260明确跨角色回执证据ID、未来草案措辞及固定控制schema限制；161相关回归／4真实Runtime脚本闭环通过，0模型或外部调用，非模型提效证据。新包normal_teacher_647b8e21419a冻结418来源，显式关联最新两失败与一未启动，最多360请求／384万tokens；旧grant实测拒绝，新grant／started／请求均0。225／261原冻结源、STOP及1449／1198数据SHA一致，原失败封存，第7步未结案，未启动新基线／SFT／GRPO／test。先读[30%目标复核与本地准备](BASELINE_TARGET_AND_INTERFACE_PREPARATION_20261117.md)，机器节点interface_preparation_v1/checkpoint.json。
 
 
