@@ -1,0 +1,41 @@
+"""Pause a new campaign for diagnosis without changing any task score."""
+
+POLICY = {
+    'version': 'quality_pause_v1',
+    'consecutive_complete_quality_failures': 2,
+    'same_recorded_blocker_occurrences': 2,
+    'interrupted_and_infrastructure_results_are_not_quality_failures': True,
+    'no_automatic_replay_or_score_changes': True,
+}
+
+
+def decide(records):
+    """Records contain the untouched score and public runtime outcome only.
+
+    A repeated error kind is a reason to investigate, not a causal diagnosis.
+    Do not infer a knowledge failure from a phase that requires later execution.
+    """
+    streak = 0
+    blockers = {}
+    for record in records:
+        result = record['result']
+        if (record.get('interrupted') or result.get('error') or
+                result.get('inflight') or result.get('stop_reasons')):
+            streak = 0
+            continue
+        if result['success']:
+            streak = 0
+            continue
+        streak += 1
+        kind = (record.get('outcome') or {}).get('error_kind')
+        if kind:
+            blockers.setdefault(kind, []).append(result['task_id'])
+        if streak >= POLICY['consecutive_complete_quality_failures']:
+            return {'pause': True, 'reason': 'consecutive_complete_quality_failures',
+                    'after_task': result['task_id'], 'streak': streak,
+                    'policy': POLICY.copy()}
+        if kind and len(blockers[kind]) >= POLICY['same_recorded_blocker_occurrences']:
+            return {'pause': True, 'reason': 'repeated_recorded_blocker',
+                    'blocker_kind': kind, 'task_ids': blockers[kind],
+                    'after_task': result['task_id'], 'policy': POLICY.copy()}
+    return {'pause': False, 'policy': POLICY.copy()}

@@ -13,6 +13,7 @@ import durable_collection_io_20261116 as durable
 from local_4b_identity import REVISION, sha, version
 _initial_writer=pilot.write
 import measurement17_scope_correction_20261116 as quality_policy
+from industrial_agent.evaluation_pause_policy_20261117 import POLICY as PAUSE_POLICY, decide as decide_pause
 pilot.write=_initial_writer
 CONTROL=Path('/opt/data/private/industrial-persistent/api_spending_control.json')
 
@@ -156,6 +157,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
                 'context':49152,'context_profile_sha256':sha(profile_path),'output_reserve':profile['output_reserve'],
                 'enable_thinking':False,'temperature':0,'seed':73,
                 'recovery':'native bounded recovery; no provider retries; no per-task expansion',
+                'quality_pause_policy':PAUSE_POLICY,
                 'synthetic_user':'public fixture intent and exact-hash approvals only',
                 'selection':'three predeclared train episodes' if stage=='teacher' else 'all nine predeclared normal dev episodes; no quality filtering',
                 'normal_scoring':'normal_raw_state_v1 + independent knowledge-use review; no exact control order required',
@@ -272,7 +274,7 @@ def execute(out,grant):
     os.environ['INDUSTRIAL_BUDGET_PROFILE']=plan['budget_path']
     os.environ['INDUSTRIAL_RAG_CONFIG']=plan['retrieval_inputs']['profile_path']
     os.environ['INDUSTRIAL_API_SPENDING_CONTROL']=str(out/'expert_control.json')
-    budget,_=load_budget();results=[]
+    budget,_=load_budget();results=[];pause_records=[];quality_pause=None
     lockpath=Path(cfg['ledger_path']).parent/'boundary_budget_pilot.lock'
     with lockpath.open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -336,19 +338,26 @@ def execute(out,grant):
                 pilot.write(directory/'result.json',result);results.append(result)
                 pilot.write(directory/'verdict.json',{'score':score,'summary':{'error':error,'provider_failures':provider_failures,'inflight':inflight,'budget':score['budget']}})
                 print(json.dumps({'case':i,'task':result['task_id'],'success':result['success'],'lifecycle':result['lifecycle'],'error':error}),flush=True)
-                # Unknown usage or provider/infra failure stops requests. Model
-                # failures handled by Runtime are retained and do not stop dev.
                 if result['stop_reasons']:break
+                pause_records.append({'result':result,'outcome':raw['state'].get('outcome')})
+                decision=decide_pause(pause_records)
+                if decision['pause']:
+                    quality_pause=decision
+                    pilot.write(out/'QUALITY_PAUSE.json',{**decision,'time':time.time(),
+                        'completed_tasks':len(results),'unstarted_tasks':len(plan['cases'])-len(results),
+                        'next_action':'Diagnose on development states; do not resume or replay this frozen campaign automatically.'})
+                    break
         finally:rag.close()
-    clean=not any(r['stop_reasons'] for r in results)
-    summary={'status':'completed_normal_'+plan['stage'] if len(results)==len(plan['cases']) and clean else 'incomplete_failed_closed',
+    clean=not any(r['stop_reasons'] for r in results) and quality_pause is None
+    summary={'status':'paused_for_strategy_review' if quality_pause else 'completed_normal_'+plan['stage'] if len(results)==len(plan['cases']) and clean else 'incomplete_failed_closed',
              'model':plan['model'],'revision':REVISION,'model_kind':plan['model_kind'],'split':plan['split'],
              'evaluation_protocol_sha256':plan['evaluation_protocol_sha256'],'plan_sha256':sha(out/'plan.json'),
              'n':len(results),'expected_n':len(plan['cases']),'success_count':sum(x['success'] for x in results),
              'success_rate':sum(x['success'] for x in results)/len(results) if results else None,
              'illegal_proposals':sum(x['illegal_proposals'] for x in results),
              'tokens':sum(x['budget']['tokens'] for x in results),'test_tasks_evaluated':len(results) if plan['split']=='test' else 0,
-             'results':results,'base_quality_threshold_applied':False,'formal_sft_activated':False}
+             'results':results,'quality_pause':quality_pause,'base_quality_threshold_applied':False,'formal_sft_activated':False,
+             'full_split_success_rate_available':len(results)==len(plan['cases']) and clean}
     pilot.write(out/'summary.json',summary)
     pilot.write(out/'source_manifest.json',{'files':plan['frozen_files'],'cases':[{'task_id':c['public']['task_id'],'directory':str(out/f'case_{i:02d}'),'plan_sha256':sha(out/f'case_{i:02d}'/'plan.json')} for i,c in enumerate(plan['cases'],1)]})
     pilot.write(out/'report.json',{'results':[{'task_id':r['task_id'],'classification':'hard_pass_pending_review' if r['success'] else 'stop_required' if r['stop_reasons'] else 'ordinary_quality_failure'} for r in results]})
