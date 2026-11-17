@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/terminal_checkpoint.json",
+  "checkpoint_sha256": "961ce7e6d0bc544e2cff0dc9b41150a98126ef1596c1e4730227702eab54c939",
+  "files": {
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/plan.json": "5366c8e964b7f6455ecb24ef001f078483b68dfe0d569d5d8375b51068459abd",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/egress_scope_NOT_AUTHORIZED.json": "02321d792bd1681b05b3f6aa82e2df07cba141db4dfebe0b8feb690dc5ff002b",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/explicit_user_egress_grant.json": "363fd59b4b8be3c89a6f349b2aebfeff6e1b7ddd9e27d21fcd1593db6e08fec6",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/started.json": "a533eb5360ddf2b19144d483d9eaa473353b6375672215a02c2958e831ddce96",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/summary.json": "af659a65585661d3ff80e59928d03b7317eff66f9f5e323279ccf5c60aaeb568",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/QUALITY_PAUSE.json": "78e27fc5f90f7be1aa72f46b5b42f5f39a9db2b10a467116892e854bf0f6ee5f",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/STOP_REQUESTED.json": "06c14fc8540d27c9461f8f996d436cfed4b7aecfe00e9b54cd977e29defc0583",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/terminal_source_audit_v1/report.json": "71346348f49cdb39276cc3d2c85291f8ea05f81437682737a00ca12107c135ba",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/case_01/result.json": "64fd60f697f24f52f83b45f4c93ef75348349a1546f357732e94bebaa027cc5e",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/case_01/raw.json": "9daa21c8c44b9d7de99fcc1458d56b70d9af0800f80245d73be32a63488ab8e7",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/case_01/checkpoint/manifest.json": "45a153915424cbd73e6ac95158185845c2d42e84b575f54b870d677bdcbaa8f5",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/case_02/result.json": "575fb9cf671b09ee33cf40ce27517d3c05f19c704b8b867dc23ec86068a9c74b",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/case_02/raw.json": "e68dad13472bd3606ecef12d5ea3b11f54189bd527d8664d621b9ce077205fe8",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_direct_v1/case_02/checkpoint/manifest.json": "6dc9414debbac960bac8ed16868df87b6a9eb93dd6567a341a1d30a1b57471f0"
+  }
+}

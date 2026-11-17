@@ -1,5 +1,8 @@
 # 项目进度记录
 
+**最新基线终态（2026-11-18）**：normal_base_guard7_ec300e28b4d8在昨晚23:32按连续两项失败自动暂停封存，第三项及余7项未启动。两项均BUDGET_EXHAUSTED，直接为下一调用保守Token预留超128万；未完成工单／实际处置／恢复。70专家请求／1723190外部tokens、642295本地tokens，当前未知0／在途0，历史6未知分列；634来源及检查点核验通过。STOP保留、常驻服务已关、无新增训练行；九项整轮未完成，第7步未结案，未SFT／GRPO／test。先读[本轮终态及第二项结果](industrial/DIRECT_GUARD7_BASELINE_TERMINAL_20261118.md)，机器节点base9_guard7_direct_v1/terminal_checkpoint.json。下方运行中均为历史快照。
+
+
 **正式基线已启动（2026-11-17）**：normal_base_guard7_ec300e28b4d8的真实grant与started均已写入，九项正常dev原始4B＋固定专家串行执行中；入口run_formal_guard7_base9_20261117.py，禁止重开execute。恢复先查base9_guard7_direct_v1的execution_checkpoint_started、实际日志／逐项结果／账本／暂停文件。下方“未启动”均为历史快照；不含外部独立审阅、SFT／GRPO／test。
 
 

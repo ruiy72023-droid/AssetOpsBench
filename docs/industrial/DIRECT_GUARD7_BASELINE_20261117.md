@@ -13,3 +13,5 @@
 plan SHA5366c8e964b7f6455ecb24ef001f078483b68dfe0d569d5d8375b51068459abd；scope SHA02321d792bd1681b05b3f6aa82e2df07cba141db4dfebe0b8feb690dc5ff002b。批准／恢复入口approval_checkpoint.json，启动后先查实际终态，不把下方或其他旧记录的“未批准”当当前状态。
 
 实际启动增量：started已写入，只启动一次execute，执行中。接续必须先看实际summary、case结果、账本与STOP；禁止重复启动。
+
+最新终态（2026-11-18核验）：已两项预算预留失败后自动暂停，后续7项未启动；详见DIRECT_GUARD7_BASELINE_TERMINAL_20261118.md及实际terminal_checkpoint.json。不要重开execute，旧运行中记录保留为历史。
