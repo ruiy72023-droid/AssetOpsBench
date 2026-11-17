@@ -31,7 +31,7 @@ def main():
     assert len(mapping)==len(index)==card['canonical']['rows']
     retained=[r for r in mapping if r['decision']=='retain'];assert len(retained)==card['offline_training_view']['rows']
     assert sorted(r['view_row_1based'] for r in retained)==list(range(1,len(retained)+1))
-    for rel in ['teacher3/summary.json','teacher3/OPERATION_CLOSED.json','teacher3/post_batch_local_review/accounting.json','prompt_selection.json','prompt_semantic_review/semantic_summary.json','reachability_v5_guard_revision/summary.json','training_match_audit.json']:
+    for rel in ['teacher3/summary.json','teacher3/OPERATION_CLOSED.json','teacher3/post_batch_local_review/accounting.json','prompt_selection.json','prompt_semantic_review/semantic_summary.json','reachability_v5_guard_revision/summary.json','training_match_audit.json','guard_rejection_reproduction.json','guard_revision_exact_replay.json','guard_revision_tests.xml','expert_output_budget_diagnosis.json']:
         p=BASE/rel;files[str(p)]=sha(p)
     files[str(Path(__file__).resolve())]=sha(__file__)
     technical={'status':'passed','exact_file_checks':checks,'rows':len(retained),'training_view_sha256':sha(FINAL/'conservative_train_view.jsonl'),'archive_sha256':sha(FINAL/'train.jsonl'),'context':49152,'output_reserve':4096,'prior_numerics_reused_with_same_math_only':True,'prior_numerics_scope':prior['prior_numerics_scope'],'new_file_gradient_or_optimizer_run_claimed':False,'diagnostic_checkpoint_used_for_initialization':False,'formal_sft_accepted':False}
