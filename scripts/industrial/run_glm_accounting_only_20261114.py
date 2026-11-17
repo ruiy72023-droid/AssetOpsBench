@@ -86,15 +86,26 @@ class ScopedProvider:
    assert self.plan['coordinator_generation']=={'thinking':{'type':'enabled'},'reasoning_effort':'low'}
    if any(k in options for k in ('thinking','reasoning_effort')):raise SpendingBlocked('generation override forbidden')
    body.update(self.plan['coordinator_generation'])
+  elif 'expert_generation' in self.plan:
+   selected=self.plan['expert_generation']
+   if selected not in ({'thinking':{'type':'enabled'},'reasoning_effort':'max'}, {'thinking':{'type':'enabled'},'reasoning_effort':'low'}):raise SpendingBlocked('unvalidated expert generation override')
+   if any(k in options for k in ('thinking','reasoning_effort')):raise SpendingBlocked('per-request expert generation override forbidden')
+   body.update(selected)
   size=input_bytes(messages,body)
   if size>self.plan['max_input_bytes']:raise SpendingBlocked('pilot input bytes exceeded')
+  if self.plan.get('campaign_request_limit') is not None:
+   op=json.loads(Path(self.cfg['operation_fee_waiver']['path']).read_text())['operation_id']
+   with sqlite3.connect('file:'+self.cfg['ledger_path']+'?mode=ro',uri=True) as db:
+    if db.execute('select count(*) from operation_accounting where operation_id=?',(op,)).fetchone()[0]>=self.plan['campaign_request_limit']:raise SpendingBlocked('fixed revised campaign request limit reached')
+  transport_timeout=300 if self.role=='coordinator' else self.plan.get('expert_http_timeout_seconds',300)
+  if type(transport_timeout) is not int or not 1<=transport_timeout<=900:raise SpendingBlocked('invalid frozen transport timeout')
   key=credential(self.model);self.calls+=1
   reservation=_reserve_controlled(self.cfg,self.model,size,maximum,messages,body,purpose=PURPOSE,request_scope=str(self.trace.resolve()),task_scope=scope,
     probe={'plan_sha256':sha(self.plan),'case_id':self.role+'_'+str(self.calls),'max_calls':self.plan['max_calls'],'reservation_limit':self.plan['reservation_limit']})
   self.event({'kind':'request','request':self.calls,'payload':body,'reservation_id':reservation['id']})
   status=None;failure=None
   try:
-   with httpx.Client(timeout=300,transport=httpx.HTTPTransport(retries=0),trust_env=False,follow_redirects=False) as client:
+   with httpx.Client(timeout=transport_timeout,transport=httpx.HTTPTransport(retries=0),trust_env=False,follow_redirects=False) as client:
     self.last_request_sent=True;response=client.post(endpoint_for_model(self.model),headers={'Authorization':'Bearer '+key},json=body)
    status=response.status_code
    if status!=200:

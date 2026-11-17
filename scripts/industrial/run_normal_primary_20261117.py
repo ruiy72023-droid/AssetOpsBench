@@ -68,7 +68,7 @@ def require_actual_measurement(report_path):
     return measurement_path,measurement
 
 
-def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=None, context_profile=None, stage='base'):
+def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=None, context_profile=None, stage='base', expert_settings=None):
     out=Path(out).resolve();report_path=Path(budget_report).resolve()
     measurement_path,measurement=require_actual_measurement(report_path)
     calibration=measurement_path.parent
@@ -76,6 +76,19 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     for name,h in protocol['files'].items():assert sha(name)==h,name
     plans=[json.loads((Path(c['directory'])/'plan.json').read_text()) for c in protocol['cases']]
     budget=Path(plans[0]['budget_path']);assert all(x['budget_sha256']==sha(budget) for x in plans)
+    expert_selection=None
+    if stage=='base':
+        assert expert_settings is not None, 'New base protocol requires independently selected expert budget settings'
+        expert_settings=Path(expert_settings).resolve();expert_selection=json.loads(expert_settings.read_text())
+        assert expert_selection['status']=='accepted_for_limited_normal_baseline' and expert_selection['expert_model']=='glm-5.3-flash'
+        assert expert_selection['selected'] in {'cap16384_max','cap8192_low'}
+        assert (expert_selection['expert_max_tokens'],expert_selection['expert_generation'])==((16384,{'thinking':{'type':'enabled'},'reasoning_effort':'max'}) if expert_selection['selected']=='cap16384_max' else (8192,{'thinking':{'type':'enabled'},'reasoning_effort':'low'}))
+        for name,h in expert_selection['files'].items():assert sha(name)==h,name
+        import yaml,copy
+        original_budget=yaml.safe_load(budget.read_text());budget=Path(expert_selection['budget_path'])
+        assert sha(budget)==expert_selection['budget_sha256']
+        candidate=yaml.safe_load(budget.read_text());assert candidate['generation']['expert_max_new_tokens']==expert_selection['expert_max_tokens']
+        normalized=copy.deepcopy(candidate);normalized['generation']['expert_max_new_tokens']=original_budget['generation']['expert_max_new_tokens'];assert normalized==original_budget
     dataset=ROOT/'data/industrial/normal_primary_20261117'
     manifest=json.loads((dataset/'manifest.json').read_text())
     for name,h in manifest['hashes'].items():assert sha(dataset/name)==h
@@ -123,6 +136,8 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     from freeze_4b_retrieval_inputs_20261113 import inputs
     retrieval=inputs();files=pilot.source_hashes();files.update(retrieval['files'])
     files[str(Path(quality_policy.__file__).resolve())]=sha(quality_policy.__file__)
+    if expert_selection:
+        files[str(expert_settings)]=sha(expert_settings);files.update(expert_selection['files'])
     if current_readiness:
         files[str(current_readiness)]=sha(current_readiness)
         files.update(acceptance['files'])
@@ -145,7 +160,10 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
                 'selection':'three predeclared train episodes' if stage=='teacher' else 'all nine predeclared normal dev episodes; no quality filtering',
                 'normal_scoring':'normal_raw_state_v1 + independent knowledge-use review; no exact control order required',
                 'prompt_variant':diagnostic['selected_prompt'],'project_handbook_sha256':sha(dataset/'project_handbook.md'),
-                'project_retrieval':'explicit lexical handbook lane plus unchanged OEM hybrid_rerank'}
+                'project_retrieval':'explicit lexical handbook lane plus unchanged OEM hybrid_rerank',
+                'expert_http_timeout_seconds':900 if expert_selection and expert_selection['expert_max_tokens']==16384 else 300,
+                'expert_generation':expert_selection['expert_generation'] if expert_selection else {'thinking':{'type':'enabled'},'reasoning_effort':'max'},
+                'expert_budget_revision':'fixed development comparison, no dev9 tuning; original measurement17 cap evidence not asserted for new cap' if expert_selection else None}
     protocol_sha=sha_bytes(json.dumps(descriptor,sort_keys=True))
     model='glm-5.3' if stage=='teacher' else 'Qwen3-4B:base'
     policy_version=None if stage=='teacher' else version(None)
@@ -170,6 +188,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
              operator_stop_path=str(out/'STOP_REQUESTED.json'),source_sha256=pilot.source_hashes(),
              stop_on_first_error=False,stop_on_first_model_rejection=False,
              allow_synthetic_workorder_effects=True,authorization='Exact split evaluation; separate actual egress grant required')
+        if expert_selection:scoped.update(expert_generation=expert_selection['expert_generation'],expert_settings_sha256=sha(expert_settings),campaign_request_limit=1070,expert_http_timeout_seconds=900 if expert_selection['expert_max_tokens']==16384 else 300)
         pilot.write(directory/'plan.json',scoped)
         casecfg={**cfg,'operation_plan':str(directory/'plan.json')}
         pilot.write(directory/'pilot_control.json',casecfg)
@@ -183,7 +202,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         shutil.copyfile(source,dest);assert sha(dest)==h
     plan={'status':'frozen_before_requests','model':model,'revision':REVISION,'policy_version':policy_version,
           'model_kind':'teacher_collection' if stage=='teacher' else 'untrained_base','adapter':str(Path(adapter).resolve()) if adapter else None,
-          'stage':stage,'prompt_variant':diagnostic['selected_prompt'],'split':split,'scope':'normal_training_supplement3' if stage=='teacher' else 'normal_primary_dev9','test_tasks_evaluated':0,'cases':cases,
+          'expert_settings':str(expert_settings) if expert_selection else None,'campaign_request_limit':1070 if expert_selection else None,'stage':stage,'prompt_variant':diagnostic['selected_prompt'],'split':split,'scope':'normal_training_supplement3' if stage=='teacher' else 'normal_primary_dev9','test_tasks_evaluated':0,'cases':cases,
           'evaluation_protocol':descriptor,'evaluation_protocol_sha256':protocol_sha,'context_profile':str(profile_path),
           'common_budget_report':str(report_path),'measurement_report':str(measurement_path),
           'operation_id':operation_id,'budget_path':str(budget),'budget_sha256':sha(budget),
@@ -338,7 +357,7 @@ def execute(out,grant):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['prepare','execute']);p.add_argument('output');p.add_argument('--budget-report');p.add_argument('--adapter');p.add_argument('--split',choices=['dev','test'],default='dev');p.add_argument('--selection-manifest');p.add_argument('--context-profile');p.add_argument('--grant');p.add_argument('--stage',choices=['teacher','base'],default='base');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['prepare','execute']);p.add_argument('output');p.add_argument('--budget-report');p.add_argument('--adapter');p.add_argument('--split',choices=['dev','test'],default='dev');p.add_argument('--selection-manifest');p.add_argument('--context-profile');p.add_argument('--grant');p.add_argument('--stage',choices=['teacher','base'],default='base');p.add_argument('--expert-settings');a=p.parse_args()
     if a.mode=='prepare' and not a.budget_report:p.error('--budget-report is required for prepare')
     if a.mode=='execute' and not a.grant:p.error('execute requires actual exact-scope grant')
-    print(json.dumps(prepare(a.output,a.budget_report,a.adapter,a.split,a.selection_manifest,a.context_profile,a.stage) if a.mode=='prepare' else execute(a.output,a.grant)))
+    print(json.dumps(prepare(a.output,a.budget_report,a.adapter,a.split,a.selection_manifest,a.context_profile,a.stage,a.expert_settings) if a.mode=='prepare' else execute(a.output,a.grant)))
