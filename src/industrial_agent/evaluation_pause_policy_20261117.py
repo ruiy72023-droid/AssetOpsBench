@@ -19,7 +19,9 @@ def decide(records):
     blockers = {}
     for record in records:
         result = record['result']
-        if (record.get('interrupted') or result.get('error') or
+        error_needs_investigation = (result.get('error') and
+                                    not result.get('known_output_length_quality_failure'))
+        if (record.get('interrupted') or error_needs_investigation or
                 result.get('inflight') or result.get('stop_reasons')):
             streak = 0
             continue
