@@ -35,6 +35,7 @@ def package(operation,out):
         rawpath=case/'raw.json';assert sha(rawpath)==result['raw_sha256'];raw=json.loads(rawpath.read_text());checkpoint=case/'checkpoint'
         manifest=json.loads((checkpoint/'manifest.json').read_text())
         for name,digest in manifest['files'].items():assert sha(checkpoint/name)==digest
+        assert raw['trace']==[json.loads(l) for l in (checkpoint/'trace.jsonl').read_text().splitlines()]
         trusted=lineage_records(checkpoint)
         for e in raw['trace']:
             if e['kind']=='coordinator_input':assert not public_input_issues(e['messages'],records=trusted,state_version=e['context_state_version'])
