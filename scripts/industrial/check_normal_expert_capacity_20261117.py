@@ -100,9 +100,10 @@ def final(backend, messages):
                  'evidence_ids': []})
 
 
-def main(out):
+def main(out, budget_profile=None):
     out.mkdir(exist_ok=False)
-    os.environ['INDUSTRIAL_BUDGET_PROFILE'] = str(ROOT / 'configs/industrial/normal_expert_cap16384_max_20261117.yaml')
+    selected_budget = Path(budget_profile or ROOT / 'configs/industrial/normal_expert_cap16384_max_20261117.yaml').resolve()
+    os.environ['INDUSTRIAL_BUDGET_PROFILE'] = str(selected_budget)
     tasks = [t for t in map(json.loads, (DATA / 'private.jsonl').read_text().splitlines()) if t['split'] == 'diagnostic']
     public = {p['task_id']: p for p in map(json.loads, (DATA / 'public.jsonl').read_text().splitlines())}
     cases = [(t, False) for t in tasks] + [(next(t for t in tasks if t['normal_primary']['mechanism'] == 'combined_fouling_and_setpoint'), True)]
@@ -244,7 +245,7 @@ def main(out):
         if error or not score['program_success']:
             break  # Diagnose first engineering defect; do not retry a failed case.
     paths = [Path(__file__), CACHED, DATA / 'public.jsonl', DATA / 'private.jsonl',
-             ROOT / 'configs/industrial/normal_expert_cap16384_max_20261117.yaml']
+             selected_budget]
     paths += sorted((ROOT / 'src/industrial_agent').rglob('*.py'))
     report = {'status': 'passed' if len(results) == 4 and all(r['program_success_reference_only'] and not r['error'] for r in results) else 'stopped_for_analysis',
               'cases': results, 'model_or_external_calls': 0, 'new_training_rows': 0,
@@ -263,4 +264,6 @@ def main(out):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
-    main(parser.parse_args().out.resolve())
+    parser.add_argument('--budget-profile', type=Path)
+    args = parser.parse_args()
+    main(args.out.resolve(), args.budget_profile)

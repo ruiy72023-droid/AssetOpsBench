@@ -435,9 +435,33 @@ class Runtime:
                 return {'status':'delegation_invalidated','lifecycle':current['lifecycle'],'expert_result_accepted':False}
             messages[1]['content']=json.dumps(self.expert_context(role, instruction, navigation=True),
                 ensure_ascii=False,separators=(',',':'))
-            self.efficiency.before_model('expert:'+role,self.state(),self.sim.public_state(state['asset_id']),
-                limit=self.meter.config['generation']['max_no_progress_visits'],
-                workorder_intent=(workorder_binding or {}).get('intent') if role=='workorder' else None)
+            progress_options={}
+            if self.meter.config['generation'].get('expert_source_progress_policy')=='versioned_original_delivery_v1':
+                evidence=current['evidence']
+                progress_options['source_delivery']=sorted(identity for identity in reviewed|pending_originals
+                    if evidence.get(identity[0],{}).get('source_tool')=='search_fault_docs'
+                    and evidence[identity[0]]['content_hash']==identity[1]
+                    and evidence[identity[0]]['source_version']==identity[2])
+            try:
+                self.efficiency.before_model('expert:'+role,self.state(),self.sim.public_state(state['asset_id']),
+                    limit=self.meter.config['generation']['max_no_progress_visits'],
+                    workorder_intent=(workorder_binding or {}).get('intent') if role=='workorder' else None,
+                    **progress_options)
+            except NoProgress as error:
+                if self.meter.config['generation'].get('expert_no_progress_policy')!='return_to_coordinator_v1':
+                    raise
+                # This is an explicit failed delegation, never an accepted
+                # expert answer, approval, device effect or recovery fact.
+                checkpoint()
+                status={'source':'runtime_expert_no_progress','role':role,
+                    'status':'expert_no_progress','expert_result_accepted':False,
+                    'error_kind':'NoProgress','error':str(error),
+                    'explanation':'No new expert result was accepted. Prior saved reports retain their own versions; task is still unresolved.'}
+                latest=self.state()
+                self.store.update_task('task',latest['state_version'],event_id=uuid.uuid4().hex,
+                    event_kind='expert_no_progress_returned',context_supplement=status)
+                self.event('expert_no_progress_returned',role=role,subtask_id=subtask,result=status)
+                return status
             self.meter.add(expert_steps=1)
             wire,stats=intern_messages(messages)
             checkpoint(wire,stats)

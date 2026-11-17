@@ -56,7 +56,7 @@ class LoopGuard:
         identity = digest([role, name, stable(result)])
         self.store.connection.execute('INSERT OR IGNORE INTO efficiency_observations VALUES (?,?)', ('task', identity))
 
-    def before_model(self, scope, state, device, *, limit=3, workorder_intent=None):
+    def before_model(self, scope, state, device, *, limit=3, workorder_intent=None, source_delivery=None):
         if workorder_intent is not None and (scope != 'expert:workorder' or workorder_intent not in
                 {'read_or_propose', 'execute_workorder', 'execute_control_plan'}):
             raise ValueError('progress context requires a canonical workorder intent')
@@ -92,6 +92,23 @@ class LoopGuard:
         # persist its old visits, and never credit free text or subtask IDs.
         if workorder_intent is not None:
             facts['workorder_intent']=workorder_intent
+        if source_delivery is not None:
+            if scope not in {'expert:knowledge','expert:monitoring','expert:workorder'}:
+                raise ValueError('original delivery progress belongs to an expert')
+            delivered=set()
+            for identity in source_delivery:
+                if len(identity)!=3:
+                    raise ValueError('invalid original delivery identity')
+                eid,content_hash,version=identity
+                source=state.get('evidence',{}).get(eid,{})
+                if (source.get('source_tool')!='search_fault_docs'
+                        or source.get('content_hash')!=content_hash or source.get('source_version')!=version):
+                    raise ValueError('original delivery must match actual saved manual version')
+                delivered.add((eid,content_hash,version))
+            # Versioned originals supplied to this expert are distinct from
+            # new world facts. A repeated read of the same set is not progress;
+            # no subtask ID, instruction wording or timestamp enters this key.
+            facts['source_delivery']=sorted(delivered)
         observations = [row[0] for row in self.store.connection.execute(
             'SELECT identity FROM efficiency_observations WHERE task=? ORDER BY identity', ('task',))]
         fingerprint = digest([facts, observations])

@@ -4,7 +4,7 @@ from .runtime import Runtime
 
 PROMPT_VERSION='normal_coordinator_compact_v1'
 EXPERT_PRESENTATION_VERSION='normal_expert_current_records_historical_reports_v1'
-INTERFACE_GUIDANCE_VERSION='receipt_route_fixed_plan_v1'
+INTERFACE_GUIDANCE_VERSION='receipt_route_fixed_plan_progress_handoff_v2'
 EXPERT_INTERFACE_GUIDANCE=''' Operation IDs (op_...) identify operations, not saved evidence. Monitoring and knowledge can call sim_get_operation with an actual operation ID to obtain the persisted receipt and its evidence_id (e_...). Return that actual evidence ID to the coordinator. Workorder has no sim_get_operation tool: report the actual operation ID or evidence gap so the coordinator can delegate receipt reading to monitoring or knowledge. Once saved, workorder can read_evidence with the evidence ID and advertised hash/version when full content is missing. Full receipts can already be supplied in current state; manual navigation alone never suffices for citing its original. Only cite complete content actually supplied in this delegation. An older state observation cannot prove a later inspection finding.
 propose_control_plan represents only a fixed ordered list of exact actions and arguments, with no if/else or future parameter selection. For a decision that depends on a future inspection, propose only the currently justified fixed steps; after their exact approval and verified receipts, return for a new concrete proposal and exact approval. Never silently flatten a conditional description into an unconditional plan. In read_or_propose ask for a draft for later review, not immediate execution; mention desired future effects as proposal contents, and report any unresolved condition as a gap. The coordinator requests approval; an expert cannot grant or request it.'''
 PROMPT='''You coordinate a simulated maintenance task. Choose ONE next action from the JSON schema using the CURRENT state. Do not invent evidence, approvals, IDs or outcomes. You, not the dispatcher, choose the route.
@@ -77,6 +77,7 @@ read_or_propose只提出下一项具体方案。需要该方案且approval_optio
 
 五、只使用事实。
 state中的evidence是实际保存证据，expert_results是已保存专家结果；摘要只是导航，必要时read_expert_result取完整字段。decision_facts只把现有事实重新列出，不是建议动作；其它原始字段仍完整可见。保留权限、设备停机前置条件、来源/版本核验、精确批准及所有护栏。缺少必要资料用ask_user补充，不能把普通确认当具体方案批准。输出JSON必须复制当前task_id和state_version。省略无用/null/default字段，instruction少于300字符，不粘贴状态或长hash。
+context_supplement.source=runtime_expert_no_progress表示该次专家委托没有提交有效新结果；旧专家结果保留原版本，任务仍未解决。这个状态不是诊断、恢复或批准证据。依据当前真实信息自行选择下一步；再次重复同一委托不会清空循环计数。
 operation_id（op_...）与evidence_id（e_...）不同，不能把操作ID交给read_evidence。监测/知识专家可用sim_get_operation读取真实操作ID的持久回执，返回工具实际生成的证据ID；工单专家没有该工具。需要时由协调者委托监测/知识取回执，再让工单专家按实际证据ID及所示hash/version读取原文。当前委托引用原文仍须实际阅读，不能以旧状态证明后来的检查根因。
 '''
 
