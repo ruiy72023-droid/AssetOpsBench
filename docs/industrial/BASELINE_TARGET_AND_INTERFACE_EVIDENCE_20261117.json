@@ -1,0 +1,72 @@
+{
+  "status": "local_interface_preparation_complete_new_teacher_scope_pending_approval",
+  "software_worktree": "/opt/data/private/AssetOpsBench-proposal-wording-revision-20261117",
+  "software_commit": "17e5260cd314877c1ec214fb5931aa77e6cfe956",
+  "previous_handoff_commit": "dfb0aa2",
+  "previous_repair_commit": "0858833",
+  "old_execution_audit_commit": "5ae457d",
+  "prior_operation_id": "normal_teacher_ac98e917d121",
+  "prior_requests": 67,
+  "prior_known_tokens": 1104609,
+  "current_unknown": 0,
+  "inflight": 0,
+  "historical_unknown_separate": 6,
+  "old_frozen_sources_verified": {
+    "teacher3_expert_report_capacity_v1": 261,
+    "teacher3_current_report_repair_v2": 225
+  },
+  "data": {
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/execution_20261116/final_candidate/train.jsonl": {
+      "sha256": "584c3cd7b684a66b5fa656483186efdbe5fc688e1093d616ab126940c336c339",
+      "rows": 1449,
+      "episodes": 169,
+      "new_rows": 0
+    },
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/execution_20261116/final_candidate/conservative_train_view.jsonl": {
+      "sha256": "74254a8fdca0e5d5826a17d8a6d644366341e0a84a71c602db39678331126189",
+      "rows": 1198,
+      "episodes": 169,
+      "new_rows": 0
+    }
+  },
+  "related_regression_tests_passed": 161,
+  "complete_scripted_train_paths_passed": 4,
+  "max_scripted_request_bytes": 83474,
+  "model_gain_proven": false,
+  "new_operation_id": "normal_teacher_647b8e21419a",
+  "new_operation_plan": "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/teacher3_interface_revision_v1/plan.json",
+  "new_operation_requests": 0,
+  "new_operation_grant_present": false,
+  "new_operation_started": false,
+  "new_frozen_sources_verified": 418,
+  "old_grant_rejected": true,
+  "step3": "interface_revision_and_local_validation_complete_model_behavior_unverified",
+  "step4": "new_fixed_teacher_package_prepared_pending_new_exact_approval",
+  "step5": "prior_campaign_sealed_new_campaign_not_started",
+  "step6": "no_qualified_increment_keep_1449_1198",
+  "step7_closed": false,
+  "new_baseline_sft_grpo_test_started": false,
+  "new_training_rows": 0,
+  "baseline_target": {
+    "desired_minimum": 0.3,
+    "full_dev_n": 9,
+    "required_successes": 3,
+    "current_evidence_proves_target": false,
+    "minimum_success_is_launch_gate": false,
+    "incomplete_campaign_is_not_full_split_success_rate": true
+  },
+  "next_action": "Review this exact new scope and verify a corresponding new explicit grant before egress. Do not resume any sealed execute, change scores, auto retry, or start baseline/training.",
+  "files": {
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/teacher3_interface_revision_v1/plan.json": "8a00d8d7e3ec32ad128aaa55890d8f3a9ad5e44b76faa84f5d9ebb55e46dec2a",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/teacher3_interface_revision_v1/egress_scope_NOT_AUTHORIZED.json": "2dadf1ff05febed789528f4ef979edcc87cfaa8a11a32d75eabe59c6f57cabee",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/teacher3_interface_revision_v1/local_package_verification.json": "c589238810e964dc248e2cea2a31ff9b8ec2044e803d47e25dba9e3bf8590548",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/preparation_readiness.json": "c7f69fc98448467dfe46b9061031b2927987fce04147690f5c41b91efd7290dd",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/recovery_audit_v4/report.json": "820b46aed12f80342d60fb9584b01a5b17789ed582f9bd64f22bad59cc19f915",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/regression_final.xml": "8ebfa91b170c72011143171086aa502c8df25674cd5c79f4ebd756a38abe1380",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/regression_final.log": "f3a8c0e8da423a8fc22c50f39ec54bd3878c7d7dce16dd2e2443523a81a49a6c",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/complete_scripted_validation_v2/report.json": "ae08bff797c2db9e1be6309359090ca0367f587186872b12ad94e40954df3ac3",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/local_audit_attempts.json": "b092ed16b99d462e63e3df25c6e25feba6c0f808e7bf41b96a01baf23bfc7dfc"
+  },
+  "checkpoint_path": "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/interface_preparation_v1/checkpoint.json",
+  "checkpoint_sha256": "33d2cdac5721873ae74ae04668ef299ad1282848650ae71c7b29f327efc0b00e"
+}
