@@ -1,0 +1,13 @@
+# 直接正常9项原始4B基线（2026-11-17）
+
+用户明确接下来直接启动基线。先前训练侧两项重测是可选开发验证，取消将其视为启动前置条件；正常42扩容也不作前置。已有128项相关回归和8条真实Runtime脚本闭环满足本次工程准备证据，不能要求先证明30%才测基线。旧失败、STOP、数据与权重保留。
+
+新operation normal_base_guard7_ec300e28b4d8，目录base9_guard7_direct_v1；代码fff056f，独立入口run_formal_guard7_base9_20261117.py。原有全部正常dev9各一次，逐项关联旧base9_budget_revision的失败／中断／未执行，不筛选任务；原42鲁棒性继续单列。634来源SHA、27项角色／任务范围核验及2项本地入口测试通过，入口固定thinking且异常后恢复后端类，阻止误用训练侧范围。
+
+原始本地Qwen3-4B、BF16／FlashAttention／49152上下文，thinking开启、协调输出4096；固定专家glm-5.3-flash／16384／max，max_input_bytes128000。已实现三项策略：无进展访问上限7、真实版本原文交付进展、专家访问无进展返回未接受结果状态；协调者自身计数和其他来源／批准校验保留。thinking按训练侧固定筛查候选登记，不声称完整任务已提效。
+
+最多1080次专家请求，每项128万任务tokens、总1152万；串行无自动重试，连续两项完整失败或同类阻塞重复暂停，工程阻塞、用户STOP、新未知用量立即停止。旧批准均不能复用。不含外部独立审阅、原42、SFT、GRPO、test；程序通过结果须与独立知识使用审阅接受区分，审阅外发另核批准，不能提前报告最终主成功率或第7步结案。
+
+实际批准：request_user_input_async/call_ecdcaa828ec74e77a5e668ff69fb4b15/question0，用户答复“批准直接执行这个新九项基线范围”。grant已实际写入，不重开execute，当前状态必须查started、execution.log、结果、账本、QUALITY_PAUSE与STOP。
+
+plan SHA5366c8e964b7f6455ecb24ef001f078483b68dfe0d569d5d8375b51068459abd；scope SHA02321d792bd1681b05b3f6aa82e2df07cba141db4dfebe0b8feb690dc5ff002b。批准／恢复入口approval_checkpoint.json，启动后先查实际终态，不把下方或其他旧记录的“未批准”当当前状态。

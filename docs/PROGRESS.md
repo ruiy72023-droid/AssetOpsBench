@@ -1,5 +1,8 @@
 # 项目进度记录
 
+**最新直接基线批准（2026-11-17）**：用户call_ecdcaa828ec74e77a5e668ff69fb4b15/question0已批准normal_base_guard7_ec300e28b4d8正式正常9项原始4B新轮，具体grant写入；不再以训练侧两项重测或扩42作前置。软件fff056f，三项护栏策略及thinking固定；634来源／27角色检查／2入口测试通过。先查base9_guard7_direct_v1的approval_checkpoint、started、日志／结果／账本，不重开execute。不含外部独立审阅、原42、SFT／GRPO／test。见[直接九项基线](industrial/DIRECT_GUARD7_BASELINE_20261117.md)。旧“无正式基线批准”仅是历史快照。
+
+
 **最新终态与修订（2026-11-17）**：训练侧对照baseline_train_pairs_d5020e10e3df已两项失败后暂停封存，第三项及后续10项未启动；27请求／436613外部tokens、138150本地tokens，当前未知0／在途0，历史6未知分列。600来源及两份14文件检查点核验通过。独立修订源AssetOpsBench-no-progress-seven-20261117／e260143已实现无进展上限7、版本化原文交付进展、专家无进展返回协调者；128相关测试及8真实Runtime脚本闭环通过，尚无新版本模型／外部调用或提效证明。旧失败／STOP／数据保留，不重开execute；未正式新基线／SFT／GRPO／test。先读[终态与三项护栏修订](industrial/NO_PROGRESS_SEVEN_HANDOFF_20261117.md)，机器入口no_progress7_handoff_v1/checkpoint.json。下方运行中均为历史快照。
 
 
