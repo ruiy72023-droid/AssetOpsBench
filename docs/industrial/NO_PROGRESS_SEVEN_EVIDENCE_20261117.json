@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/checkpoint.json",
+  "checkpoint_sha256": "eb844c5168d2ca5ac764e65b24e18c457887e5e8cf4a3afd7478bfc1346ce2a0",
+  "files": {
+    "/opt/data/private/AssetOpsBench-no-progress-seven-20261117/configs/industrial/normal_no_progress7_handoff_candidate_20261117.yaml": "d41a83094063facd70872da69247c50252b5be12c2c58eeb94e07e7445c2178c",
+    "/opt/data/private/AssetOpsBench-no-progress-seven-20261117/src/industrial_agent/efficiency.py": "a13cb69115e03024a561394eccaba99370ec52b6bdef5aab8d7b2a48f7933e06",
+    "/opt/data/private/AssetOpsBench-no-progress-seven-20261117/src/industrial_agent/runtime.py": "8cfae8f464cd8776d4fedf75af7f0ecb2cae51a7e5b61005a78efbb59cc48e33",
+    "/opt/data/private/AssetOpsBench-no-progress-seven-20261117/src/industrial_agent/normal_prompt_20261117.py": "f4aebc57d05ca6f58c741dc2cc92f2f4a88e08a3b2c40595053f6bec5c3de122",
+    "/opt/data/private/AssetOpsBench-no-progress-seven-20261117/tests/industrial/test_expert_progress_handoff_20261117.py": "7a094572850b066d747bdbbc859e3e5656af9af156cb472bf1e5cd820d6d425b",
+    "/opt/data/private/AssetOpsBench-no-progress-seven-20261117/tests/industrial/test_no_progress_seven_20261117.py": "0a190ea47fb2e6b26c3b830c1aa4879ed3179f17fb85d34cc38c14f538843140",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/verified_regression.xml": "448f1224151760b236fcb82f939b0e863596f8f52f5b62e594745224a1ce274f",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/verified_regression.log": "b24a53f55da9f8154b06966fb807412c227cba23e6a292571611398a393721c1",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/combined_regression.xml": "ae4fb646c2116976d47252c2781bce2409f21f73fecee04247edc4162d8ab536",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/combined_regression.log": "6b724fdc1d22ab77e0a364259551b9e46810b089b771413ff4ba8389ff4395bc",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/scripted_development/report.json": "7d4276454f0282aa16d13f9dd0d8330f0618510b23ca5081f96d77c3a14fff1c",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/no_progress7_handoff_v1/scripted_confirmation/report.json": "6ec66d25f1dcdb16d1c424850bf3a81a2b3d97876dbec63adff182bb9fa2f001",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_full_development_v1/summary.json": "53a3f4801cfdbd781265b2c955ca8a35c3e337c8444cceab1959d31739a8ae17",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_full_development_v1/QUALITY_PAUSE.json": "f604ceec6ff6c3e748d0d53a7af3334e1684ddb0c555bd008c95a09b864b06c4",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_full_development_v1/STOP_REQUESTED.json": "f77bbfaa842eec7b8cac83129f83121319053d597018a229c1300ee820ef4616",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_full_development_v1/terminal_source_audit_v1/report.json": "fb96fcecd5eacac18b5e55ee43663b78bcaaaa02764d6719a969c23b0a6680dd",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_full_development_v1/case_01/result.json": "1e70394de7a1416a5143bc426f296f82c58afd3e72e374307dbc778ed7df722e",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_full_development_v1/case_02/result.json": "ca56da43115ac6a92f776b5ef7ec38d6e11bc6584c404f73662b1fe228ac0a31",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_performance_v1/loop_guard_case01_replay.json": "0a2da55480c5212f67af1d6172a7164809153c9d92d49c48460394d07cef55a6",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_guard7_handoff_pair_v1/plan.json": "fef51907bd878b82abbeed57bae9e3397b9c9d1415c8fed51517c4822626e0a6",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_guard7_handoff_pair_v1/egress_scope_NOT_AUTHORIZED.json": "0288e55eeb69f73291472a6afbeaca379c6294f1cdbad65f48e63f600ddb5e3c",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_guard7_handoff_pair_v1/preparation.json": "4a706eea732d87c9fedbc4b7ff4c39aeb940fff4a6955813edf120edd9d13277",
+    "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/baseline_guard7_handoff_pair_v1/local_verification.json": "799de5c924762ac68e7f07210a44b17ecb27b1efe066cc4cb03002a68b1ecc9b"
+  }
+}

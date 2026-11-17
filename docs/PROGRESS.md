@@ -1,5 +1,8 @@
 # 项目进度记录
 
+**最新终态与修订（2026-11-17）**：训练侧对照baseline_train_pairs_d5020e10e3df已两项失败后暂停封存，第三项及后续10项未启动；27请求／436613外部tokens、138150本地tokens，当前未知0／在途0，历史6未知分列。600来源及两份14文件检查点核验通过。独立修订源AssetOpsBench-no-progress-seven-20261117／e260143已实现无进展上限7、版本化原文交付进展、专家无进展返回协调者；128相关测试及8真实Runtime脚本闭环通过，尚无新版本模型／外部调用或提效证明。旧失败／STOP／数据保留，不重开execute；未正式新基线／SFT／GRPO／test。先读[终态与三项护栏修订](industrial/NO_PROGRESS_SEVEN_HANDOFF_20261117.md)，机器入口no_progress7_handoff_v1/checkpoint.json。下方运行中均为历史快照。
+
+
 **最新实际执行（2026-11-17）**：baseline_train_pairs_d5020e10e3df的真实grant及started已写入，训练侧成对完整任务串行运行中。软件516dd61；先查baseline_full_development_v1的execution_checkpoint_started.json、实际日志／结果／账本／暂停文件，禁止重开execute。下方“服务准备中／待批准／0请求”均为历史快照，不作当前用量。正式基线、外部独立审阅、SFT／GRPO／test均未启动。
 
 
