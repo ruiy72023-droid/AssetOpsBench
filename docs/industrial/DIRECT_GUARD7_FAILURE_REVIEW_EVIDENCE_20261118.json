@@ -1,0 +1,7 @@
+{
+  "artifact": "/opt/data/private/AssetOpsBench/artifacts/industrial/normal_primary_20261117/base9_guard7_failure_review_20261118_v1/review.json",
+  "sha256": "2e9415daab78c646edf05c3999b65227b81b6a515a046c509359dc8f9c226ebb",
+  "new_model_calls": 0,
+  "new_external_requests": 0,
+  "baseline_remains_paused": true
+}
