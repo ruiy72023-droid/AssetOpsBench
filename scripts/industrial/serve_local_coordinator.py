@@ -8,6 +8,7 @@ import time
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from industrial_agent.training.provenance import policy_version
+from industrial_agent.local_thinking import thinking_mode, split_generation
 
 
 def main():
@@ -55,7 +56,7 @@ def main():
         def send_json(self,status,value):
             data=json.dumps(value,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         def do_GET(self):
-            if self.path=='/health':return self.send_json(200,{'ready':True,'model':model_id,'context':args.context,'revision':revision,'policy_version':version,'context_profile':profile,'attention':args.attention})
+            if self.path=='/health':return self.send_json(200,{'ready':True,'model':model_id,'context':args.context,'revision':revision,'policy_version':version,'context_profile':profile,'attention':args.attention,'thinking_request_option_supported':True})
             self.send_json(404,{'error':'not_found'})
         def do_POST(self):
             try:
@@ -64,9 +65,10 @@ def main():
                 if size>4_000_000:raise ValueError('request_too_large')
                 data=json.loads(self.rfile.read(size))
                 if data['model']!=model_id or data.get('tools') or data.get('stream'):raise ValueError('unsupported_model_tools_or_stream')
+                enabled=thinking_mode(data)
                 limit=int(data.get('max_tokens',1024))
                 if not 1<=limit<=8192:raise ValueError('invalid_output_limit')
-                tokens=tokenizer.apply_chat_template(data['messages'],tokenize=True,add_generation_prompt=True,enable_thinking=False,return_tensors='pt',return_dict=False).to('cuda')
+                tokens=tokenizer.apply_chat_template(data['messages'],tokenize=True,add_generation_prompt=True,enable_thinking=enabled,return_tensors='pt',return_dict=False).to('cuda')
                 if tokens.shape[-1]+limit>args.context:raise ValueError('context_overflow_no_truncation')
                 temp=float(data.get('temperature',0));top_p=float(data.get('top_p',1))
                 if temp<0 or top_p!=1:raise ValueError('unsupported_sampling_configuration')
@@ -75,14 +77,14 @@ def main():
                 start=time.monotonic()
                 with torch.inference_mode():
                     out=model.generate(tokens,max_new_tokens=limit,do_sample=temp>0,**({'temperature':temp,'top_p':1.0,'top_k':0,'min_p':None,'repetition_penalty':1.0} if temp>0 else {}),pad_token_id=tokenizer.pad_token_id,eos_token_id=tokenizer.eos_token_id)
-                generated=out[0,tokens.shape[-1]:].tolist();text=tokenizer.decode(generated,skip_special_tokens=True)
+                generated=out[0,tokens.shape[-1]:].tolist();message=split_generation(tokenizer,generated,enabled)
                 end=generated[-1] if generated else None
                 eos=model.generation_config.eos_token_id
                 eos=[eos] if isinstance(eos,int) else eos
                 finish='stop' if end in eos else 'length'
                 usage={'prompt_tokens':tokens.shape[-1],'completion_tokens':len(generated),'total_tokens':out.shape[-1]}
-                event(kind='generation',model=model_id,usage=usage,seconds=time.monotonic()-start,finish_reason=finish,temperature=temp,seed=seed)
-                provenance={'policy_version':version,'input_ids':tokens[0].tolist(),'action_ids':generated,'enable_thinking':False}
+                event(kind='generation',model=model_id,usage=usage,seconds=time.monotonic()-start,finish_reason=finish,temperature=temp,seed=seed,enable_thinking=enabled)
+                provenance={'policy_version':version,'input_ids':tokens[0].tolist(),'action_ids':generated,'enable_thinking':enabled,'generated_ids_include_reasoning':enabled}
                 if data.get('return_action_logprobs'):
                     if temp!=1.0 or top_p!=1.0:raise ValueError('policy_logprobs_require_temperature_one_top_p_one')
                     with torch.inference_mode():
@@ -90,7 +92,7 @@ def main():
                         labels=torch.tensor(generated,device=logits.device)
                         provenance['old_logps']=torch.log_softmax(logits,dim=-1).gather(-1,labels[:,None]).squeeze(-1).cpu().tolist()
                     provenance['mask']=[1]*len(generated)
-                self.send_json(200,{'model':model_id,'choices':[{'message':{'role':'assistant','content':text},'finish_reason':finish}], 'usage':usage,
+                self.send_json(200,{'model':model_id,'choices':[{'message':{'role':'assistant',**message},'finish_reason':finish}], 'usage':usage,
                     'token_provenance':provenance})
             except Exception as e:
                 event(kind='failure',error_kind=type(e).__name__,reason=str(e))

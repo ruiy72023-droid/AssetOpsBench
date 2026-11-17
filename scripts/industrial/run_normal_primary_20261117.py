@@ -401,6 +401,12 @@ def execute(out,grant):
             assert all(rag.metadata['models'][key]==value for key,value in expected['models'].items())
             pilot.write(out/'rag_metadata.json',rag.metadata)
             for i,case in enumerate(plan['cases'],1):
+                if case.get('development_phase')=='confirmation' and len(results)==6:
+                    from industrial_agent.baseline_development import confirmation_allowed
+                    if not confirmation_allowed(results):
+                        quality_pause={'pause':True,'reason':'no_program_success_gain_in_registered_development_pairs'}
+                        pilot.write(out/'QUALITY_PAUSE.json',quality_pause)
+                        break
                 require_grant(out,grant)
                 assert not (out/'STOP_REQUESTED.json').exists()
                 directory=out/f'case_{i:02d}'
@@ -413,7 +419,13 @@ def execute(out,grant):
                     store,sim=env.initialize(case['private']['scenario']);store.close();sim.close()
                     providers={role:pilot.ScopedProvider(role,env.root/(role+'.api.jsonl'),casecfg,scoped,directory) for role in pilot.ROLES if role!='coordinator'}
                     providers['coordinator']=(pilot.ScopedProvider('coordinator',env.root/'coordinator.api.jsonl',casecfg,scoped,directory) if plan['stage']=='teacher' else LocalHTTPBackend(plan['model'],'http://127.0.0.1:18081/v1',env.root/'coordinator.local.jsonl',summary_max_tokens=budget['generation']['summary_max_new_tokens']))
+                    if 'local_development_arm' in case:
+                        from industrial_agent.baseline_development import configure
+                        configure(plan,case,providers['coordinator'])
                     r=Runtime(case['run_id'],rag=rag,providers=providers);r.prompt_variant=plan['prompt_variant']
+                    if case.get('local_development_arm')=='example':
+                        from industrial_agent.baseline_development import add_example
+                        add_example(r,plan['training_example'])
                     pub=case['public'];r.bootstrap_task(pub['goal'],pub['kind'],pub['permissions'],structured_intent={'asset_id':pub['asset_id'],'goal':pub['goal'],'kind':pub['kind'],'constraints':['synthetic_only']})
                     assert r.meter.task_scope==case['task_scope']
                     r.meter.remote_envelope_checked=True;r.meter.envelope_control=cfg
@@ -446,6 +458,8 @@ def execute(out,grant):
                         'run_id':case['run_id'],'split':plan['split'],'group':case['private']['group'],
                         'error':error,'provider_failures':provider_failures,'failed_checks':failures,'inflight':inflight,'raw_sha256':sha(directory/'raw.json')}
                 result.update(teacher_disposition(directory,error,provider_failures,score,inflight) if plan['stage']=='teacher' else evaluation_disposition(directory,error,provider_failures,score,inflight,plan['model']))
+                if 'local_development_arm' in case:
+                    result.update(local_development_arm=case['local_development_arm'],development_phase=case['development_phase'])
                 if provider_failures:result['success']=False
                 result=apply_execution_boundary(result,raw['state'].get('outcome'))
                 if raw['state']['lifecycle']!='RUNNING':
