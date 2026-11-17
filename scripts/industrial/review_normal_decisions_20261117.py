@@ -45,6 +45,10 @@ def prepare(source,out,reference):
 
 def close(source,out):
     configure(source,out);plan=json.loads((out/'plan.json').read_text());report=json.loads((out/'report.json').read_text());assert report['stop'] is None and len(report['results'])==len(plan['cases'])
+    import expansion_batch_review_20261116 as admission
+    for path,digest in json.loads((out/'manifest.json').read_text())['files'].items():assert sha(path)==digest,path
+    receipts=admission.audit_review_receipts(out,report)
+    write(out/'receipt_source_audit.json',{'status':'passed','requests':len(receipts),'receipts':receipts,'no_unknown_usage':True,'no_inflight':True})
     judgments={}
     for r in report['results']:
         assert r['transport_and_format_passed'] and r['calibration_passed'] and not r['settlement_halt']
