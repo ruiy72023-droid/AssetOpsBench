@@ -15,10 +15,11 @@ def main():
  out=BASE/'baseline_full_development_v1';out.mkdir(exist_ok=False)
  prior=BASE/'teacher3_interface_revision_v1';old=read(prior/'plan.json');plan=copy.deepcopy(old)
  op='baseline_train_pairs_'+hashlib.sha256(str(out.resolve()).encode()).hexdigest()[:12]
- control=read(prior/'expert_control.json');fee=read(prior/'fee_policy.json');fee.update(operation_id=op,operation_root=str(out.resolve()),authorization_scope='Fee preference only; NEW exact egress approval still required')
+ control=read(prior/'expert_control.json');fee=read(prior/'fee_policy.json');fee.update(operation_id=op,operation_root=str(out.resolve()),task_ids=[f'baseline_train_{phase}_{j:02d}' for phase in ['development','confirmation'] for j in range(1,4)],authorization_scope='Fee preference only; NEW exact egress approval still required')
  write(out/'fee_policy.json',fee);control['allowed_models']=['glm-5.3-flash'];control['operation_fee_waiver']={'path':str((out/'fee_policy.json').resolve()),'sha256':sha(out/'fee_policy.json')};write(out/'expert_control.json',control)
  files=copy.deepcopy(old['frozen_files']);files.update(pilot.source_hashes())
  paths=[Path(__file__),ROOT/'scripts/industrial/run_normal_primary_20261117.py',ROOT/'scripts/industrial/serve_local_coordinator.py',ROOT/'configs/industrial/verl_4b_context_4096_candidate_20261113.json',BASE/'baseline_performance_v1/summary.json',BASE/'baseline_performance_v1/plan.json',out/'fee_policy.json',out/'expert_control.json']
+ paths += [BASE/'baseline_performance_v1/final_regression.xml',BASE/'baseline_performance_v1/protocol.json',BASE/'baseline_performance_v1/original_boundary_audit.json',ROOT/'tests/industrial/test_baseline_development.py',ROOT/'tests/industrial/test_local_thinking.py']
  files.update({str(p.resolve()):sha(p) for p in paths});cases=[]
  template=read(prior/'case_01/plan.json')
  for phase,target in [('development',9.),('confirmation',11.)]:
@@ -38,6 +39,12 @@ def main():
     scoped={**copy.deepcopy(template),**case,'models':{**template['models'],'coordinator':'Qwen3-4B:base'},'operator_stop_path':str((out/'STOP_REQUESTED.json').resolve()),'campaign_request_limit':1440,'source_sha256':pilot.source_hashes()}
     write(directory/'plan.json',scoped);write(directory/'pilot_control.json',{**control,'operation_plan':str((directory/'plan.json').resolve())})
     for p in [directory/'plan.json',directory/'pilot_control.json']:files[str(p.resolve())]=sha(p)
+ from operation_fee_waiver_20261114 import request_scope_check
+ from industrial_agent.state.store import digest
+ for i,case in enumerate(cases,1):
+  directory=out/f'case_{i:02d}';cfg=read(directory/'pilot_control.json');scoped=read(directory/'plan.json')
+  for role in ['monitoring','knowledge','workorder']:
+   request_scope_check(cfg,'glm-5.3-flash','bounded_boundary_budget_pilot',f"/opt/industrial-runtime/runs/{case['run_id']}/{role}.api.jsonl",case['task_scope'],{}, {'plan_sha256':digest(scoped)})
  plan.update(status='prepared_requires_new_exact_approval',operation_id=op,model='Qwen3-4B:base',model_kind='local_development',stage='base',split='train',scope='paired_train_full_episode_development_confirmation',policy_version=version(None),cases=cases,training_example=selection['example'],campaign_request_limit=1440,frozen_files=files,context_profile=str((ROOT/'configs/industrial/verl_4b_context_4096_candidate_20261113.json').resolve()),expires_unix=int(time.time())+7*86400)
  plan['evaluation_protocol'].update(runtime_source_sha256=pilot.source_hashes(),local_development_candidate=arm,confirmation_gate='candidate program successes > control over first three paired conditions; otherwise pause',quality_pause_policy=POLICY,formal_baseline=False)
  plan['evaluation_protocol_sha256']=hashlib.sha256(json.dumps(plan['evaluation_protocol'],sort_keys=True).encode()).hexdigest();write(out/'plan.json',plan)
@@ -47,6 +54,6 @@ def main():
  try:require_grant(out,BASE/'teacher3_expert_report_capacity_v1/explicit_user_egress_grant.json')
  except (FileNotFoundError,AssertionError):pass
  else:raise AssertionError('old grant accepted')
- write(out/'preparation.json',{'operation_id':op,'candidate':arm,'requests_sent':0,'started':False,'approved':False,'plan_sha256':sha(out/'plan.json'),'scope_sha256':sha(out/'egress_scope_NOT_AUTHORIZED.json'),'source_files':len(files),'software_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'execution_entry':'run_normal_primary_20261117.py execute OUTPUT --grant EXACT_NEW_GRANT','normal42_design':'not yet constructed or authorized; existing normal9 and robustness42 unchanged'})
+ write(out/'preparation.json',{'operation_id':op,'candidate':arm,'requests_sent':0,'started':False,'approved':False,'plan_sha256':sha(out/'plan.json'),'scope_sha256':sha(out/'egress_scope_NOT_AUTHORIZED.json'),'readonly_role_scope_checks_passed':36,'source_files':len(files),'software_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'execution_entry':'run_normal_primary_20261117.py execute OUTPUT --grant EXACT_NEW_GRANT','normal42_design':'not yet constructed or authorized; existing normal9 and robustness42 unchanged'})
  print(json.dumps(read(out/'preparation.json'),ensure_ascii=False))
 if __name__=='__main__':main()
