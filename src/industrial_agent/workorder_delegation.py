@@ -26,6 +26,19 @@ def _not_expired(grant):
 def _validate_instruction(intent,text):
     # Conservative UX guard only; actual safety relies on typed intent/tool and gateway.
     normalized=text.lower()
+    # Completed-action facts are not commands to repeat the action. Remove
+    # only the bounded past-tense verb phrase; leave its arguments and every
+    # separate imperative visible to the conservative contradiction check.
+    normalized=re.sub(r'已(?:经)?(?:(?:全部|成功|实际)\s*){0,3}执行(?:成功|完成)?',
+                      'past_execution_fact',normalized)
+    normalized=re.sub(r'\b(?:has|have|had)\s+(?:already\s+)?been\s+(?:successfully\s+)?executed\b',
+                      'past_execution_fact',normalized)
+    normalized=re.sub(r'\balready\s+executed\b','past_execution_fact',normalized)
+    # Confirmation can be described with an adverb without asking this
+    # expert to authorize anything. Exact live grants are still checked below.
+    approval_modifiers=r'(?:(?:精确|准确|正式|用户|协调者|协调器)\s*){0,3}'
+    normalized=re.sub(r'已(?:经)?(?:获(?:得)?)?'+approval_modifiers+r'批准',
+                      'previous_confirmation_fact',normalized)
     # A second negator can reverse the prohibition; do not erase it as a
     # simple "not execute" phrase later in the conservative text check.
     if intent=='read_or_propose' and re.search(
@@ -59,7 +72,7 @@ def _validate_instruction(intent,text):
         r'\1user_confirmation_numeric_fact',normalized)
     # Purpose of a draft, with the approving actor explicitly external to this
     # expert. Keep actual imperatives (including asking that actor) detectable.
-    normalized=re.sub(r'供(?:用户|协调者|协调器)(?:批准|审批)','external_review',normalized)
+    normalized=re.sub(r'供(?:用户|协调者|协调器)'+approval_modifiers+r'(?:批准|审批)','external_review',normalized)
     normalized=re.sub(r'(?:等待|等候|待)(?:用户|协调者|协调器)(?:批准|审批)','external_review',normalized)
     normalized=re.sub(r'\bfor (?:the )?(?:user|coordinator) approval\b','external_review',normalized)
     if re.search(r'起草|提案|提出|\b(?:draft|propose|proposal)\b', normalized):

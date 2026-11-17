@@ -89,7 +89,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         for t in selected:t['split']='train'
     assert not {x['task_id'] for x in selected}&{x['task_id'] for x in private if x['split']==('dev' if stage=='teacher' else 'diagnostic')}
     prereq=ROOT/'artifacts/industrial/normal_primary_20261117'
-    reach=json.loads((prereq/'reachability_v4/summary.json').read_text());assert reach['status']=='passed'
+    reach=json.loads((prereq/'reachability_v5_guard_revision/summary.json').read_text());assert reach['status']=='passed'
     assert reach['dataset_manifest_sha256']==sha(dataset/'manifest.json')
     diagnostic=json.loads((prereq/'prompt_selection.json').read_text());assert diagnostic['status']=='frozen_development_selection_after_semantic_review'
     training_audit=json.loads((prereq/'training_match_audit.json').read_text());assert training_audit['rows']==1198 and not training_audit['original_schema_errors']
@@ -157,7 +157,7 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     if adapter:
         for p in sorted(Path(adapter).resolve().glob('adapter*')):
             if p.is_file():files[str(p)]=sha(p)
-    for p in [prereq/'reachability_v4/summary.json',prereq/'prompt_selection.json',prereq/'training_match_audit.json',dataset/'project_handbook.md',dataset/'project_handbook.jsonl']:
+    for p in [prereq/'reachability_v5_guard_revision/summary.json',prereq/'prompt_selection.json',prereq/'training_match_audit.json',dataset/'project_handbook.md',dataset/'project_handbook.jsonl']:
         files[str(p)]=sha(p)
     # Execution metadata is frozen after the comparison protocol hash. Model
     # identity, output directories and run IDs must not change that protocol.
