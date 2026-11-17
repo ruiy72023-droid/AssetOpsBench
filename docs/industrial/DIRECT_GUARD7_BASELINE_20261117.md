@@ -11,3 +11,5 @@
 实际批准：request_user_input_async/call_ecdcaa828ec74e77a5e668ff69fb4b15/question0，用户答复“批准直接执行这个新九项基线范围”。grant已实际写入，不重开execute，当前状态必须查started、execution.log、结果、账本、QUALITY_PAUSE与STOP。
 
 plan SHA5366c8e964b7f6455ecb24ef001f078483b68dfe0d569d5d8375b51068459abd；scope SHA02321d792bd1681b05b3f6aa82e2df07cba141db4dfebe0b8feb690dc5ff002b。批准／恢复入口approval_checkpoint.json，启动后先查实际终态，不把下方或其他旧记录的“未批准”当当前状态。
+
+实际启动增量：started已写入，只启动一次execute，执行中。接续必须先看实际summary、case结果、账本与STOP；禁止重复启动。

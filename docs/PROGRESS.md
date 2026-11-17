@@ -1,5 +1,8 @@
 # 项目进度记录
 
+**正式基线已启动（2026-11-17）**：normal_base_guard7_ec300e28b4d8的真实grant与started均已写入，九项正常dev原始4B＋固定专家串行执行中；入口run_formal_guard7_base9_20261117.py，禁止重开execute。恢复先查base9_guard7_direct_v1的execution_checkpoint_started、实际日志／逐项结果／账本／暂停文件。下方“未启动”均为历史快照；不含外部独立审阅、SFT／GRPO／test。
+
+
 **最新直接基线批准（2026-11-17）**：用户call_ecdcaa828ec74e77a5e668ff69fb4b15/question0已批准normal_base_guard7_ec300e28b4d8正式正常9项原始4B新轮，具体grant写入；不再以训练侧两项重测或扩42作前置。软件fff056f，三项护栏策略及thinking固定；634来源／27角色检查／2入口测试通过。先查base9_guard7_direct_v1的approval_checkpoint、started、日志／结果／账本，不重开execute。不含外部独立审阅、原42、SFT／GRPO／test。见[直接九项基线](industrial/DIRECT_GUARD7_BASELINE_20261117.md)。旧“无正式基线批准”仅是历史快照。
 
 
