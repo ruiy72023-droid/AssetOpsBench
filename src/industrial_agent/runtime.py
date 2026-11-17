@@ -87,14 +87,14 @@ for spec in TOOLS['workorder']:
         variants=[effect_variant('sim_stop',obj({})),effect_variant('sim_inspect',obj({'inspection':{'const':'condenser'}})),effect_variant('sim_maintenance',obj({'procedure':{'const':'clean_condenser'}})),effect_variant('sim_set_parameter',obj({'point':{'const':'temperature_setpoint'},'value':{'type':'number','minimum':5,'maximum':15}})),effect_variant('sim_start',obj({}))]
         for v in variants:v['properties'].pop('target_id')
         spec['function']['parameters']=obj({'steps':{'type':'array','minItems':1,'items':{'oneOf':variants}}})
-        spec['function']['description']+=' Exact project simulator arguments: stop/start {}; inspect {inspection:condenser}; maintenance {procedure:clean_condenser}; set parameter {point:temperature_setpoint,value:5..15}. These are project simulation capabilities, not manufacturer procedures.'
+        spec['function']['description']+=' Exact project simulator arguments: stop/start {}; inspect {inspection:condenser}; maintenance {procedure:clean_condenser}; set parameter {point:temperature_setpoint,value:5..15}. These are project simulation capabilities, not manufacturer procedures. This is a fixed ordered sequence, not a conditional program: no if/else or future argument selection. If a later action depends on a future inspection, end this proposal before that decision and return for a separate concrete proposal and exact approval after reading the actual receipt.'
 for _role in TOOLS:
-    TOOLS[_role].append(tool('read_evidence','Read complete saved evidence by ID; summaries are navigation only. Pass the advertised hash/version to reject a changed source.',{'evidence_id':S,'expected_content_hash':S,'expected_source_version':S},['evidence_id']))
+    TOOLS[_role].append(tool('read_evidence','Read complete saved evidence by evidence ID (e_...), not operation ID (op_...). Summaries are navigation only. Pass the advertised hash/version to reject a changed source.',{'evidence_id':S,'expected_content_hash':S,'expected_source_version':S},['evidence_id']))
     TOOLS[_role].append({'type':'function','function':{'name':'submit_expert_result',
         'description':'Submit the final typed expert result, using only actual evidence. Call alone after completing needed tools.',
         'parameters':ExpertResult.model_json_schema()}})
 for _role in ['monitoring','knowledge']:
-    TOOLS[_role].append(tool('sim_get_operation','Read a persisted operation/inspection receipt without advancing time.',{'operation_id':S},['operation_id']))
+    TOOLS[_role].append(tool('sim_get_operation','Read a persisted operation/inspection receipt by actual operation ID (op_...) without advancing time; returns the receipt and its saved evidence_id (e_...) for cross-role source reading.',{'operation_id':S},['operation_id']))
 
 
 EXPERT_PROMPT='''You are the {role} expert in a synthetic industrial maintenance project. You have an independent context and only the supplied tools.

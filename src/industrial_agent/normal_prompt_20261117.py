@@ -4,6 +4,9 @@ from .runtime import Runtime
 
 PROMPT_VERSION='normal_coordinator_compact_v1'
 EXPERT_PRESENTATION_VERSION='normal_expert_current_records_historical_reports_v1'
+INTERFACE_GUIDANCE_VERSION='receipt_route_fixed_plan_v1'
+EXPERT_INTERFACE_GUIDANCE=''' Operation IDs (op_...) identify operations, not saved evidence. Monitoring and knowledge can call sim_get_operation with an actual operation ID to obtain the persisted receipt and its evidence_id (e_...). Return that actual evidence ID to the coordinator. Workorder has no sim_get_operation tool: report the actual operation ID or evidence gap so the coordinator can delegate receipt reading to monitoring or knowledge. Once saved, workorder can read_evidence with the evidence ID and advertised hash/version when full content is missing. Full receipts can already be supplied in current state; manual navigation alone never suffices for citing its original. Only cite complete content actually supplied in this delegation. An older state observation cannot prove a later inspection finding.
+propose_control_plan represents only a fixed ordered list of exact actions and arguments, with no if/else or future parameter selection. For a decision that depends on a future inspection, propose only the currently justified fixed steps; after their exact approval and verified receipts, return for a new concrete proposal and exact approval. Never silently flatten a conditional description into an unconditional plan. In read_or_propose ask for a draft for later review, not immediate execution; mention desired future effects as proposal contents, and report any unresolved condition as a gap. The coordinator requests approval; an expert cannot grant or request it.'''
 PROMPT='''You coordinate a simulated maintenance task. Choose ONE next action from the JSON schema using the CURRENT state. Do not invent evidence, approvals, IDs or outcomes. You, not the dispatcher, choose the route.
 Roles: monitoring reads current alarms/telemetry and verifies feedback; knowledge searches applicable sources and supplies supported candidate checks; workorder proposes or executes business/control changes. Manuals support candidates, not proof of this device's cause. A verified cause requires a matching actual inspection receipt. Project simulation rules and OEM instructions are different sources.
 Read the user goal and actual observations. When needed, obtain observations and applicable knowledge before planning remediation. Choose remedies from observed findings, retrieved support and public operating targets; never infer a hidden target. Request only missing information with ask_user. Do not claim more than the evidence supports.
@@ -43,7 +46,8 @@ class NormalRuntime(Runtime):
                 'historical_expert_result_read retain older report text, not current '
                 'approval or evidence status. Apply current exact approvals and '
                 'receipts; never infer permissions from historical text. '
-                'recorded_at_state_version is a saved snapshot, not generation time.')
+                'recorded_at_state_version is a saved snapshot, not generation time.'
+                + EXPERT_INTERFACE_GUIDANCE)
 
     def coordinator_messages(self,messages,view,action_schema):
         if self.prompt_variant=='original':return messages
@@ -66,12 +70,14 @@ delegate_monitoring：读取真实报警/遥测，或调用verify_feedback取得
 三、提案、批准和执行是三个独立阶段。
 read_or_propose只提出下一项具体方案。需要该方案且approval_options.status=ready_for_approval时，用request_approval申请批准，不要再起草同一方案。已经准确批准且未失效时，用delegate_workorder执行该方案，workorder_intent必须为execute_workorder或execute_control_plan，不能仍写read_or_propose。工单proposal_id使用真实ID；完整控制方案用literal control_plan。所有delegate_workorder均省略operation_id；该字段只用于verify_operation/retry_operation。
 当前工单状态决定有效业务流转：创建后WAPPR，approve_workorder后APPR，start_workorder后INPRG，恢复证书有效后close_workorder到COMP。每次只向专家请求一个下一步提案。每个写入和整段控制方案仍须精确批准。没有当前批准、批准撤销或hash不匹配，均不得执行。
+控制schema仅支持固定顺序、固定参数的steps，不支持if/else或根据未来回执选择参数。需要检查结果才能选择后续处置时，先仅提出现有依据支持的固定步骤；准确批准并核验后，再根据实际结果提出下一份具体方案和申请准确批准。不要把条件分支摊平成无条件动作。read_or_propose的instruction应明确“仅起草供后续审阅，不执行”，描述提案内容，避免同时要求“按回执执行”。不能表达的条件应报告缺口，不能让专家猜测。
 
 四、结束必须符合用户目标。
 操作accepted/submitted/unknown不等于已执行；核验同一个operation_id，必要时wait_external推进仿真时间，再核验，不在同一时刻重复查询。执行成功不等于恢复；设备运行后的三个不同时刻有效反馈符合公开规则，再由monitoring.verify_feedback出具真实证书，才能申请工单完工。只读任务不需要维修证书。持续无法核实或完整反馈仍异常时，应有依据地继续调查或有界交接，不伪造完成。
 
 五、只使用事实。
 state中的evidence是实际保存证据，expert_results是已保存专家结果；摘要只是导航，必要时read_expert_result取完整字段。decision_facts只把现有事实重新列出，不是建议动作；其它原始字段仍完整可见。保留权限、设备停机前置条件、来源/版本核验、精确批准及所有护栏。缺少必要资料用ask_user补充，不能把普通确认当具体方案批准。输出JSON必须复制当前task_id和state_version。省略无用/null/default字段，instruction少于300字符，不粘贴状态或长hash。
+operation_id（op_...）与evidence_id（e_...）不同，不能把操作ID交给read_evidence。监测/知识专家可用sim_get_operation读取真实操作ID的持久回执，返回工具实际生成的证据ID；工单专家没有该工具。需要时由协调者委托监测/知识取回执，再让工单专家按实际证据ID及所示hash/version读取原文。当前委托引用原文仍须实际阅读，不能以旧状态证明后来的检查根因。
 '''
 
 EXAMPLES='''以下为相互独立的虚构接口示例；ID仅示范字段用法，绝不能复制到真实动作。示例不含本次设备的维修答案。

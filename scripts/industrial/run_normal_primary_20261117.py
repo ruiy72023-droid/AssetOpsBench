@@ -109,6 +109,11 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     repair=json.loads(repair_path.read_text())
     assert repair['status']=='software_input_repair_verified_no_model_gain'
     for name,h in repair['files'].items(): assert sha(name)==h,name
+    interface_path=ROOT/'artifacts/industrial/normal_primary_20261117/interface_preparation_v1/preparation_readiness.json'
+    interface=json.loads(interface_path.read_text())
+    assert interface['status']=='local_interface_verified_no_model_gain'
+    assert interface['model_or_external_calls']==0 and interface['complete_scripted_paths']==4
+    for name,h in interface['files'].items(): assert sha(name)==h,name
     dataset=ROOT/'data/industrial/normal_primary_20261117'
     manifest=json.loads((dataset/'manifest.json').read_text())
     for name,h in manifest['hashes'].items():assert sha(dataset/name)==h
@@ -170,6 +175,35 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
                 'result_path':str(result) if result.exists() else None,
                 'result_sha256':sha(result) if result.exists() else None,
                 'new_attempt_not_resume':True,'original_failure_chain_retained':True}
+    if stage=='teacher':
+        # The previous record above remains part of the failure chain. Bind
+        # this new attempt to the most recent settled campaign as well.
+        latest_root=prereq/'teacher3_expert_report_capacity_v1'
+        latest_plan_path=latest_root/'plan.json'
+        latest_plan=json.loads(latest_plan_path.read_text())
+        latest_summary_path=latest_root/'summary.json'
+        latest_summary=json.loads(latest_summary_path.read_text())
+        assert latest_summary['plan_sha256']==sha(latest_plan_path)
+        assert latest_summary['n']==2 and latest_summary['success_count']==0
+        assert latest_summary['unstarted_count']==1
+        latest_stops=[latest_root/name for name in ('STOP_REQUESTED.json','QUALITY_PAUSE.json','started.json')]
+        assert all(p.is_file() for p in latest_stops), 'Latest campaign must remain sealed'
+        for i,c in enumerate(cases,1):
+            prior=next(x for x in latest_plan['cases'] if x['public']['task_id']==c['public']['task_id'])
+            assert prior['public']==c['public']
+            result=latest_root/('case_%02d'%i)/'result.json'
+            if result.exists():
+                actual=json.loads(result.read_text())
+                assert actual['task_id']==c['public']['task_id'] and not actual['success']
+                assert not actual.get('interrupted')
+            c['latest_campaign_record']={'operation_id':latest_plan['operation_id'],'run_id':prior['run_id'],
+                'disposition':'complete_failure_retained' if result.exists() else 'unstarted',
+                'plan_path':str(latest_plan_path),'plan_sha256':sha(latest_plan_path),
+                'summary_path':str(latest_summary_path),'summary_sha256':sha(latest_summary_path),
+                'result_path':str(result) if result.exists() else None,
+                'result_sha256':sha(result) if result.exists() else None,
+                'sealed_files':{str(p):sha(p) for p in latest_stops},
+                'new_attempt_not_resume':True,'old_grant_reusable':False}
     expires=int(time.time())+7*24*3600
     operation_id='normal_'+stage+'_'+generation
     fee={'schema':'current_operation_accounting_only_v1','operation_id':operation_id,
@@ -194,6 +228,10 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
             record=c['previous_campaign_record']
             for key in ('plan_path','disposition_path','result_path'):
                 if record[key]:files[record[key]]=sha(record[key])
+            record=c['latest_campaign_record']
+            for key in ('plan_path','summary_path','result_path'):
+                if record[key]:files[record[key]]=sha(record[key])
+            files.update(record['sealed_files'])
     if expert_selection:
         files[str(expert_settings)]=sha(expert_settings);files.update(expert_selection['files'])
     if current_readiness:
@@ -208,9 +246,13 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
     assert profile['context']==49152 and profile['base_revision']==REVISION
     assert profile['output_reserve']==budget_config['generation']['coordinator_max_new_tokens']
     files[str(repair_path)]=sha(repair_path); files.update(repair['files'])
+    files[str(interface_path)]=sha(interface_path); files.update(interface['files'])
     rubric=ROOT/'configs/industrial/normal_complete_episode_review_20261117.json'
     files[str(rubric)]=sha(rubric)
-    descriptor={'complete_episode_review_rubric_sha256':sha(rubric),
+    from industrial_agent.normal_prompt_20261117 import INTERFACE_GUIDANCE_VERSION
+    descriptor={'interface_guidance_version':INTERFACE_GUIDANCE_VERSION,
+                'interface_readiness_sha256':sha(interface_path),
+                'complete_episode_review_rubric_sha256':sha(rubric),
                 'expert_input_presentation':'normal_expert_current_records_historical_reports_v1',
                 'input_capacity_profile_sha256':sha(capacity_path),'api_max_input_bytes':request_cap,
                 'input_presentation':'current_records_historical_reports_v1','presentation_repair_evidence':str(repair_path),'model_gain_claimed':False,'runtime_source_sha256':files.copy(),'rag_mode':'hybrid_rerank',
@@ -288,7 +330,11 @@ def prepare(out, budget_report, adapter=None, split='dev', selection_manifest=No
         'scope':'Public expert task/state/history, tool schemas, necessary manual excerpts and synthetic approvals only; no private scoring answers, credentials or full repository/corpus. NEW attempt on original failed training tasks; old grants do not authorize this attempt.',
         'max_input_bytes_per_request':request_cap,
         'max_task_tokens':plans[0]['reservation_limit'],
-        'max_provider_requests':len(cases)*plans[0]['max_calls'],'each_task_once':True,'automatic_retry':False})
+        'max_total_task_tokens':len(cases)*plans[0]['reservation_limit'],
+        'max_provider_requests':len(cases)*plans[0]['max_calls'],'each_task_once':True,'automatic_retry':False,
+        'quality_pause_policy':PAUSE_POLICY,
+        'excluded':['external independent review','new baseline','SFT','GRPO','test'],
+        'old_grants_reusable':False})
     return {'status':plan['status'],'tasks':len(cases),'requests_sent':0}
 
 
