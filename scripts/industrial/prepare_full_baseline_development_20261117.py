@@ -42,7 +42,15 @@ def main(output=None,budget_profile=None,first_pair_only=False):
     if 'target_setpoint' in profile:profile['target_setpoint']=target
     spec['scenario']['normal_initial_parameters']['temperature_setpoint']=target if profile['kind']=='cleanable_fouling' else target-2
     case.update(run_id=f'env_{op}_{len(cases)+1:02d}',local_development_arm=which,development_phase=phase)
-    case['task_scope']=f"/opt/industrial-runtime/runs/{case['run_id']}/state.sqlite#task#1";cases.append(case)
+    case['task_scope']=f"/opt/industrial-runtime/runs/{case['run_id']}/state.sqlite#task#1"
+    if first_pair_only:
+     latest=BASE/'baseline_full_development_v1';lp=read(latest/'plan.json');ls=read(latest/'summary.json');assert ls['n']==2 and ls['success_count']==0
+     oldcase=next(x for x in lp['cases'][:2] if x['local_development_arm']==which);assert oldcase['public']==pub and oldcase['private']==spec
+     ri=1 if which=='current' else 2;result=latest/f'case_{ri:02d}'/'result.json'
+     linked=[latest/n for n in ['plan.json','summary.json','STOP_REQUESTED.json','QUALITY_PAUSE.json','started.json','explicit_user_egress_grant.json']]+[result,latest/f'case_{ri:02d}'/'raw.json']
+     case['prior_guard3_attempt']={'operation_id':lp['operation_id'],'run_id':oldcase['run_id'],'arm':which,'old_failure_retained':True,'new_attempt_not_resume':True,'files':{str(x.resolve()):sha(x) for x in linked}}
+     files.update(case['prior_guard3_attempt']['files'])
+    cases.append(case)
     directory=out/f'case_{len(cases):02d}';directory.mkdir()
     scoped={**copy.deepcopy(template),**case,'models':{**template['models'],'coordinator':'Qwen3-4B:base'},'operator_stop_path':str((out/'STOP_REQUESTED.json').resolve()),'campaign_request_limit':request_limit,'budget_path':str(budget),'budget_sha256':sha(budget),'source_sha256':pilot.source_hashes()}
     write(directory/'plan.json',scoped);write(directory/'pilot_control.json',{**control,'operation_plan':str((directory/'plan.json').resolve())})
