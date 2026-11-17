@@ -47,3 +47,5 @@ scope SHA：ed9787ae94a3972e9a7f3e68832eb199c53854e220423a7dd9e5be1ca22f9fb8。
 ## 本范围实际批准（覆盖上方待批准快照）
 
 用户request_user_input_async/call_18942837d1f94fd590e00e2df4d36584/question0实际答复“批准这个训练侧完整任务对照范围”，仅绑定baseline_train_pairs_d5020e10e3df及上列plan／scope SHA。explicit_user_egress_grant.json已按真实答复写入。恢复以实际started、日志、逐项结果与账本为准，禁止重开execute；本段写入时仅启动本地服务准备，尚未写started。正常基线、外部独立审阅、SFT、GRPO及test仍未授权。
+
+实际增量：本轮started已写入，只启动一次execute；当前结果以execution_checkpoint_started.json及实际日志、账本、summary和STOP为准，禁止重开。

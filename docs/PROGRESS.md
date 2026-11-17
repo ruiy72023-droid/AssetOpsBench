@@ -1,5 +1,8 @@
 # 项目进度记录
 
+**最新实际执行（2026-11-17）**：baseline_train_pairs_d5020e10e3df的真实grant及started已写入，训练侧成对完整任务串行运行中。软件516dd61；先查baseline_full_development_v1的execution_checkpoint_started.json、实际日志／结果／账本／暂停文件，禁止重开execute。下方“服务准备中／待批准／0请求”均为历史快照，不作当前用量。正式基线、外部独立审阅、SFT／GRPO／test均未启动。
+
+
 **最新实际批准（2026-11-17）**：用户call_18942837d1f94fd590e00e2df4d36584/question0批准baseline_train_pairs_d5020e10e3df训练侧完整成对对照；精确grant已写入，本地服务准备中。最多12次任务／1440专家请求／1536万任务tokens，条件化确认及停止规则不变。恢复先查baseline_full_development_v1的started、日志、结果、账本，不重开execute。下方待批准均为旧快照；不含正式基线／外部独立审阅／SFT／GRPO／test。
 
 
