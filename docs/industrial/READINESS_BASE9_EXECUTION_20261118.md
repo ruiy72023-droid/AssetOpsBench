@@ -1,0 +1,13 @@
+# 修订后4B正常九项基线实际执行（2026-11-18）
+
+用户实际回复“批准修订后的4B九项基线”，引用 `request_user_input_async/call_aae247ac93304589a330952de9e82e44/question0`。已写入精确grant，并核对plan `2d6bfe6eca20df576290a97eeb6c5050e77a293186687b045f4d5067f83108da`、scope `30dcabeecd68fd70690fb55b19034c909757c3964c2989aec0de01a26e965f4a`、819冻结来源、持久账本完整性和既有回执SHA。启动前在途0，历史6条未知以actual为空且非在途的记录计算，另列保留，不混为当前operation未知。
+
+本轮 `normal_base_readiness_4b_8a8255368ae7` 已实际写入started，执行入口prepare_readiness_base9_20261118.py execute，代码931bfd3，工作区/opt/data/private/AssetOpsBench-coordinator-readiness-20261118。不得再开execute。首项及后续进度必须看实际trace、逐项result／summary和账本；started证明执行轮启动，不证明已有任务完成或专家请求结算。
+
+本地原始Qwen3-4B健康检查通过：native32768、FlashAttention、thinking支持、明确采样服务版本。固定输出4096、temperature0.6/top_p0.95/top_k20/min_p0、任务首个请求seed73。精确动作合同、草案审批措辞、来源交接修复及无进展7固定；专家GLM-5.3-flash／16384／max，输入128000字节，每项128万任务tokens，总1152万，最多1080专家请求。串行，每项一次，无自动重试。两项完整失败或同类阻塞重复暂停；工程阻塞、STOP、新未知立即停。GPU0本地4B，GPU1检索。8B备用包无批准，不自动切换。
+
+操作监督器仅启动一次冻结执行入口、记录进程退出并在执行器退出后关闭本轮自有模型服务；不修改动作、评分或运行预算，不重试、不启动训练。其代码SHA为9546755f97285d6ddcc5083f92c7b18642b9a652b70eb875a1ddd8f5b4f28b14，启动PID与退出记录在本包目录。关闭聊天不会视为用户STOP；是否暂停以实际进程／STOP和结果为准。
+
+原225／261／600／634来源及所有旧STOP不动。1449／1198／169episode数据和权重不变；程序通过轨迹仍须另核对独立语义审阅批准，不能直接入训练。九项是已分析dev的披露复测；不挑选成功、不以高分作为启动条件；整轮不完整不得宣布第7步结案。外部独立审阅、8B轮次、原42、SFT、GRPO和test均未启动。
+
+机器恢复节点：base9_readiness_4b_direct_v1/execution_checkpoint_started.json。优先查看server_identity、execution_launch、逐项trace／result、summary、QUALITY_PAUSE、STOP及精确operation账本，不以历史“待批准／未开始”文本判断当前状态。
