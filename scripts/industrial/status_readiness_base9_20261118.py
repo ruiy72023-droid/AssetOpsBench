@@ -39,7 +39,7 @@ def main(directory):
         result=read(directory/f'case_{i:02d}'/'result.json');run=Path('/opt/industrial-runtime/runs')/case['run_id'];trace=run/'trace.jsonl'
         if result:
             completed+=1;passed+=bool(result.get('success'))
-            label='程序通过（待独立审阅）' if result.get('success') else result.get('execution_disposition') or result.get('lifecycle','未完成')
+            label='程序通过（待独立审阅）' if result.get('success') else '连续无效动作达上限' if result.get('termination_category')=='invalid_action_streak' else result.get('execution_disposition') or result.get('lifecycle','未完成')
         elif trace.exists():
             label='进行中' if alive and not pause and not stop else '已启动、尚无完整结果'
             events=recent_events(trace)

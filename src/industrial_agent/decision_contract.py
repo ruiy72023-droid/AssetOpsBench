@@ -67,11 +67,15 @@ def stale_proposal_hint(state,proposal_hash,kind):
         if source_key.startswith('expert:') and node['status']=='stale':roles.add(source_key.split(':',1)[1])
         for parent in node.get('dependencies',[]):visit(parent)
     visit('proposal:'+proposal_hash)
-    return {'refresh_experts':sorted(roles),'next':(
-        'Refresh the affected monitoring/knowledge evidence before the workorder expert. Then explicitly call '
-        +('propose_control_plan' if kind=='control' else 'propose_workorder')+
-        ' again for the current business revision, and accept the producing expert result before requesting fresh approval. '
-        'A refresh or replan_local alone cannot revive this proposal or an old approval. Do not repeat request_approval on it.')}
+    if roles:
+        instruction='Only these expert nodes are marked stale in this dependency closure: '+', '.join(sorted(roles))+'. '
+        if not roles.intersection({'monitoring','knowledge'}):
+            instruction+='Monitoring/knowledge are not marked stale here; do not refresh them solely for this proposal error. '
+    else:
+        instruction='No stale expert node is identified in this closure; check the concrete proposal business/goal binding. '
+    return {'refresh_experts':sorted(roles),'next':instruction+
+        'A new current '+('propose_control_plan' if kind=='control' else 'propose_workorder')+
+        ' and its producing expert result are required before fresh approval. Refreshing a report alone does not revive this proposal or an old approval. Do not repeat approval on the stale proposal.'}
 
 
 def coordinator_action_schema(base,options):

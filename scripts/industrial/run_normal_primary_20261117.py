@@ -369,8 +369,13 @@ def execute(out,grant):
     out=Path(out).resolve();plan=require_grant(out,grant)
     if plan.get('runtime_variant') is not None:
         from industrial_agent.coordinator_readiness_20261118 import ReadinessRuntime,VERSION as READINESS_VERSION
-        if plan['runtime_variant']!=READINESS_VERSION:raise ValueError('unrecognized frozen runtime variant')
-        Runtime=ReadinessRuntime
+        if plan['runtime_variant']==READINESS_VERSION:
+            Runtime=ReadinessRuntime
+        else:
+            from industrial_agent.semantic_runtime_8b_20261118 import SemanticRuntime,VERSION as SEMANTIC_VERSION
+            if plan['runtime_variant']!=SEMANTIC_VERSION:raise ValueError('unrecognized frozen runtime variant')
+            if plan['model']!='Qwen3-8B:base':raise ValueError('semantic automatic-execution candidate is 8B only')
+            Runtime=SemanticRuntime
     pilot.write=durable.DurableWriter(out,Path('/opt/industrial-runtime/durable-api-spool')/plan['operation_id'])
     assert time.time()<plan['expires_unix'],'exact expert authorization expired'
     for name,h in plan['frozen_files'].items():assert sha(name)==h,name
@@ -461,6 +466,8 @@ def execute(out,grant):
                 result={**score,'success':score['success'] and error is None,'task_id':case['public']['task_id'],
                         'run_id':case['run_id'],'split':plan['split'],'group':case['private']['group'],
                         'error':error,'provider_failures':provider_failures,'failed_checks':failures,'inflight':inflight,'raw_sha256':sha(directory/'raw.json')}
+                outcome=raw['state'].get('outcome') or {}
+                result.update(termination_category=outcome.get('termination_category'),terminal_reason=outcome.get('reason'))
                 result.update(teacher_disposition(directory,error,provider_failures,score,inflight) if plan['stage']=='teacher' else evaluation_disposition(directory,error,provider_failures,score,inflight,plan['model']))
                 if 'local_development_arm' in case:
                     result.update(local_development_arm=case['local_development_arm'],development_phase=case['development_phase'])

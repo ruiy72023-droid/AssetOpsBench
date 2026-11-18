@@ -35,8 +35,9 @@ def run_with_synthetic_interventions(r, task, task_id):
         if boundary and boundary['kind'] == 'replace_plan' and already_applied:
             break
         q = state['pending_question']
-        r.event('synthetic_user_approval', proposal_hash=q['proposal_hash'], synthetic=True)
         r.approve_pending('批准当前明确方案 ' + q['proposal_hash'])
+        if not getattr(r,'automatic_execution_enabled',lambda:False)():
+            r.event('synthetic_user_approval', proposal_hash=q['proposal_hash'], synthetic=True)
         if boundary and q.get('kind') == 'control_approval' and not already_applied:
             after_synthetic_approval(r, kind=boundary['kind'], event_id=event_id,
                                      replacement_steps=boundary.get('replacement_steps'))

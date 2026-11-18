@@ -13,7 +13,27 @@ def record_evidence(store,task_id,tool,source_id,source_version,content,*,unit=N
     authorized_progress=is_authorized_progress(store,state,observation if observation is not None else content,source_version) if tool in {'sim_read_state','numeric_quality_stats','scheduler_feedback'} else False
     from .owned_control_progress_20261114 import protected_nodes
     protected=protected_nodes(store,state,authorized_progress)
+    from .field_dependencies_20261118 import enabled,OBSERVATIONS,decision_guard,guard_key,save_guard,applicability_key,applicability_guard
+    fields_policy=enabled(store)
+    actual_observation=observation if observation is not None else content
+    field_guard=decision_guard(actual_observation) if fields_policy and tool in OBSERVATIONS else None
+    # Reject contradictory revisions/reset clocks instead of declaring old
+    # candidate guards compatible with an unexplained reset.
+    if field_guard is not None:
+        previous=next((e for e in state['evidence'].values()
+            if e['source_tool']=='sim_read_state' and e['source_id']==source_id
+            and e['source_version']==state['business_versions'].get(source_id)),None)
+        if previous:
+            prior=previous['content']
+            if actual_observation['simulation_time']<prior['simulation_time']:
+                raise Conflict('observation clock regressed; new run or explicit reset review required')
+            if str(source_version)==previous['source_version'] and actual_observation!=prior:
+                raise Conflict('same device revision has conflicting content')
+    field_changed=(field_guard is not None and state['business_versions'].get(guard_key(source_id)) not in {None,field_guard})
     observed={}
+    if field_guard is not None and actual_observation.get('asset_id')==source_id and str(actual_observation.get('_rev'))==str(source_version):
+        observed[guard_key(source_id)]=field_guard
+        observed[applicability_key(source_id)]=applicability_guard(actual_observation)
     if tool in {'sim_read_state','numeric_quality_stats','scheduler_feedback'}:
         observed[source_id]=str(source_version)
         if tool in {'sim_read_state','scheduler_feedback'} and isinstance(content,dict) and 'configuration_version' in content:
@@ -25,11 +45,18 @@ def record_evidence(store,task_id,tool,source_id,source_version,content,*,unit=N
     for key,value in observed.items():
         if state['business_versions'].get(key)!=value:business_changed(store,task_id,key,value,authorized_progress=authorized_progress,protected=protected)
     state=store.load_task(task_id)
-    evidence_id='e_'+digest([state['asset_id'],tool,source_id])[:24]
+    identity=[state['asset_id'],tool,source_id]
+    if fields_policy and tool in OBSERVATIONS:
+        identity.extend([str(source_version),digest(content)])
+    evidence_id='e_'+digest(identity)[:24]
     semantic_content={k:v for k,v in content.items() if k not in {'bm25_score','dense_score','reranker_score','retrieval_ranks'}} if tool=='search_fault_docs' and isinstance(content,dict) else content
     e=Evidence(id=evidence_id,asset_id=state['asset_id'],source_tool=tool,source_id=source_id,source_version=str(source_version),
         observed_at=str(observed_at if observed_at is not None else stamp()),retrieved_at=stamp(),unit=unit,quality=quality,
         applicability=applicability or {},content_hash=digest(semantic_content),content=content).model_dump()
+    if field_changed:
+        prior_observations={key for key,value in state['evidence'].items() if value['source_tool'] in OBSERVATIONS and value['source_id']==source_id}
+        for hypothesis in state['hypotheses']:
+            if prior_observations.intersection(hypothesis['support_ids']+hypothesis['contradict_ids']):hypothesis['status']='stale'
     old=state['evidence'].get(evidence_id)
     state['evidence'][evidence_id]=e
     changed=old is not None and (old['content_hash']!=e['content_hash'] or old['source_version']!=e['source_version'])
@@ -51,6 +78,8 @@ def record_evidence(store,task_id,tool,source_id,source_version,content,*,unit=N
         if stale:revoke_stale_approvals(state,authorized_progress=authorized_progress)
     store.update_task(task_id,state['state_version'],event_id=uuid.uuid4().hex,evidence=state['evidence'],hypotheses=state['hypotheses'],
         plan_nodes=state['plan_nodes'],approval=state['approval'],plan_approval=state['plan_approval'])
+    if fields_policy and tool in OBSERVATIONS:
+        save_guard(store,e,actual_observation)
     return e
 
 

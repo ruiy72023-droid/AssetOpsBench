@@ -1,0 +1,21 @@
+{
+  "status": "local_revision_only_do_not_start_baseline",
+  "model": "Qwen3-8B:base",
+  "model_path": "/opt/data/private/Qwen3-8B/b968826d9c46dd6066d109eabc6255188de91218",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "runtime": "industrial_agent.semantic_runtime_8b_20261118.SemanticRuntime",
+  "context_profile": "configs/industrial/qwen3_8b_native_inference_20261118.json",
+  "budget_profile": "configs/industrial/normal_8b_field_dependencies_candidate_20261118.yaml",
+  "generation": {
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "max_tokens": 4096,
+    "seed": 73
+  },
+  "baseline_execution_allowed": false,
+  "external_requests_authorized": false,
+  "reason": "User explicitly requested local fixes and explanation before any 8B baseline. No 4B run, no model/API calls, no training."
+}

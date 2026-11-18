@@ -62,11 +62,21 @@ def bind_expert(store, task_id, role, result, context_versions=None):
     # live object guard. Never infer revision order from opaque CouchDB strings
     # or from evidence_ids ordering. An explicit delegation context is a guard,
     # not a value that later evidence may silently replace.
+    from .field_dependencies_20261118 import enabled,candidate_report,evidence_guard,OBSERVATIONS
+    field_candidate=enabled(store) and candidate_report(role,result,state['evidence'])
+    context_versions=dict(context_versions or {})
+    if field_candidate and role=='knowledge' and not any(
+            state['evidence'][eid]['source_tool'] in OBSERVATIONS for eid in result['evidence_ids']):
+        # A manual-only advisory depends on applicability/configuration, not
+        # incidental telemetry included in the delegation's navigation.
+        context_versions={k:v for k,v in context_versions.items() if not k.endswith(':candidate_observation_fields')}
     observed={key:{str(value)} for key,value in (context_versions or {}).items()}
     for eid in result['evidence_ids']:
         e=state['evidence'][eid]
         if e['source_tool'] in {'sim_read_state','numeric_quality_stats','verified_workorder_state','verify_feedback'}:
-            observed.setdefault(e['source_id'],set()).add(str(e['source_version']))
+            field=evidence_guard(store,e) if field_candidate and e['source_tool'] in OBSERVATIONS else None
+            if field:observed.setdefault(field[0],set()).add(field[1])
+            else:observed.setdefault(e['source_id'],set()).add(str(e['source_version']))
         if e['source_tool']=='list_workorders':
             for wo in e['content'].get('workorders',[]):
                 observed.setdefault(wo['_id'],set()).add(str(wo['_rev']))

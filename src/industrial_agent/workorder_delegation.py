@@ -100,19 +100,40 @@ def _validate_instruction(intent,text):
     if intent=='read_or_propose' and re.search(r'执行|实施|推进执行|execute|\brun\b|apply the plan',normalized):
         raise PermissionError('read_or_propose cannot instruct execution')
 
-def validate_delegation(state,action):
+
+DRAFT_WORDING_POLICY='scoped_future_draft_v1_20261118'
+
+def scoped_draft_text(text):
+    """Normalize bounded proposal/future clauses; never grant tools or consent."""
+    if not re.search(r'起草|草案|提案|提出|\b(?:draft|propose|proposal)\b',text,re.I):return text
+    # Explicit immediate requests remain contradictions even inside an otherwise
+    # future-scoped sentence. The typed read-only tool allowlist also applies.
+    immediate=r'(?:请(?:你|专家|用户|协调者|协调器)?|立即|现在|马上|直接|立刻)\s*(?:执行|实施|批准|审批|授予授权)'
+    if re.search(immediate,text):return text
+    normalized=re.sub(r'提出(?:需先)?执行([^，,。.;；\n]{1,160}?)的(?:具体)?(?:控制|维护|检查)?方案',
+                      'proposed_plan_contents',text)
+    normalized=re.sub(r'(^|[，,。.;；\n])\s*(?:方案)?需(?:先)?(?:获得|取得)?(?:用户|协调者|协调器)?批准(?=[，,。.;；!?！？\n]|$)',
+                      r'\1external_review_precondition',normalized)
+    normalized=re.sub(r'(^|[，,。.;；\n])\s*(?:待|经)(?:用户|协调者|协调器)?批准后(?:再)?(?:执行|实施)[^，,。.;；\n]*',
+                      r'\1future_plan_phase',normalized)
+    return normalized
+
+def validate_delegation(state,action,*,wording_policy=None):
     """Reject ambiguous mode, missing binding and stale/expired approval before delegation."""
     intent=action.workorder_intent
     if intent not in INTENTS:raise ValueError('delegate_workorder requires explicit workorder_intent')
     if action.operation_id is not None:raise ValueError('operation_id belongs to verify/retry, not workorder delegation')
-    _validate_instruction(intent,action.instruction or '')
+    if wording_policy not in {None,DRAFT_WORDING_POLICY}:raise ValueError('unknown draft wording policy')
+    text=action.instruction or ''
+    if wording_policy==DRAFT_WORDING_POLICY and intent=='read_or_propose':text=scoped_draft_text(text)
+    _validate_instruction(intent,text)
     if intent=='read_or_propose':
         if action.proposal_id is not None:raise ValueError('read_or_propose does not bind an execution proposal')
         return {'intent':intent,'proposal_id':None,'proposal_hash':None}
     if state.get('lifecycle')!='RUNNING':raise PermissionError('inactive task')
     if intent=='execute_workorder':
         p=state.get('proposal') or {};grant=state.get('approval') or {};payload=p.get('payload') or {}
-        if not p or action.proposal_id!=p.get('id'):raise PermissionError('execution requires exact current workorder proposal ID')
+        if not p or action.proposal_id!=p.get('id'):raise PermissionError('execution requires exact current workorder proposal ID; execute_workorder cannot execute a control plan or its hash. Control plans use execute_control_plan with proposal_id=control_plan, and still require a current exact approval. No effect was executed.')
         if digest({k:v for k,v in p.items() if k!='hash'})!=p.get('hash'):raise PermissionError('workorder proposal hash invalid')
         if payload.get('asset_id')!=state.get('asset_id') or payload.get('action') not in state.get('permissions',[]):raise PermissionError('workorder exceeds asset or permission')
         if (not grant or grant.get('revoked') is not False or grant.get('proposal_id')!=p.get('id') or grant.get('proposal_version')!=p.get('version') or grant.get('proposal_hash')!=p.get('hash') or grant.get('goal_version')!=state.get('goal_version') or payload.get('action') not in grant.get('allowed_effects',[])):raise PermissionError('workorder approval absent or not bound to current proposal')

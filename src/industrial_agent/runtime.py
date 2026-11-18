@@ -128,6 +128,7 @@ class Runtime:
             self.methods=methods or Methods();self.env._write(method_path,self.methods.dump())
         self.store.dependency_mode=self.methods.dependencies
         from .config import load_budget
+        self.store.candidate_dependency_policy=load_budget()[0]['generation'].get('candidate_dependency_policy')
         self.store.owned_control_progress=(load_budget()[0]['generation'].get('owned_control_progress_policy')=='receipt_bound_observation_v1')
         self.store.owned_time_progress=(load_budget()[0]['generation'].get('owned_time_progress_policy')=='cas_transition_chain_v1')
         if self.store.owned_time_progress:
@@ -384,6 +385,12 @@ class Runtime:
         device_context=self.sim.public_state(state['asset_id'])
         self.event('expert_context_version_read',role=role,device_rev=device_context['_rev'],configuration_version=device_context['configuration_version'])
         context_versions={state['asset_id']+':configuration':str(device_context['configuration_version'])} if role=='knowledge' else {}
+        from .state.field_dependencies_20261118 import enabled as fields_enabled,decision_guard,guard_key,applicability_guard,applicability_key
+        if fields_enabled(self.store) and role in {'monitoring','knowledge'}:
+            field_guard=decision_guard(device_context)
+            if field_guard is not None:
+                context_versions[guard_key(state['asset_id'])]=field_guard
+                if role=='knowledge':context_versions[applicability_key(state['asset_id'])]=applicability_guard(device_context)
         steps=self.meter.config['limits']['expert_steps_per_delegation']
         messages=[{'role':'system','content':EXPERT_PROMPT.format(role=role,step_budget=steps,schema=json.dumps(ExpertResult.model_json_schema()))},
                   {'role':'user','content':json.dumps(self.expert_context(role, instruction, navigation=False),ensure_ascii=False,separators=(',',':'))}]
@@ -605,6 +612,10 @@ class Runtime:
         if cancel:return user_message(self.store,'task',message,cancel=True)
         if not q or q.get('kind') not in {'workorder_approval','control_approval'}:
             return user_message(self.store,'task',message)
+        if self.meter.config['generation'].get('approval_preflight_policy')=='validate_before_simulated_consent_v1_20261118':
+            from .approval_checks_20261118 import validate_pending
+            checked=validate_pending(self)
+            self.event('approval_preflight_passed',**checked)
         if q['kind']=='control_approval':
             plan=state['approved_plan']
             if not plan or plan['hash']!=q['proposal_hash']:raise ValueError('approval is stale; plan changed')
@@ -629,7 +640,8 @@ class Runtime:
         workorder_binding=None
         if a.action=='delegate_workorder':
             from .workorder_delegation import validate_delegation
-            workorder_binding=validate_delegation(state,a)
+            generation=self.meter.config['generation'] if getattr(self,'meter',None) else {}
+            workorder_binding=validate_delegation(state,a,wording_policy=generation.get('draft_wording_policy'))
         if state.get('context_supplement') and a.action!='read_expert_result':
             state=self.store.update_task('task',state['state_version'],event_id=uuid.uuid4().hex,context_supplement=None)
         if a.action=='read_expert_result':
@@ -798,7 +810,7 @@ ask_user is only for genuinely missing information and requires missing_fields. 
                     s=self.state();self.store.update_task('task',s['state_version'],event_id=uuid.uuid4().hex,lifecycle='FAILED_BLOCKED',outcome={'reason':'identical invalid coordinator output repeated','consecutive_rejections':consecutive_rejections});break
                 cap=self.meter.config['generation'].get('max_consecutive_action_rejections')
                 if cap and consecutive_rejections>=cap:
-                    s=self.state();self.store.update_task('task',s['state_version'],event_id=uuid.uuid4().hex,lifecycle='BUDGET_EXHAUSTED',outcome={'reason':'controlled repeated invalid actions','consecutive_rejections':consecutive_rejections,'limit':cap});break
+                    s=self.state();self.store.update_task('task',s['state_version'],event_id=uuid.uuid4().hex,lifecycle='BUDGET_EXHAUSTED',outcome={'reason':'controlled repeated invalid actions','termination_category':'invalid_action_streak','consecutive_rejections':consecutive_rejections,'limit':cap});break
         state=self.state()
         summarize=state['lifecycle'] not in {'BUDGET_EXHAUSTED','FAILED_BLOCKED'}
         if not self.meter.config['generation'].get('summary_on_pause',True) and state['lifecycle'] in {'WAITING_USER','WAITING_EXTERNAL'}:summarize=False

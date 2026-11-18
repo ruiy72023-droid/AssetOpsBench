@@ -23,6 +23,9 @@ def apply_execution_boundary(result, outcome):
         reason = 'operator_requested_stop' if interrupted else 'runtime_spending_gate_blocked'
         if reason not in reasons:
             reasons.append(reason)
+    if outcome.get('source')=='automatic_exact_executor' and outcome.get('error_kind'):
+        updated['execution_disposition']='engineering_blocked'
+        if 'automatic_approved_execution_blocked' not in reasons:reasons.append('automatic_approved_execution_blocked')
     updated['stop_reasons'] = reasons
     return updated
 
