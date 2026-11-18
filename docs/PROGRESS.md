@@ -1,5 +1,7 @@
 # 项目进度记录
 
+**2026-11-18修订4B新轮已自动暂停封存**：normal_base_readiness_4b_8a8255368ae7已2项失败／7项未启动。两项均连续3次无效动作拒绝，不是128万tokens耗尽；无实际处置／恢复。52专家请求／954738外部tokens＋581305本地tokens，当前未知0／在途0，历史6未知另列，819来源核验通过。STOP／旧失败保留，模型服务已关闭；依赖版本失效粒度与草案措辞仍待复核，不将全部失败归因模型。8B未批准未启动，不重开execute；无新增训练行，未SFT／GRPO／test，第7步未结案。见[终态及剩余问题](industrial/READINESS_BASE9_TERMINAL_20261118.md)；机器节点base9_readiness_4b_direct_v1/terminal_checkpoint.json。下方“执行中”为历史快照。
+
 **2026-11-18修订后4B新轮已批准且实际启动**：normal_base_readiness_4b_8a8255368ae7，用户call_aae247ac93304589a330952de9e82e44/question0实际grant及started已写入，代码931bfd3／工作区coordinator-readiness，819来源与账本核验通过。native32768＋推荐采样＋字段／交接修复，原九项串行执行；先查本包execution_checkpoint_started及实际trace／结果／账本／STOP，不重开execute。8B未批准、不自动切换；未SFT／GRPO／test。见[本轮实际执行与恢复](industrial/READINESS_BASE9_EXECUTION_20261118.md)。下方待批准／未开始均为历史快照。
 
 **2026-11-18新本地修订终态**：独立工作区coordinator-readiness／931bfd3已实现推荐采样、原生窗口、动作字段合同、来源交接与声明式审批文字误报修复；122回归、最终4真实脚本闭环、108份输入原生窗口核验通过，非模型提效证明。按用户新指示取消余36本地对照；保留12／106835本地结果，0新增外发／训练行。4B直接9项与8B备用独立包各819来源／27角色检查完成，均待具体新批准、无started，不自动切换、不续旧轮，未SFT。见[实际修订及直接基线范围](industrial/COORDINATOR_READINESS_DIRECT_BASELINE_20261118.md)；机器入口coordinator_readiness_20261118_v1/checkpoint.json。
