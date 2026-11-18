@@ -133,6 +133,8 @@ def main(out, budget_profile=None):
                         'temperature': 0, 'response_format': {'type': 'json_object'},
                         'thinking': {'type': 'enabled'}, 'reasoning_effort': 'low'}
                 n = input_bytes(messages, body)
+                with (case/'coordinator_messages.jsonl').open('a') as stream:
+                    stream.write(json.dumps({'messages':messages,'output_reserve':4096},ensure_ascii=False)+'\n')
                 records.append({'role': 'coordinator', 'bytes': n})
                 assert n <= 96000
                 a = Action(task_id='task', state_version=view['state_version'], action=action, **kw)

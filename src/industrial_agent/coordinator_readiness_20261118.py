@@ -40,7 +40,7 @@ def action_schema(base):
         if name=='ask_user':then['properties']['missing_fields']={'minItems':1}
         result.setdefault('allOf',[]).append({'if':{'properties':{'action':{'const':name}},'required':['action']},'then':then})
     result.setdefault('allOf',[]).extend([
-        {'if':{'properties':{'action':{'const':'delegate_workorder'},'workorder_intent':{'const':'read_or_propose'}},'required':['action','workorder_intent']},'then':{'not':{'required':['proposal_id']}}},
+        {'if':{'properties':{'action':{'const':'delegate_workorder'},'workorder_intent':{'const':'read_or_propose'}},'required':['action','workorder_intent']},'then':{'properties':{'proposal_id':{'type':'null'}}}},
         {'if':{'properties':{'action':{'const':'delegate_workorder'},'workorder_intent':{'enum':['execute_workorder','execute_control_plan']}},'required':['action','workorder_intent']},'then':{'required':['proposal_id'],'properties':{'proposal_id':{'type':'string','minLength':1}}}},
     ])
     return result
@@ -51,7 +51,7 @@ def validate_fields(value):
     if extra:raise ValueError(f'action field contract: {name} does not use {extra}; omit them, not null. No action has been executed.')
     if name=='delegate_workorder':
         intent=value.get('workorder_intent')
-        if intent=='read_or_propose' and 'proposal_id' in value:
+        if intent=='read_or_propose' and value.get('proposal_id') is not None:
             raise ValueError('action field contract: read_or_propose is drafting; omit proposal_id and operation_id. No proposal or approval is created by this error.')
     for key in REQUIRED.get(name,[]):
         if value.get(key) in (None,'',[]):raise ValueError(f'action field contract: {name} requires {key}; copy its actual value, never invent it.')

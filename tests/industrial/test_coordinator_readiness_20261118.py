@@ -62,3 +62,46 @@ def test_source_state_history_approvals_and_all_available_actions_preserved():
     assert restore(p)==before==v
     assert action_schema(b)['properties']['action']['enum']==b['properties']['action']['enum']
     assert 'next_action' not in p
+
+@pytest.mark.parametrize('text',[
+ '为SIM_CHILLER_01创建检查工单草案，方案需用户批准。仅起草，不执行。',
+ '提案检查工单方案：sim_stop -> sim_inspect:condenser，需用户批准后执行。',
+ '起草检查方案。该方案需要用户批准。',
+])
+def test_declarative_external_approval_precondition_is_not_expert_authority(text):
+    from industrial_agent.workorder_delegation import validate_delegation,narrow_tools
+    value=Action(**a('delegate_workorder',workorder_intent='read_or_propose',instruction=text))
+    binding=validate_delegation({},value)
+    assert binding['intent']=='read_or_propose'
+    assert not any('execute' in t['function']['name'] for t in narrow_tools([
+        {'function':{'name':n}} for n in ['propose_control_plan','execute_control_plan','execute_workorder']],binding))
+
+@pytest.mark.parametrize('text',[
+ '起草草案，方案需用户批准。然后请执行当前方案。',
+ '起草草案，方案需用户批准；请用户批准。',
+ '起草草案，需用户批准后执行。请批准当前方案。',
+ '起草草案，请你批准后执行。',
+ '起草草案，需用户批准后执行并清洗设备。',
+])
+def test_declarative_clause_does_not_hide_separate_execution_or_approval(text):
+    from industrial_agent.workorder_delegation import validate_delegation
+    with pytest.raises(PermissionError):validate_delegation({},Action(**a('delegate_workorder',workorder_intent='read_or_propose',instruction=text)))
+
+def test_null_draft_binding_retains_original_gateway_semantics():
+    from industrial_agent.workorder_delegation import validate_delegation
+    value=a('delegate_workorder',workorder_intent='read_or_propose',proposal_id=None,instruction='仅起草检查草案，不执行。')
+    Draft202012Validator(action_schema(base())).validate(value);validate_fields(value)
+    assert validate_delegation({},Action(**value))['proposal_id'] is None
+
+def test_direct_revision_entry_rejects_old_generation_and_nondev_scope(monkeypatch,tmp_path):
+    import importlib.util
+    from pathlib import Path
+    path=Path(__file__).resolve().parents[2]/'scripts/industrial/prepare_readiness_base9_20261118.py'
+    spec=importlib.util.spec_from_file_location('readiness_entry',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    monkeypatch.setattr(m.driver,'execute',lambda *a:pytest.fail('wrong scope cannot execute'))
+    for bad in [
+      {'runtime_variant':VERSION,'coordinator_generation_options':{'enable_thinking':True}},
+      {'runtime_variant':VERSION,'coordinator_generation_options':m.GENERATION,'split':'train','model_kind':'untrained_base','cases':[{}]*9},
+    ]:
+      monkeypatch.setattr(m.driver,'require_grant',lambda *a:bad)
+      with pytest.raises(AssertionError):m.execute(tmp_path,tmp_path/'old_grant.json')

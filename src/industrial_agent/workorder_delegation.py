@@ -75,7 +75,12 @@ def _validate_instruction(intent,text):
     normalized=re.sub(r'供(?:用户|协调者|协调器)'+approval_modifiers+r'(?:批准|审批)','external_review',normalized)
     normalized=re.sub(r'(?:等待|等候|待)(?:用户|协调者|协调器)(?:批准|审批)','external_review',normalized)
     normalized=re.sub(r'\bfor (?:the )?(?:user|coordinator) approval\b','external_review',normalized)
-    if re.search(r'起草|提案|提出|\b(?:draft|propose|proposal)\b', normalized):
+    # A clause saying a draft NEEDS external approval is not a request for
+    # this expert to grant/request that approval. Only recognize the bounded
+    # declarative clause; later imperatives remain subject to all checks.
+    if re.search(r'起草|草案|提案|提出|\b(?:draft|propose|proposal)\b', normalized):
+        normalized=re.sub(r'(^|[，,。.;；\n])\s*(?:(?:本|该|此)?(?:具体)?(?:方案|提案))?需(?:要)?用户批准(?:后执行)?(?=[，,。.;；!?！？\n]|$)',
+                          r'\1external_review_precondition',normalized)
         normalized=normalized.replace('交用户批准','for_external_review')
     normalized=re.sub(r'\bdo not execute or approve(?=[,.;!?\n]|$)',
                       'prohibited_effect_and_authorization',normalized)
