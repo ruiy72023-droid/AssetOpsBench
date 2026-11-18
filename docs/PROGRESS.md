@@ -1,5 +1,7 @@
 # 项目进度记录
 
+**2026-11-18新本地修订终态**：独立工作区coordinator-readiness／931bfd3已实现推荐采样、原生窗口、动作字段合同、来源交接与声明式审批文字误报修复；122回归、最终4真实脚本闭环、108份输入原生窗口核验通过，非模型提效证明。按用户新指示取消余36本地对照；保留12／106835本地结果，0新增外发／训练行。4B直接9项与8B备用独立包各819来源／27角色检查完成，均待具体新批准、无started，不自动切换、不续旧轮，未SFT。见[实际修订及直接基线范围](industrial/COORDINATOR_READINESS_DIRECT_BASELINE_20261118.md)；机器入口coordinator_readiness_20261118_v1/checkpoint.json。
+
 **最新基线终态（2026-11-18）**：normal_base_guard7_ec300e28b4d8在昨晚23:32按连续两项失败自动暂停封存，第三项及余7项未启动。两项均BUDGET_EXHAUSTED，直接为下一调用保守Token预留超128万；未完成工单／实际处置／恢复。70专家请求／1723190外部tokens、642295本地tokens，当前未知0／在途0，历史6未知分列；634来源及检查点核验通过。STOP保留、常驻服务已关、无新增训练行；九项整轮未完成，第7步未结案，未SFT／GRPO／test。先读[本轮终态及第二项结果](industrial/DIRECT_GUARD7_BASELINE_TERMINAL_20261118.md)，机器节点base9_guard7_direct_v1/terminal_checkpoint.json。下方运行中均为历史快照。
 
 
