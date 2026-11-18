@@ -367,6 +367,10 @@ def execute(out,grant):
     from rag_ablation import ModeRagClient
     from checkpoint_episode import save_episode_checkpoint
     out=Path(out).resolve();plan=require_grant(out,grant)
+    if plan.get('runtime_variant') is not None:
+        from industrial_agent.coordinator_readiness_20261118 import ReadinessRuntime,VERSION as READINESS_VERSION
+        if plan['runtime_variant']!=READINESS_VERSION:raise ValueError('unrecognized frozen runtime variant')
+        Runtime=ReadinessRuntime
     pilot.write=durable.DurableWriter(out,Path('/opt/industrial-runtime/durable-api-spool')/plan['operation_id'])
     assert time.time()<plan['expires_unix'],'exact expert authorization expired'
     for name,h in plan['frozen_files'].items():assert sha(name)==h,name
@@ -374,9 +378,9 @@ def execute(out,grant):
     assert not (out/'started.json').exists(),'no automatic replay or resume'
     if plan['stage']=='base':
         with httpx.Client(trust_env=False,timeout=30) as client:health=client.get('http://127.0.0.1:18081/health').json()
-        assert health['ready'] and health['model']==plan['model'] and health['revision']==REVISION
+        assert health['ready'] and health['model']==plan['model'] and health['revision']==plan.get('revision',REVISION)
         assert health['policy_version']==plan['policy_version']
-        assert health['attention']=='flash_attention_2' and health['context']==49152
+        assert health['attention']=='flash_attention_2' and health['context']==json.loads(Path(plan['context_profile']).read_text())['context']
         assert health['context_profile']==json.loads(Path(plan['context_profile']).read_text())
         assert health['context_profile']['output_reserve']==plan['evaluation_protocol']['coordinator_max_tokens']
         pilot.write(out/'server_identity.json',health)
@@ -418,7 +422,7 @@ def execute(out,grant):
                 try:
                     store,sim=env.initialize(case['private']['scenario']);store.close();sim.close()
                     providers={role:pilot.ScopedProvider(role,env.root/(role+'.api.jsonl'),casecfg,scoped,directory) for role in pilot.ROLES if role!='coordinator'}
-                    providers['coordinator']=(pilot.ScopedProvider('coordinator',env.root/'coordinator.api.jsonl',casecfg,scoped,directory) if plan['stage']=='teacher' else LocalHTTPBackend(plan['model'],'http://127.0.0.1:18081/v1',env.root/'coordinator.local.jsonl',summary_max_tokens=budget['generation']['summary_max_new_tokens']))
+                    providers['coordinator']=(pilot.ScopedProvider('coordinator',env.root/'coordinator.api.jsonl',casecfg,scoped,directory) if plan['stage']=='teacher' else LocalHTTPBackend(plan['model'],'http://127.0.0.1:18081/v1',env.root/'coordinator.local.jsonl',generation_options=plan.get('coordinator_generation_options'),summary_max_tokens=budget['generation']['summary_max_new_tokens']))
                     if 'local_development_arm' in case:
                         from industrial_agent.baseline_development import configure
                         configure(plan,case,providers['coordinator'])
@@ -478,7 +482,7 @@ def execute(out,grant):
         finally:rag.close()
     clean=not any(r['stop_reasons'] for r in results) and quality_pause is None
     summary={'status':'paused_for_strategy_review' if quality_pause else 'completed_normal_'+plan['stage'] if len(results)==len(plan['cases']) and clean else 'incomplete_failed_closed',
-             'model':plan['model'],'revision':REVISION,'model_kind':plan['model_kind'],'split':plan['split'],
+             'model':plan['model'],'revision':plan.get('revision',REVISION),'model_kind':plan['model_kind'],'split':plan['split'],
              'evaluation_protocol_sha256':plan['evaluation_protocol_sha256'],'plan_sha256':sha(out/'plan.json'),
              'n':len(results),'expected_n':len(plan['cases']),'success_count':sum(x['success'] for x in results),
              'success_rate':sum(x['success'] for x in results)/len(results) if results else None,

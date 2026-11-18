@@ -1,0 +1,10 @@
+{
+  "status": "inference_candidate_requires_technical_acceptance",
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "context": 32768,
+  "output_reserve": 4096,
+  "model_overrides": {},
+  "training": false,
+  "overflow": "reject_without_truncation"
+}

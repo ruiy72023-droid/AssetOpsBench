@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from industrial_agent.training.provenance import policy_version
 from industrial_agent.local_thinking import thinking_mode, split_generation
+from industrial_agent.local_sampling import generation_options, VERSION as SAMPLING_VERSION
 
 
 def main():
@@ -21,19 +22,25 @@ def main():
         with audit.open('a') as f:f.write(json.dumps({'time':time.time(),'rss_max_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             'peak_vram_bytes':torch.cuda.max_memory_allocated(),**value},ensure_ascii=False)+'\n')
     is_4b=Path(args.model).resolve()==Path('/opt/data/private/industrial-models/Qwen3-4B').resolve()
+    is_8b=Path(args.model).resolve()==Path('/opt/data/private/Qwen3-8B/b968826d9c46dd6066d109eabc6255188de91218').resolve()
     revision='70d244cc86ccca08cf5af4e1e306ecf908b1ad5e';verified_files=None
     if is_4b:
         from local_4b_identity import verify,version as version_4b,REVISION
         verified_files=verify(args.model);revision=REVISION
         if args.attention!='flash_attention_2' or not args.context_profile:raise ValueError('4B requires explicit FlashAttention and validated context profile')
+    elif is_8b:
+        from local_8b_identity import verify as verify_8b,version as version_8b,REVISION as REVISION_8B
+        if args.adapter:raise ValueError('8B candidate supports original weights only; training is out of scope')
+        verified_files=verify_8b(args.model);revision=REVISION_8B
+        if args.attention!='flash_attention_2' or not args.context_profile:raise ValueError('8B requires explicit FlashAttention and context profile')
     elif Path(args.model).resolve()!=Path('/opt/industrial-models/Qwen3-1.7B').resolve():raise ValueError('unsupported unverified model path')
-    model_id=('Qwen3-4B' if is_4b else 'Qwen3-1.7B')+(':'+Path(args.adapter).name if args.adapter else ':base')
+    model_id=('Qwen3-4B' if is_4b else 'Qwen3-8B' if is_8b else 'Qwen3-1.7B')+(':'+Path(args.adapter).name if args.adapter else ':base')
     tokenizer=AutoTokenizer.from_pretrained(args.model,local_files_only=True)
     config=AutoConfig.from_pretrained(args.model,local_files_only=True)
     profile=json.loads(Path(args.context_profile).read_text()) if args.context_profile else None
     if profile:
         if args.context!=profile['context']:raise ValueError('context profile mismatch')
-        if is_4b and (profile.get('base_revision')!=revision or profile.get('base_model')!='Qwen/Qwen3-4B'):raise ValueError('4B profile identity mismatch')
+        if (is_4b or is_8b) and (profile.get('base_revision')!=revision or profile.get('base_model')!='Qwen/'+model_id.split(':')[0]):raise ValueError('4B profile identity mismatch')
         for key,value in profile['model_overrides'].items():setattr(config,key,value)
     if args.context>config.max_position_embeddings:raise ValueError('context exceeds explicit position configuration')
     model=AutoModelForCausalLM.from_pretrained(args.model,config=config,torch_dtype=torch.bfloat16,attn_implementation=args.attention,local_files_only=True).to('cuda')
@@ -47,16 +54,16 @@ def main():
                 or adapter_config.get('base_model_name_or_path')!=args.model):
                 raise ValueError('4B adapter differs from the validated rank8/alpha16 q/v profile')
         model=PeftModel.from_pretrained(model,args.adapter,is_trainable=False,**({'autocast_adapter_dtype':False} if is_4b else {}))
-    if is_4b and any(p.dtype!=torch.bfloat16 for p in model.parameters()):
+    if (is_4b or is_8b) and any(p.dtype!=torch.bfloat16 for p in model.parameters()):
         raise ValueError('4B inference requires BF16 base and adapter parameters')
-    model.eval();version=version_4b(args.adapter) if is_4b else policy_version(args.adapter)
+    model.eval();version=version_4b(args.adapter) if is_4b else version_8b() if is_8b else policy_version(args.adapter)
     event(kind='loaded',model=model_id,revision=revision,adapter=args.adapter,context=args.context,enable_thinking=False,context_profile=profile,verified_files=verified_files,attention=args.attention)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*a):pass
         def send_json(self,status,value):
             data=json.dumps(value,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         def do_GET(self):
-            if self.path=='/health':return self.send_json(200,{'ready':True,'model':model_id,'context':args.context,'revision':revision,'policy_version':version,'context_profile':profile,'attention':args.attention,'thinking_request_option_supported':True})
+            if self.path=='/health':return self.send_json(200,{'ready':True,'model':model_id,'context':args.context,'revision':revision,'policy_version':version,'context_profile':profile,'attention':args.attention,'thinking_request_option_supported':True,'sampling_version':SAMPLING_VERSION})
             self.send_json(404,{'error':'not_found'})
         def do_POST(self):
             try:
@@ -66,25 +73,25 @@ def main():
                 data=json.loads(self.rfile.read(size))
                 if data['model']!=model_id or data.get('tools') or data.get('stream'):raise ValueError('unsupported_model_tools_or_stream')
                 enabled=thinking_mode(data)
+                effective_sampling=generation_options(data)
                 limit=int(data.get('max_tokens',1024))
                 if not 1<=limit<=8192:raise ValueError('invalid_output_limit')
                 tokens=tokenizer.apply_chat_template(data['messages'],tokenize=True,add_generation_prompt=True,enable_thinking=enabled,return_tensors='pt',return_dict=False).to('cuda')
                 if tokens.shape[-1]+limit>args.context:raise ValueError('context_overflow_no_truncation')
                 temp=float(data.get('temperature',0));top_p=float(data.get('top_p',1))
-                if temp<0 or top_p!=1:raise ValueError('unsupported_sampling_configuration')
                 seed=data.get('seed')
                 if seed is not None:torch.manual_seed(int(seed))
                 start=time.monotonic()
                 with torch.inference_mode():
-                    out=model.generate(tokens,max_new_tokens=limit,do_sample=temp>0,**({'temperature':temp,'top_p':1.0,'top_k':0,'min_p':None,'repetition_penalty':1.0} if temp>0 else {}),pad_token_id=tokenizer.pad_token_id,eos_token_id=tokenizer.eos_token_id)
+                    out=model.generate(tokens,max_new_tokens=limit,**effective_sampling,pad_token_id=tokenizer.pad_token_id,eos_token_id=tokenizer.eos_token_id)
                 generated=out[0,tokens.shape[-1]:].tolist();message=split_generation(tokenizer,generated,enabled)
                 end=generated[-1] if generated else None
                 eos=model.generation_config.eos_token_id
                 eos=[eos] if isinstance(eos,int) else eos
                 finish='stop' if end in eos else 'length'
                 usage={'prompt_tokens':tokens.shape[-1],'completion_tokens':len(generated),'total_tokens':out.shape[-1]}
-                event(kind='generation',model=model_id,usage=usage,seconds=time.monotonic()-start,finish_reason=finish,temperature=temp,seed=seed,enable_thinking=enabled)
-                provenance={'policy_version':version,'input_ids':tokens[0].tolist(),'action_ids':generated,'enable_thinking':enabled,'generated_ids_include_reasoning':enabled}
+                event(kind='generation',model=model_id,usage=usage,seconds=time.monotonic()-start,finish_reason=finish,temperature=temp,seed=seed,enable_thinking=enabled,effective_sampling=effective_sampling,sampling_version=SAMPLING_VERSION)
+                provenance={'policy_version':version,'input_ids':tokens[0].tolist(),'action_ids':generated,'enable_thinking':enabled,'generated_ids_include_reasoning':enabled,'effective_sampling':effective_sampling,'sampling_version':SAMPLING_VERSION,'seed':seed}
                 if data.get('return_action_logprobs'):
                     if temp!=1.0 or top_p!=1.0:raise ValueError('policy_logprobs_require_temperature_one_top_p_one')
                     with torch.inference_mode():
