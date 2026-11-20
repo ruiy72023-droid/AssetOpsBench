@@ -1,6 +1,6 @@
 # 项目进度记录
 
-**2026-11-20当前入口：已选择系统正常任务重启基础，后续以新规划为准。** 主工作区已切换到 `industrial/system-normal-restart-20261120`，代码基础为 `c3ee620`。目标是整个系统在九项正常任务中至少成功三项；协调者负责目标与专家路由，方案专家在任务权限内规划完整固定步骤，保留精确审批和执行网关。决策输入与完整审计分离，九项普通质量失败继续，工程异常、未知效果／用量和用户STOP立即停。详细安排见[系统基线与开放示范采集规划](industrial/SYSTEM_NORMAL_RESTART_PLAN_20261120.md)。本轮只完成版本选择、规划及后期支线清理；新架构、模型基线、采集和SFT尚未执行。清理状态以 `/opt/data/private/AssetOpsBench-restart-records-20261120/cleanup_result.json` 为准。下方全部为基础版本保留的历史记录，不是恢复旧运行的指令。
+**2026-11-20当前入口：系统正常任务重启规划和清理已完成。** 主工作区已切换到 `industrial/system-normal-restart-20261120`，代码基础为 `c3ee620`。目标是整个系统在九项正常任务中至少成功三项；规划由协调者负责目标与专家路由，方案专家在任务权限内规划完整固定步骤，保留精确审批和执行网关。决策输入与完整审计分离，九项普通质量失败继续，工程异常、未知效果／用量和用户STOP立即停。详细安排见[系统基线与开放示范采集规划](industrial/SYSTEM_NORMAL_RESTART_PLAN_20261120.md)。已移除16工作树、26后期实验包和5运行副本，按文件分配空间释放约1.55 GiB，原训练数据SHA一致。新架构、模型基线、采集和SFT尚未执行。清理记录为 `/opt/data/private/AssetOpsBench-restart-records-20261120/cleanup_result.json`。下方全部为基础版本保留的历史记录，不是恢复旧运行的指令。
 
 **2026-11-18修订4B新轮已自动暂停封存**：normal_base_readiness_4b_8a8255368ae7已2项失败／7项未启动。两项均连续3次无效动作拒绝，不是128万tokens耗尽；无实际处置／恢复。52专家请求／954738外部tokens＋581305本地tokens，当前未知0／在途0，历史6未知另列，819来源核验通过。STOP／旧失败保留，模型服务已关闭；依赖版本失效粒度与草案措辞仍待复核，不将全部失败归因模型。8B未批准未启动，不重开execute；无新增训练行，未SFT／GRPO／test，第7步未结案。见[终态及剩余问题](industrial/READINESS_BASE9_TERMINAL_20261118.md)；机器节点base9_readiness_4b_direct_v1/terminal_checkpoint.json。下方“执行中”为历史快照。
 
