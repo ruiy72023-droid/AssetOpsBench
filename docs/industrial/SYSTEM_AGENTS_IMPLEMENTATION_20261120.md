@@ -1,5 +1,7 @@
 # 正常任务标准Agent架构实施记录
 
+**最新终态**：本轮原始8B基线尝试三项、完整成功零，第三项输入超限触发工程停止，后六项未启动；教师采集、SFT及GRPO未开始。下文“运行中”属于过程记录。当前修复入口为[基线失败复盘与修复交接](BASE9_FAILURE_REVIEW_AND_REPAIR_HANDOFF_20261120.md)。
+
 ## 已实现的运行边界
 
 新实现位于 `src/industrial_agent/system_agents/`。协调者和三个专家均使用LangChain `create_agent`；LangGraph负责协调决策、专家工具执行、准确审批中断、获批执行和结果反馈。领域数据库是业务事实来源，图检查点不覆盖设备、工单、批准或回执。
