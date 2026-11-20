@@ -10,6 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
 from industrial_agent.training.provenance import policy_version
 from industrial_agent.local_thinking import thinking_mode, split_generation
 from industrial_agent.local_sampling import generation_options, VERSION as SAMPLING_VERSION
+from industrial_agent.system_agents.native_tools import parse_tool_message
 
 
 def main():
@@ -43,7 +44,8 @@ def main():
         if (is_4b or is_8b) and (profile.get('base_revision')!=revision or profile.get('base_model')!='Qwen/'+model_id.split(':')[0]):raise ValueError('4B profile identity mismatch')
         for key,value in profile['model_overrides'].items():setattr(config,key,value)
     if args.context>config.max_position_embeddings:raise ValueError('context exceeds explicit position configuration')
-    model=AutoModelForCausalLM.from_pretrained(args.model,config=config,torch_dtype=torch.bfloat16,attn_implementation=args.attention,local_files_only=True).to('cuda')
+    model=AutoModelForCausalLM.from_pretrained(args.model,config=config,torch_dtype=torch.bfloat16,attn_implementation=args.attention,local_files_only=True,**({'device_map':'balanced'} if is_8b else {}))
+    if not is_8b:model=model.to('cuda')
     if args.adapter:
         from peft import PeftModel
         if is_4b:
@@ -63,7 +65,7 @@ def main():
         def send_json(self,status,value):
             data=json.dumps(value,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         def do_GET(self):
-            if self.path=='/health':return self.send_json(200,{'ready':True,'model':model_id,'context':args.context,'revision':revision,'policy_version':version,'context_profile':profile,'attention':args.attention,'thinking_request_option_supported':True,'sampling_version':SAMPLING_VERSION})
+            if self.path=='/health':return self.send_json(200,{'ready':True,'model':model_id,'context':args.context,'revision':revision,'policy_version':version,'context_profile':profile,'attention':args.attention,'thinking_request_option_supported':True,'sampling_version':SAMPLING_VERSION,'native_tool_calling_supported':True})
             self.send_json(404,{'error':'not_found'})
         def do_POST(self):
             try:
@@ -71,12 +73,13 @@ def main():
                 size=int(self.headers['Content-Length'])
                 if size>4_000_000:raise ValueError('request_too_large')
                 data=json.loads(self.rfile.read(size))
-                if data['model']!=model_id or data.get('tools') or data.get('stream'):raise ValueError('unsupported_model_tools_or_stream')
+                if data['model']!=model_id or data.get('stream'):raise ValueError('unsupported_model_or_stream')
+                if data.get('tool_choice','auto')!='auto':raise ValueError('only_native_automatic_tool_selection_supported')
                 enabled=thinking_mode(data)
                 effective_sampling=generation_options(data)
                 limit=int(data.get('max_tokens',1024))
                 if not 1<=limit<=8192:raise ValueError('invalid_output_limit')
-                tokens=tokenizer.apply_chat_template(data['messages'],tokenize=True,add_generation_prompt=True,enable_thinking=enabled,return_tensors='pt',return_dict=False).to('cuda')
+                tokens=tokenizer.apply_chat_template(data['messages'],tools=data.get('tools') or None,tokenize=True,add_generation_prompt=True,enable_thinking=enabled,return_tensors='pt',return_dict=False).to(model.get_input_embeddings().weight.device)
                 if tokens.shape[-1]+limit>args.context:raise ValueError('context_overflow_no_truncation')
                 temp=float(data.get('temperature',0));top_p=float(data.get('top_p',1))
                 seed=data.get('seed')
@@ -89,6 +92,12 @@ def main():
                 eos=model.generation_config.eos_token_id
                 eos=[eos] if isinstance(eos,int) else eos
                 finish='stop' if end in eos else 'length'
+                if finish=='stop' and data.get('tools'):
+                    try:
+                        message=parse_tool_message(message)
+                        if message.get('tool_calls'):finish='tool_calls'
+                    except (ValueError,TypeError) as error:
+                        event(kind='native_tool_parse_rejected',error=str(error),generated_ids=generated)
                 usage={'prompt_tokens':tokens.shape[-1],'completion_tokens':len(generated),'total_tokens':out.shape[-1]}
                 event(kind='generation',model=model_id,usage=usage,seconds=time.monotonic()-start,finish_reason=finish,temperature=temp,seed=seed,enable_thinking=enabled,effective_sampling=effective_sampling,sampling_version=SAMPLING_VERSION)
                 provenance={'policy_version':version,'input_ids':tokens[0].tolist(),'action_ids':generated,'enable_thinking':enabled,'generated_ids_include_reasoning':enabled,'effective_sampling':effective_sampling,'sampling_version':SAMPLING_VERSION,'seed':seed}

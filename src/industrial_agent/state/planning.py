@@ -54,6 +54,9 @@ def register_node(store, task_id, *, node_id, action, evidence_ids=(), dependenc
 
 
 def bind_expert(store, task_id, role, result, context_versions=None):
+    if getattr(store, 'system_domain_policy', None) == 'system_goal_agents_v1_20261120':
+        from industrial_agent.system_agents.provenance import bind_expert as bind_system_expert
+        return bind_system_expert(store, task_id, role, result, context_versions)
     state = store.load_task(task_id)
     # Explicit graph links preserve unrelated results; no recovery action chosen.
     parents = ['expert:'+r for r in ('monitoring','knowledge')
@@ -102,6 +105,9 @@ def bind_expert(store, task_id, role, result, context_versions=None):
 
 
 def bind_proposal(store, task_id, proposal_hash, *, business_versions):
+    if getattr(store, 'system_domain_policy', None) == 'system_goal_agents_v1_20261120':
+        from industrial_agent.system_agents.provenance import bind_proposal as bind_system_proposal
+        return bind_system_proposal(store, task_id, proposal_hash, business_versions=business_versions)
     state = store.load_task(task_id)
     parents = [n['id'] for n in state['plan_nodes'] if n['id'].startswith('expert:')]
     return register_node(store, task_id, node_id='proposal:'+proposal_hash, action='approved_effect',

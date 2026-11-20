@@ -1,0 +1,45 @@
+# Fixed new goal-level protocol. Existing snapshots/configs are not modified.
+profile: controlled
+budget_scope: task
+limits:
+  coordinator_steps: 60
+  expert_steps_per_delegation: 8
+  tool_calls: 240
+  api_calls: 120
+  input_plus_output_tokens: 1280000
+  active_wall_seconds: 14400
+generation:
+  automatic_execution_policy: automatic_exact_approved_payload_v1_20261118
+  approval_preflight_policy: validate_before_simulated_consent_v1_20261118
+  candidate_dependency_policy: candidate_observation_fields_v1_20261118
+  control_transition_context_policy: observed_wait_and_completion_v1
+  workorder_observation_policy: acknowledged_document_v1
+  owned_time_progress_policy: cas_transition_chain_v1
+  owned_control_progress_policy: receipt_bound_observation_v1
+  workorder_proposal_policy: one_next_transition_v1
+  tool_argument_validation: runtime_bounded_feedback_v1
+  api_max_input_bytes: 128000
+  expert_context_policy: expert_context_v1_20261108
+  retrieval_inline_max_bytes: 4096
+  coordinator_max_new_tokens: 4096
+  expert_max_new_tokens: 16384
+  judge_max_new_tokens: 16384
+  summary_max_new_tokens: 384
+  intent_max_new_tokens: 512
+  max_no_progress_visits: 5
+  max_consecutive_action_rejections: 3
+  paid_summary_enabled: false
+  summary_on_pause: false
+  expert_summary_target_chars: 600
+  system_domain_policy: system_goal_agents_v1_20261120
+  known_no_effect_returns: 2
+timeouts_seconds:
+  model_or_long_retrieval: 300
+  explicitly_long_operation: 900
+  ordinary_tool: 300
+recovery:
+  max_verified_retry_attempts: 3
+  max_verification_queries: 4
+  stable_operation_id: required
+spending:
+  control_file: /opt/data/private/industrial-persistent/api_spending_control.json

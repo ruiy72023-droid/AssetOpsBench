@@ -68,7 +68,7 @@ class LocalHTTPBackend:
         try:
             with httpx.Client(timeout=self.timeout,transport=self.transport,trust_env=False) as client:
                 response=client.post(self.base_url+'/chat/completions',json=body);response.raise_for_status()
-            data=response.json();self.last_usage=read_usage(data);self.event(kind='local_raw_response',request=self.calls,data=data)
+            data=response.json();self.last_raw_response=data;self.last_usage=read_usage(data);self.event(kind='local_raw_response',request=self.calls,data=data)
             message,usage=decode(data)
             if data.get('model')!=self.model:raise ValueError('local server returned a different model identity')
             self.event(kind='local_response',request=self.calls,response_model=data['model'],data=data,validated_usage=usage,cost=None)

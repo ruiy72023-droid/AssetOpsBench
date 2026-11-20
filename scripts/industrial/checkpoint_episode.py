@@ -6,6 +6,7 @@ import shutil
 import sqlite3
 import subprocess
 import tempfile
+from contextlib import nullcontext
 import httpx
 
 from industrial_agent.audit import save,stamp
@@ -16,14 +17,19 @@ from industrial_agent.native import service_config
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def save_episode_checkpoint(run_id,output):
+def save_episode_checkpoint(run_id,output,*,runtime_owner=None):
     env=RunEnvironment(run_id);out=Path(output)
     if (out/'manifest.json').exists():
         m=json.loads((out/'manifest.json').read_text())
         if m['run_id']!=run_id or not all(sha(out/p)==h for p,h in m['files'].items()):raise ValueError('existing checkpoint mismatch')
         return m
     out.mkdir(parents=True,exist_ok=True)
-    with env.session(),tempfile.TemporaryDirectory(prefix='industrial_episode_backup_') as tmp:
+    if runtime_owner is not None:
+        active_frame=getattr(getattr(runtime_owner._session,'gen',None),'gi_frame',None)
+        if runtime_owner.env.run_id!=run_id or active_frame is None:
+            raise ValueError('checkpoint owner must hold this live run session')
+    owned_session=nullcontext() if runtime_owner is not None else env.session()
+    with owned_session,tempfile.TemporaryDirectory(prefix='industrial_episode_backup_') as tmp:
         local=Path(tmp);manifest=json.loads(env.manifest_path.read_text())
         if manifest['owner']!='industrial_agent_run_v1' or manifest['run_id']!=run_id:raise ValueError('wrong namespace owner')
         with sqlite3.connect('file:'+str(env.root/'state.sqlite')+'?mode=ro',uri=True) as source:
@@ -32,6 +38,14 @@ def save_episode_checkpoint(run_id,output):
             with sqlite3.connect(local/'state.sqlite') as dest:
                 source.backup(dest)
                 if dest.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('SQLite backup integrity failure')
+        # The standard Agent route has two additional authoritative journals.
+        # Back them up at the same quiescent boundary as business state.
+        for name in ['system_graph.sqlite', 'system_agent_journal.sqlite']:
+            if not (env.root/name).exists():continue
+            with sqlite3.connect('file:'+str(env.root/name)+'?mode=ro',uri=True) as source:
+                with sqlite3.connect(local/name) as dest:
+                    source.backup(dest)
+                    if dest.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Agent SQLite backup integrity failure')
         for path in env.root.iterdir():
             if path.is_file() and (path.suffix in {'.json','.jsonl'}):shutil.copyfile(path,local/path.name)
         config=service_config();dbs=[]

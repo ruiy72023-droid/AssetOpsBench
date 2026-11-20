@@ -38,6 +38,15 @@ dependencies = [
     "granite-tsfm>=0.3.5",
 ]
 
+[project.optional-dependencies]
+system-agent = [
+    "langchain==1.5.2",
+    "langchain-core==1.8.4",
+    "langgraph==1.2.24",
+    "langgraph-checkpoint==4.3.2",
+    "langgraph-checkpoint-sqlite==3.1.3",
+]
+
 [project.scripts]
 industrial-agent = "industrial_agent.cli:main"
 plan-execute = "agent.cli:main"
