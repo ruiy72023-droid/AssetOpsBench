@@ -43,6 +43,11 @@ def persist_trajectory(
     question: str,
     answer: str,
     trajectory: Any,
+    directory: Path | None = None,
+    run_id: str | None = None,
+    scenario_id: str | None = None,
+    metadata: dict | None = None,
+    exclusive: bool = False,
 ) -> Path | None:
     """Write a per-run evaluation record when ``AGENT_TRAJECTORY_DIR`` is set.
 
@@ -52,11 +57,11 @@ def persist_trajectory(
 
     Returns the output path, or ``None`` when persistence is disabled.
     """
-    dir_env = os.environ.get(_TRAJECTORY_DIR_ENV)
+    dir_env = directory or os.environ.get(_TRAJECTORY_DIR_ENV)
     if not dir_env:
         return None
 
-    run_id = _run_id_var.get()
+    run_id = run_id or _run_id_var.get()
     if not run_id:
         _log.warning(
             "%s is set but no run_id in context; skipping trajectory persist",
@@ -70,15 +75,18 @@ def persist_trajectory(
 
     record = {
         "run_id": run_id,
-        "scenario_id": _scenario_id_var.get(),
+        "scenario_id": scenario_id or _scenario_id_var.get(),
         "runner": runner_name,
         "model": model,
         "question": question,
         "answer": answer,
         "trajectory": _serialize_trajectory(trajectory),
     }
+    if metadata is not None:
+        record['metadata'] = metadata
     try:
-        out_path.write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
+        with out_path.open('x' if exclusive else 'w', encoding='utf-8') as stream:
+            json.dump(record, stream, indent=2, default=str)
     except OSError:
         _log.exception("persist_trajectory: write failed at %s", out_path)
         return None

@@ -44,7 +44,7 @@ def approval_options(state):
         if not candidate:continue
         if kind=='workorder' and candidate.get('payload',{}).get('action','').startswith('sim_'):continue
         issue=None
-        try:validate_provenance(state,candidate['hash'])
+        try:validate_provenance(state,candidate['hash'],require_root=True)
         except ValueError as error:issue=compact_error(error)
         grant=state.get('plan_approval' if kind=='control' else 'approval') or {}
         approved=(grant.get('plan_hash' if kind=='control' else 'proposal_hash')==candidate['hash'] and not grant.get('revoked',False)

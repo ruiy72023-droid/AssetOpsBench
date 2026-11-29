@@ -1,0 +1,13 @@
+{
+  "base_model": "Qwen/Qwen3-8B",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "context": 40960,
+  "output_reserve": 8192,
+  "model_overrides": {},
+  "rope_policy": {
+    "type": "request_length_yarn",
+    "original_context": 32768
+  },
+  "training": false,
+  "overflow": "reject_without_truncation"
+}

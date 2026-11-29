@@ -3,7 +3,7 @@ import json
 import uuid
 
 from industrial_agent.environment.simulator import verify_recovery
-from industrial_agent.state.store import digest
+from industrial_agent.state.store import Conflict, digest
 
 
 class CompletionVerifier:
@@ -38,7 +38,7 @@ class CompletionVerifier:
         self.store.update_task(task_id,state['state_version'],event_id=uuid.uuid4().hex,completion_certificates=certificates)
         return cid
 
-    def validate(self,certificate_id,asset_id):
+    def validate(self,certificate_id,asset_id,*,task_id=None,require_active=True):
         rows=self.store.connection.execute('SELECT snapshot_json FROM task_snapshots').fetchall()
         found=[]
         for row in rows:
@@ -47,10 +47,15 @@ class CompletionVerifier:
         if len(found)!=1:raise ValueError('unknown or ambiguous completion certificate')
         state,cert=found[0]
         if certificate_id!='completion_'+digest(cert)[:32] or cert['task_id']!=state['task_id']:
-            raise ValueError('completion certificate integrity mismatch')
-        if state['lifecycle']!='RUNNING' or cert['asset_id']!=asset_id or cert['goal_version']!=state['goal_version']:
+            raise Conflict('completion certificate integrity mismatch')
+        if ((task_id is not None and state['task_id']!=task_id)
+                or (require_active and state['lifecycle']!='RUNNING')
+                or cert['asset_id']!=asset_id or cert['goal_version']!=state['goal_version']):
             raise ValueError('completion certificate scope is stale')
         device=self.simulator.public_state(asset_id)
-        if device['_rev']!=cert['device_rev'] or not verify_recovery(device) or digest(device['observations'][-3:])!=cert['feedback_hash']:
+        window = device['observations'][-3:]
+        if device['_rev']!=cert['device_rev'] or not verify_recovery(device):
             raise ValueError('completion feedback changed')
+        if digest(window)!=cert['feedback_hash'] or [o['id'] for o in window]!=cert['feedback_ids']:
+            raise Conflict('completion feedback does not match its bound samples')
         return cert

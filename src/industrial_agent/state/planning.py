@@ -54,7 +54,7 @@ def register_node(store, task_id, *, node_id, action, evidence_ids=(), dependenc
 
 
 def bind_expert(store, task_id, role, result, context_versions=None):
-    if getattr(store, 'system_domain_policy', None) == 'system_goal_agents_v1_20261120':
+    if getattr(store, 'system_domain_policy', '').startswith('system_goal_agents_'):
         from industrial_agent.system_agents.provenance import bind_expert as bind_system_expert
         return bind_system_expert(store, task_id, role, result, context_versions)
     state = store.load_task(task_id)
@@ -105,7 +105,7 @@ def bind_expert(store, task_id, role, result, context_versions=None):
 
 
 def bind_proposal(store, task_id, proposal_hash, *, business_versions):
-    if getattr(store, 'system_domain_policy', None) == 'system_goal_agents_v1_20261120':
+    if getattr(store, 'system_domain_policy', '').startswith('system_goal_agents_'):
         from industrial_agent.system_agents.provenance import bind_proposal as bind_system_proposal
         return bind_system_proposal(store, task_id, proposal_hash, business_versions=business_versions)
     state = store.load_task(task_id)
@@ -125,13 +125,14 @@ def stale_plan(state):
                            'no write or rollback performed.')}
 
 
-def validate_provenance(state, proposal_hash):
+def validate_provenance(state, proposal_hash, *, require_root=False):
     nodes={n['id']:n for n in state['plan_nodes']}
     roots=[n['id'] for n in nodes.values() if n.get('proposal_hash')==proposal_hash]
+    if require_root and not roots:raise ValueError('missing proposal provenance')
     def check(key, path):
         if key in path:raise ValueError('cyclic proposal provenance')
         n=nodes[key]
-        if n['status']=='stale' or n.get('goal_version') not in {None,state['goal_version']}:
+        if n['status'] not in {'ready','applied'} or n.get('goal_version') not in {None,state['goal_version']}:
             raise ValueError('stale proposal dependency: '+key)
         for eid,version in n['evidence_versions'].items():
             if eid not in state['evidence'] or evidence_version(state['evidence'][eid])!=version:

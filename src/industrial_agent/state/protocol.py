@@ -48,8 +48,11 @@ def record_evidence(store,task_id,tool,source_id,source_version,content,*,unit=N
     identity=[state['asset_id'],tool,source_id]
     if fields_policy and tool in OBSERVATIONS:
         identity.extend([str(source_version),digest(content)])
+    if tool=='search_fault_docs' and isinstance(content,dict):
+        from .evidence_content import source_content
+        content=source_content(content)
     evidence_id='e_'+digest(identity)[:24]
-    semantic_content={k:v for k,v in content.items() if k not in {'bm25_score','dense_score','reranker_score','retrieval_ranks'}} if tool=='search_fault_docs' and isinstance(content,dict) else content
+    semantic_content=content
     e=Evidence(id=evidence_id,asset_id=state['asset_id'],source_tool=tool,source_id=source_id,source_version=str(source_version),
         observed_at=str(observed_at if observed_at is not None else stamp()),retrieved_at=stamp(),unit=unit,quality=quality,
         applicability=applicability or {},content_hash=digest(semantic_content),content=content).model_dump()
@@ -58,6 +61,14 @@ def record_evidence(store,task_id,tool,source_id,source_version,content,*,unit=N
         for hypothesis in state['hypotheses']:
             if prior_observations.intersection(hypothesis['support_ids']+hypothesis['contradict_ids']):hypothesis['status']='stale'
     old=state['evidence'].get(evidence_id)
+    if tool=='search_fault_docs' and old is not None:
+        if old['content_hash']==e['content_hash'] and old['source_version']==e['source_version']:
+            if old['content']!=e['content']:
+                raise Conflict('immutable source evidence identity collision')
+            e=old  # Same version keeps its exact record; queries have separate retrieval events.
+    if tool in {'search_fault_docs', 'search_fault_docs_result'}:
+        from .evidence_content import archive_source_evidence
+        e=archive_source_evidence(store,task_id,e)
     state['evidence'][evidence_id]=e
     changed=old is not None and (old['content_hash']!=e['content_hash'] or old['source_version']!=e['source_version'])
     if changed:
@@ -92,14 +103,15 @@ def merge_expert(store,task_id,role,result,expected_version,context_versions=Non
             supported=False
             for key in h.support_ids:
                 e=state['evidence'].get(key,{})
-                receipt=e.get('content',{}) if e.get('source_tool')=='sim_get_operation' else {}
-                finding=receipt.get('inspection_result') or {}
-                if (receipt.get('action')=='sim_inspect' and receipt.get('execution_status')=='applied'
-                    and finding.get('verification_standard')=='project_inspection_v1'
-                    and h.verification_code is not None and h.verification_code==finding.get('finding_code')
-                    and h.claim==finding.get('verified_claim')):supported=True
+                from .inspection_facts import checked_inspection
+                fact=checked_inspection(store,state,e)
+                if fact and h.verification_code is not None and h.verification_code==fact['verification_code']:
+                    # The typed code is the machine assertion; free prose is
+                    # interpretation. Persist the actual canonical fact only.
+                    supported=True
+                    h.claim=fact['claim']
             if not supported:
-                raise ValueError('verified_synthetic requires actual applied sim_inspect evidence with matching verification_code and exact inspection_result.verified_claim; other claims remain candidates')
+                raise ValueError('verified_synthetic requires a current-task applied condenser inspection receipt and matching verification_code; other claims remain candidates')
     results=state['expert_results'];results[role]=r.model_dump()
     hypotheses={h['id']:h for h in state['hypotheses']}
     hypotheses.update({h.id:h.model_dump() for h in r.hypotheses})

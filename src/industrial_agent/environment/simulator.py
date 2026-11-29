@@ -189,15 +189,27 @@ class CouchSimulator(CouchWorkorders):
         return (public,{'event_id':event_id,'before':before,'after':doc}) if return_transition else public
 
 
-def feedback_window_complete(public_state, *, minimum_samples=3):
+RECOVERY_WINDOW_SAMPLES = 3
+
+
+def valid_running_feedback(sample):
+    return (sample.get("quality") == "valid" and sample.get("unit") == "synthetic_flow_units"
+            and sample.get("operating_mode") == "RUNNING")
+
+
+def qualifying_recovery_sample(sample):
+    flow = sample.get("flow")
+    return valid_running_feedback(sample) and isinstance(flow, (int, float)) and 80 <= flow <= 120
+
+
+def feedback_window_complete(public_state, *, minimum_samples=RECOVERY_WINDOW_SAMPLES):
     """A decision window needs distinct recent, valid running observations."""
     samples=public_state["observations"][-minimum_samples:]
     return len(samples)==minimum_samples and len({s["timestamp"] for s in samples})==minimum_samples and all(
-        s["quality"]=="valid" and s["unit"]=="synthetic_flow_units"
-        and s["operating_mode"]=="RUNNING" for s in samples)
+        valid_running_feedback(s) for s in samples)
 
 
-def verify_recovery(public_state, *, minimum_samples=3):
+def verify_recovery(public_state, *, minimum_samples=RECOVERY_WINDOW_SAMPLES):
     """Rule verifier over visible feedback, separate from execution receipt."""
     return feedback_window_complete(public_state,minimum_samples=minimum_samples) and all(
-        80<=s['flow']<=120 for s in public_state['observations'][-minimum_samples:])
+        qualifying_recovery_sample(s) for s in public_state['observations'][-minimum_samples:])

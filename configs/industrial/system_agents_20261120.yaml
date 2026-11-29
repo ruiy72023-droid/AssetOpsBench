@@ -20,7 +20,8 @@ generation:
   tool_argument_validation: runtime_bounded_feedback_v1
   api_max_input_bytes: 128000
   expert_context_policy: expert_context_v1_20261108
-  retrieval_inline_max_bytes: 4096
+  retrieval_inline_max_bytes: 8192
+  feedback_inline_max_bytes: 8192
   coordinator_max_new_tokens: 4096
   expert_max_new_tokens: 16384
   judge_max_new_tokens: 16384
@@ -31,7 +32,12 @@ generation:
   paid_summary_enabled: false
   summary_on_pause: false
   expert_summary_target_chars: 600
-  system_domain_policy: system_goal_agents_v1_20261120
+  system_domain_policy: system_goal_agents_v4_20261124
+  coordinator_calls_per_decision: 2
+  coordinator_graph_recursion_limit: 16
+  system_context_policy: current_view_v2_active_rounds_intact
+  system_feedback_policy: persistent_action_receipts_v2
+  recovery_sampling_policy: delegated_real_ticks_max3_v2
   known_no_effect_returns: 2
 timeouts_seconds:
   model_or_long_retrieval: 300

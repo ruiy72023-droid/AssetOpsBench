@@ -16,7 +16,7 @@ from industrial_agent.state.store import Store,digest,canonical
 from .simulator import CouchSimulator
 
 
-ROOT=Path('/opt/industrial-runtime/runs')
+ROOT=Path(os.getenv('INDUSTRIAL_RUN_ROOT', '/opt/industrial-runtime/runs'))
 
 
 class RunEnvironment:

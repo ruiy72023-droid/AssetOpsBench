@@ -140,6 +140,9 @@ def test_live_expert_navigation_full_read_then_typed_submission_without_paid_cal
             result={'asset_id':'SIM_CHILLER_01','summary':'原文已读取，内容仅限仿真候选依据。','evidence_ids':[self.eid]}
             return tool_reply('submit_expert_result',result,'submit'),{'prompt_tokens':0,'completion_tokens':0,'total_tokens':0}
     model=Model();r=runtime_with(model)
+    # This test exercises explicit navigation/read, independent of the active
+    # profile's inline threshold. Inline-original delivery has separate tests.
+    r.meter.config['generation']['retrieval_inline_max_bytes']=0
     try:
         result=r.expert('knowledge','Read the needed original and cite it.')
         assert result['evidence_ids']==[model.eid] and model.calls==3

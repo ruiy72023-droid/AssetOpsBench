@@ -181,7 +181,9 @@ def test_document_ranking_changes_do_not_invalidate_source_evidence(tmp_path):
     register_node(s,'task',node_id='knowledge',action='read',evidence_ids=[first['id']])
     second=record_evidence(s,'task','search_fault_docs','doc','source_hash',{**content,'bm25_score':2.,'reranker_score':.8,'retrieval_ranks':{'bm25':2}})
     assert first['content_hash']==second['content_hash'] and s.load_task('task')['plan_nodes'][0]['status']=='ready'
-    assert second['content']['bm25_score']==2.
+    from industrial_agent.state.evidence_content import retrieval_metadata
+    assert 'bm25_score' not in second['content'] and second == first
+    assert retrieval_metadata({**content,'bm25_score':2.})['bm25_score']==2.
     s.close()
 
 
@@ -313,7 +315,7 @@ def test_delayed_control_cannot_adopt_intervening_configuration_for_next_step():
     finally:g.close();s.close();sim.close()
 
 
-def test_inspection_does_not_verify_an_arbitrary_causal_claim():
+def test_inspection_persists_canonical_fact_not_arbitrary_causal_prose():
     from tests.industrial.test_continuation import new_env,execute
     from industrial_agent.state.protocol import merge_expert
     env,s,sim=new_env();s.create_task('task','SIM_CHILLER_01',['sim_stop','sim_inspect'])
@@ -323,7 +325,13 @@ def test_inspection_does_not_verify_an_arbitrary_causal_claim():
     e=record_evidence(s,'task','sim_get_operation',op['operation_id'],str(receipt['after_version']),receipt)
     h={'id':'verified','claim':'Unrelated pump failure is confirmed','verification_code':finding['finding_code'],'status':'verified_synthetic','support_ids':[e['id']]}
     result={'asset_id':'SIM_CHILLER_01','summary':'Inspection result','evidence_ids':[e['id']],'hypotheses':[h]}
-    with pytest.raises(ValueError,match='matching verification_code'):merge_expert(s,'task','knowledge',result,s.load_task('task')['state_version'])
+    merge_expert(s,'task','knowledge',result,s.load_task('task')['state_version'])
+    saved=s.load_task('task')['hypotheses'][0]
+    assert saved['claim']==finding['verified_claim'] and 'Unrelated pump' not in saved['claim']
+    assert saved['verification_code']==finding['finding_code']
+    wrong={**result,'hypotheses':[{**h,'id':'wrong','verification_code':'SYN_LOW_UPSTREAM_SUPPLY'}]}
+    with pytest.raises(ValueError,match='matching verification_code'):
+        merge_expert(s,'task','knowledge',wrong,s.load_task('task')['state_version'])
     h['claim']=finding['verified_claim'];merge_expert(s,'task','knowledge',result,s.load_task('task')['state_version'])
     assert s.load_task('task')['hypotheses'][0]['status']=='verified_synthetic'
     s.close();sim.close()

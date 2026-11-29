@@ -49,6 +49,7 @@ class PlanNode(Strict):
     proposal_hash:str|None=None
     status:Literal['pending','ready','applied','stale']='pending'
     invalidation_reason:str|None=None
+    workorder_handoff:dict|None=None
 
 
 class Proposal(Strict):
@@ -209,6 +210,7 @@ class ExpertResult(Strict):
     asset_id:str
     summary:str=Field(max_length=1200,description='Concise navigation summary; full observations, source text, hypotheses and canonical proposals remain in their typed records. Do not paste full documents or the whole task state.')
     evidence_ids:list[str]=Field(default_factory=list)
+    historical_report_refs:list[str]=Field(default_factory=list, description='Version-bound accepted reports supplied to this delegation as historical background. These do not prove that original sources were read or support new diagnostic assertions.')
     hypotheses:list[Hypothesis]=Field(default_factory=list)
     gaps:list[str]=Field(default_factory=list)
     proposal:dict|None=None

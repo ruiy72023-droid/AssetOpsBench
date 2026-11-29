@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'src'))
 from industrial_agent.api_config import PROFILE_SHA256,endpoint_for_model,generation_for_model
 from industrial_agent.api_sizing import input_bytes
 from industrial_agent.contract_probe import sha
-from industrial_agent.provider import credential,decode,read_usage
+from industrial_agent.provider import credential,decode,read_usage,IncompleteResponseError
 from industrial_agent.spending import SpendingBlocked
 from operation_fee_waiver_20261114 import reserve as _reserve_controlled, settle, require_task_envelope, release_task_envelope
 
@@ -81,6 +81,16 @@ class ScopedProvider:
   expected='teacher_coordinator' if self.role=='coordinator' else 'expert_'+self.role
   maximum=self.plan['role_max_tokens']['coordinator' if self.role=='coordinator' else 'expert']
   if purpose!=expected or scope!=self.plan['task_scope'] or options.get('max_tokens',self.max_tokens)!=maximum:raise SpendingBlocked('role or task scope mismatch')
+  body=self.request_body(messages,**options)
+  size=input_bytes(messages,body)
+  if size>self.plan['max_input_bytes']:
+   self.event({'kind':'input_gate_blocked','role':self.role,'input_bytes':size,
+     'max_input_bytes':self.plan['max_input_bytes'],'payload':body,
+     'request_sent':False,'reservation_created':False})
+   raise SpendingBlocked('pilot input bytes exceeded')
+  return self.send_request(messages,body,size,purpose,scope,maximum)
+ def request_body(self,messages,**options):
+  maximum=self.plan['role_max_tokens']['coordinator' if self.role=='coordinator' else 'expert']
   body={'model':self.model,'messages':messages,'max_tokens':maximum,'stream':False,'temperature':0,**generation_for_model(self.model),**options}
   if self.role=='coordinator':
    assert self.plan['coordinator_generation']=={'thinking':{'type':'enabled'},'reasoning_effort':'low'}
@@ -91,12 +101,8 @@ class ScopedProvider:
    if selected not in ({'thinking':{'type':'enabled'},'reasoning_effort':'max'}, {'thinking':{'type':'enabled'},'reasoning_effort':'low'}):raise SpendingBlocked('unvalidated expert generation override')
    if any(k in options for k in ('thinking','reasoning_effort')):raise SpendingBlocked('per-request expert generation override forbidden')
    body.update(selected)
-  size=input_bytes(messages,body)
-  if size>self.plan['max_input_bytes']:
-   self.event({'kind':'input_gate_blocked','role':self.role,'input_bytes':size,
-     'max_input_bytes':self.plan['max_input_bytes'],'payload':body,
-     'request_sent':False,'reservation_created':False})
-   raise SpendingBlocked('pilot input bytes exceeded')
+  return body
+ def send_request(self,messages,body,size,purpose,scope,maximum):
   if self.plan.get('campaign_request_limit') is not None:
    op=json.loads(Path(self.cfg['operation_fee_waiver']['path']).read_text())['operation_id']
    with sqlite3.connect('file:'+self.cfg['ledger_path']+'?mode=ro',uri=True) as db:
@@ -127,6 +133,7 @@ class ScopedProvider:
    self.event({'kind':'response','request':self.calls,'validated_usage':usage,'data':data})
    return message,usage
   except Exception as e:
+   if isinstance(e,IncompleteResponseError):e.usage_verified=self.last_usage is not None
    failure=type(e).__name__;self.event({'kind':'failure','request':self.calls,'error_kind':failure,'validated_usage':self.last_usage});raise SpendingBlocked('bounded pilot stops on model error') from e
   finally:
    settled=settle(reservation,self.last_usage,status,failure_reason=failure)

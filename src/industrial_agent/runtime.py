@@ -31,6 +31,7 @@ from .schemas import Action,Intent,ExpertResult,Operation
 from .state.protocol import record_evidence,merge_expert,wait_for_user,user_message,handoff
 from .state.store import Conflict,digest
 from .environment.contract import SIMULATION_CONTRACT
+from .workorder_delegation import WORKORDER_NEXT_TRANSITION
 
 
 def parse_json(text):
@@ -231,7 +232,7 @@ class Runtime:
         evidence=record_evidence(self.store,'task','verified_workorder_state',document['_id'],document['_rev'],document)
         return {**result,'business_observation_evidence_id':evidence['id'],'business_observation':document}
 
-    def execute_tool(self,role,name,args,*,count_budget=True):
+    def execute_tool(self,role,name,args,*,count_budget=True,workorder_transition=None):
         if count_budget:self.meter.add(tool_calls=1)
         self.event('tool_request',role=role,name=name,arguments=args)
         state=self.state();asset=state['asset_id']
@@ -268,7 +269,8 @@ class Runtime:
             data=self.sim.get_operation(asset,args['operation_id'])
             if not data:raise ValueError('operation receipt unavailable')
             if data['asset_id']!=asset:raise ValueError('wrong operation asset')
-            e=record_evidence(self.store,'task',name,args['operation_id'],str(data.get('after_version',data['before_version'])),data)
+            from .state.inspection_facts import register_receipt
+            e=register_receipt(self.store,'task',data)
             result={'evidence_id':e['id'],'receipt':data}
         elif name=='search_fault_docs':
             if self.rag is None:raise RuntimeError('configured Qwen retrieval worker unavailable')
@@ -276,8 +278,10 @@ class Runtime:
             found=self.rag.search(config,args['query'])
             for chunk in found['evidence']:
                 e=record_evidence(self.store,'task',name,chunk['id'],chunk['content_hash'],chunk,applicability=chunk['applicability']);chunk['evidence_id']=e['id']
-            outcome={'query':args['query'],'asset_configuration':config,'status':found['status'],'missing_conditions':found.get('missing_conditions',[]),'document_ids':sorted(c['id'] for c in found['evidence']),'answer_status':found.get('answer_status','NOT_VERIFIED')}
-            retrieval=record_evidence(self.store,'task','search_fault_docs_result','query_'+digest([config,args['query']])[:24],digest(outcome),outcome)
+            from .state.evidence_content import retrieval_metadata
+            outcome={'query':args['query'],'asset_configuration':config,'status':found['status'],'missing_conditions':found.get('missing_conditions',[]),'document_ids':sorted(c['id'] for c in found['evidence']),'answer_status':found.get('answer_status','NOT_VERIFIED'),
+                     'matches':[{'evidence_id':c['evidence_id'],'source_id':c['id'],'retrieval_metadata':retrieval_metadata(c)} for c in found['evidence']]}
+            retrieval=record_evidence(self.store,'task','search_fault_docs_result','query_'+uuid.uuid4().hex,digest(outcome),outcome)
             result={**found,'evidence_id':retrieval['id'],'retrieval_evidence_id':retrieval['id']}
         elif name=='get_failure_modes':
             from .native_catalog import failure_modes
@@ -293,17 +297,18 @@ class Runtime:
             if action not in state['permissions']:raise PermissionError('requested workorder effect outside user scope')
             target=args.get('target_id');doc=self.wo.read(target) if target else None
             if self.meter.config['generation'].get('workorder_proposal_policy')=='one_next_transition_v1' and action!='create_workorder':
-                allowed={'approve_workorder':{'WAPPR'},'start_workorder':{'APPR'},
-                    'close_workorder':{'INPRG'},'cancel_workorder':{'WAPPR','APPR','INPRG'},
-                    'assign_technician':{'APPR','INPRG'}}
+                allowed = {transition: {status} for status, transition in WORKORDER_NEXT_TRANSITION.items()}
+                allowed.update({'cancel_workorder': {'WAPPR', 'APPR', 'INPRG'},
+                                'assign_technician': {'APPR', 'INPRG'}})
                 if not doc or doc.get('assetnum')!=asset or doc.get('status') not in allowed.get(action,set()):
                     raise ValueError('Propose only the next transition valid for the actual current workorder status; do not propose a later transition before its prerequisite is applied.')
                 if action=='close_workorder':
                     CompletionVerifier(self.store,self.sim).validate(args['arguments']['certificate_id'],asset)
             p=proposal(asset,action,args['arguments'],target_id=target,expected_rev=doc['_rev'] if doc else None)
-            self.store.update_task('task',state['state_version'],event_id=uuid.uuid4().hex,proposal=p,approval=None)
-            bind_proposal(self.store,'task',p['hash'],business_versions={target:doc['_rev']} if doc else {})
+            handoff = self.save_workorder_proposal(state, p, workorder_transition)
             result={'proposal':p,'approval_required':True,'kind':'workorder'}
+            if handoff is not None:
+                result['verified_workorder_handoff'] = handoff
         elif name=='execute_workorder':
             if not state['proposal'] or args['proposal_id']!=state['proposal']['id']:raise ValueError('proposal identity mismatch')
             op_kind={'target_type':'workorder'};g=self.gateway(self.adapter_for(op_kind))
@@ -729,19 +734,28 @@ class Runtime:
             return stale_plan(state)
         if a.action=='finish':
             if a.lifecycle not in {None,'COMPLETED'}:raise ValueError('use explicit waiting/handoff actions for non-completion')
-            if any(v in {'unknown','pending','submitted'} for v in state['operations'].values()):raise ValueError('unresolved operations prevent completion')
-            if self.spec['kind']=='maintenance':
-                r=self.wo.client.post('_find',json={'selector':{'assetnum':state['asset_id'],'status':'COMP'}});r.raise_for_status()
-                if not r.json()['docs'] or not verify_recovery(self.sim.public_state(state['asset_id'])):raise ValueError('maintenance goal lacks completed workorder and recovery feedback')
-            elif self.spec['kind']=='workorder':
-                if not any(json.loads(self.store.operation(k)['payload_json'])['action']=='create_workorder' and v=='succeeded' for k,v in state['operations'].items()):raise ValueError('workorder not created')
-            elif self.spec['kind']=='draft':
-                if not {'monitoring','knowledge','workorder'}.issubset(state['expert_results']):raise ValueError('draft requires observed monitoring, applicable knowledge and workorder expert results')
-                if state['operations']:raise ValueError('draft-only task must not perform writes')
-                if not state['expert_results']['workorder'].get('proposal'):raise ValueError('draft goal requires an actual saved textual workorder proposal, not a claim that one exists')
-            elif not state['evidence']:raise ValueError('query has no observed evidence')
-            return self.store.update_task('task',state['state_version'],event_id=uuid.uuid4().hex,lifecycle='COMPLETED')
+            return self.finish_task(state)
         raise ValueError('unsupported coordinator action')
+
+    def save_workorder_proposal(self, state, proposal, transition):
+        self.store.update_task('task', state['state_version'], event_id=uuid.uuid4().hex,
+                               proposal=proposal, approval=None)
+        versions = {proposal['target_id']: proposal['expected_rev']} if proposal['target_id'] else {}
+        bind_proposal(self.store, 'task', proposal['hash'], business_versions=versions)
+
+    def finish_task(self,state):
+        if any(v in {'unknown','pending','submitted'} for v in state['operations'].values()):raise ValueError('unresolved operations prevent completion')
+        if self.spec['kind']=='maintenance':
+            r=self.wo.client.post('_find',json={'selector':{'assetnum':state['asset_id'],'status':'COMP'}});r.raise_for_status()
+            if not r.json()['docs'] or not verify_recovery(self.sim.public_state(state['asset_id'])):raise ValueError('maintenance goal lacks completed workorder and recovery feedback')
+        elif self.spec['kind']=='workorder':
+            if not any(json.loads(self.store.operation(k)['payload_json'])['action']=='create_workorder' and v=='succeeded' for k,v in state['operations'].items()):raise ValueError('workorder not created')
+        elif self.spec['kind']=='draft':
+            if not {'monitoring','knowledge','workorder'}.issubset(state['expert_results']):raise ValueError('draft requires observed monitoring, applicable knowledge and workorder expert results')
+            if state['operations']:raise ValueError('draft-only task must not perform writes')
+            if not state['expert_results']['workorder'].get('proposal'):raise ValueError('draft goal requires an actual saved textual workorder proposal, not a claim that one exists')
+        elif not state['evidence']:raise ValueError('query has no observed evidence')
+        return self.store.update_task('task',state['state_version'],event_id=uuid.uuid4().hex,lifecycle='COMPLETED')
 
     def coordinator_messages(self,messages,view,action_schema):
         """Default identity hook; versioned experiments may replace only presentation."""

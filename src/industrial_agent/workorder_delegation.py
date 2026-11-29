@@ -10,6 +10,8 @@ from .state.store import digest
 from .state.planning import validate_provenance
 
 INTENTS=('read_or_propose','execute_workorder','execute_control_plan')
+WORKORDER_NEXT_TRANSITION = {'WAPPR': 'approve_workorder', 'APPR': 'start_workorder',
+                             'INPRG': 'close_workorder'}
 COMMON={'sim_read_state','list_workorders','read_evidence','submit_expert_result'}
 ALLOWED={'read_or_propose':COMMON|{'propose_workorder','propose_control_plan'},
          'execute_workorder':COMMON|{'execute_workorder'},

@@ -8,12 +8,17 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 from langchain_core.utils.function_calling import convert_to_openai_tool
-from industrial_agent.budget import BudgetExhausted
+from industrial_agent.budget import BudgetExhausted, BudgetReservationRejected
 from industrial_agent.provider import UsageUnverified
+from .context import check_request, fit_explicit_records
 
 
 class ModelOutputError(ValueError):
     """Known completed model output is unusable; no tool was dispatched."""
+
+
+class DecisionBudgetExhausted(BudgetExhausted):
+    """One coordinator invocation used its initial call and correction allowance."""
 
 
 def wire_messages(messages):
@@ -62,9 +67,28 @@ class MeteredChatModel(BaseChatModel):
         if stop:
             raise ValueError('Stop-string truncation is not part of this protocol')
         if self.counters['calls'] >= self.call_limit:
-            raise BudgetExhausted('bounded ' + self.role + ' model turns exhausted')
+            error = DecisionBudgetExhausted if self.role == 'coordinator' else BudgetExhausted
+            raise error('bounded ' + self.role + ' model turns exhausted')
         self.domain.check_stop()
         wire = wire_messages(messages)
+        options = {'tools': self.bound_tools, 'tool_choice': 'auto', 'max_tokens': self.max_tokens}
+        if hasattr(self.backend, 'request_body'):
+            body = self.backend.request_body(wire, **options)
+        else:
+            body = {'model': self.backend.model, **options}
+        try:
+            wire, prepared = fit_explicit_records(self.domain, self.backend, wire, body,
+                compact_coordinator=self.role == 'coordinator')
+            size = check_request(wire, body, self.domain.rt.meter.config['generation']['api_max_input_bytes'])
+        except BudgetExhausted as error:
+            self.domain.audit('context_boundary_closed', role=self.role, messages=wire,
+                              tools=self.bound_tools, reason=str(error), request_sent=False,
+                              reasoning_preserved=True, automatic_redelegation=False)
+            raise
+        self.domain.audit('request_context_checked', role=self.role, input_bytes=size,
+                          byte_limit=self.domain.rt.meter.config['generation']['api_max_input_bytes'],
+                          reasoning_preserved=True, tools_paired=True,
+                          input_tokens=prepared.prompt_tokens if prepared is not None else None)
         self.counters['calls'] += 1
         if self.role == 'coordinator':
             self.domain.rt.meter.add(coordinator_steps=1)
@@ -74,22 +98,32 @@ class MeteredChatModel(BaseChatModel):
                    'max_tokens': self.max_tokens, 'model': self.backend.model,
                    'generation_options': copy.deepcopy(getattr(self.backend, 'generation_options', {})),
                    'delegation_turn': self.counters['calls']}
+        request['delegation_id'] = self.domain.get_meta('active_delegation') if self.role != 'coordinator' else None
         call_id = self.domain.audit('model_request', request=request)
         try:
             response = self.domain.rt.meter.chat(self.backend, wire,
                 tools=self.bound_tools, tool_choice='auto', max_tokens=self.max_tokens,
-                _purpose=getattr(self.backend, 'purpose',
+                _prepared_local=prepared, _purpose=getattr(self.backend, 'purpose',
                     'teacher_coordinator' if self.backend.model == 'glm-5.3' else
                     'coordinator' if self.role == 'coordinator' else 'expert'))
         except BaseException as error:
+            if isinstance(error, BudgetReservationRejected) and prepared is not None:
+                initial_user = next((m['content'] for m in wire if m['role'] == 'user'), '')
+                error.effective_user_bytes = len(initial_user.encode('utf-8'))
+            if isinstance(error, BudgetReservationRejected):
+                failure = error.feedback
+            else:
+                sent = getattr(self.backend, 'last_request_sent', None)
+                failure = {'request_sent': sent, 'usage': self.backend.last_usage if sent else None}
             self.domain.audit('model_failure', call_id=call_id,
-                              error_kind=type(error).__name__, error=str(error))
+                              error_kind=type(error).__name__, error=str(error), **failure)
             raise
         usage = getattr(self.backend, 'last_usage', None)
         if usage is None and getattr(self.backend, 'backend', '') != 'scripted':
             raise UsageUnverified('model returned no reconciled usage')
         self.domain.audit('model_response', call_id=call_id, response=response, usage=usage,
                           raw_response=getattr(self.backend, 'last_raw_response', None))
+        self.domain.record_model_delivery(self.role, call_id, wire)
         calls = []
         for raw in response.get('tool_calls') or []:
             try:

@@ -33,6 +33,15 @@ def bind_proposal(store, task_id, proposal_hash, *, business_versions):
     # Only the accepted result of this actual producing delegation is a parent.
     parent = 'expert:workorder'
     parents = [parent] if proposal_hash in getattr(store, 'system_accepted_hashes', set()) else []
-    return register_node(store, task_id, node_id='proposal:' + proposal_hash,
+    node = register_node(store, task_id, node_id='proposal:' + proposal_hash,
                          action='approved_effect', dependencies=parents,
                          business_versions=business_versions, proposal_hash=proposal_hash)
+    if not parents:
+        state = store.load_task(task_id)
+        for item in state['plan_nodes']:
+            if item['id'] == node['id']:
+                item.update(status='pending', invalidation_reason='producing_delegation_not_validated')
+        import uuid
+        store.update_task(task_id, state['state_version'], event_id=uuid.uuid4().hex,
+                          plan_nodes=state['plan_nodes'])
+    return node

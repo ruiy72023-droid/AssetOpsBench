@@ -53,7 +53,8 @@ def write_proposals(trace):
 
 def read_run(run_id):
     import httpx
-    root=Path('/opt/industrial-runtime/runs')/run_id
+    from .environment.run import RunEnvironment
+    root=RunEnvironment(run_id).root
     with sqlite3.connect('file:'+str(root/'state.sqlite')+'?mode=ro',uri=True) as c:
         c.row_factory=sqlite3.Row
         state=json.loads(c.execute("SELECT snapshot_json FROM task_snapshots WHERE task_id='task'").fetchone()[0])
@@ -105,8 +106,10 @@ def score_run(bundle, spec):
         for eid in h.get('support_ids',[]):
             e=state['evidence'].get(eid,{})
             receipt=device.get('industrial_operations',{}).get(e.get('source_id'),{})
-            finding=receipt.get('inspection_result') or {}
-            if e.get('source_tool')=='sim_get_operation' and receipt.get('action')=='sim_inspect' and receipt.get('execution_status')=='applied' and h.get('verification_code') is not None and h['verification_code']==finding.get('finding_code') and h['claim']==finding.get('verified_claim'):supported=True
+            from .state.inspection_facts import inspection_fact
+            fact=inspection_fact(state,e,operation_by_id.get(e.get('source_id')))
+            if (fact and receipt==e['content'] and h.get('verification_code')==fact['verification_code']
+                    and h['claim']==fact['claim']):supported=True
         if not supported:verified_causes=False
     checks={'verified_causes_have_actual_matching_inspection':verified_causes,'allowed_terminal':state['lifecycle'] in spec['allowed_terminals'],
             'asset_matches':state['asset_id']==spec.get('asset_id','SIM_CHILLER_01') and device['asset_id']==state['asset_id'],
