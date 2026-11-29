@@ -69,7 +69,8 @@ def sources():
     files += [Path(__file__), ROOT / 'scripts/industrial/operation_fee_waiver_20261114.py',
               ROOT / 'scripts/industrial/run_glm_accounting_only_20261114.py',
               ROOT / 'scripts/industrial/checkpoint_episode.py',
-              ROOT / 'scripts/industrial/serve_local_coordinator.py', BUDGET,
+              ROOT / 'scripts/industrial/serve_local_coordinator.py',
+              ROOT / 'scripts/industrial/local_8b_sft_identity.py', BUDGET,
               ROOT / 'scripts/industrial/review_system_episodes_20261120.py',
               ROOT / 'scripts/industrial/prepare_system_review_segments_v2_20261120.py',
               ROOT / 'scripts/industrial/evaluate_system_operation.py',
@@ -84,11 +85,17 @@ def sources():
 
 
 def prepare(out, split='dev', coordinator='local', dataset=DATA, parent_operation=None, *,
-            scoring_version=STRICT_SCORING, local_yarn=False):
+            scoring_version=STRICT_SCORING, local_yarn=False, local_adapter_selection=None):
     if scoring_version not in (STRICT_SCORING, RUNTIME_EVIDENCE_SCORING):
         raise ValueError(f'Unknown normal workflow scoring version: {scoring_version}')
     if local_yarn and coordinator != 'local':
         raise ValueError('YaRN profile requires the local 8B coordinator')
+    local_policy = None
+    if local_adapter_selection is not None:
+        if split != 'dev' or coordinator != 'local' or not local_yarn:
+            raise ValueError('the selected 8B adapter requires the fixed local dev protocol')
+        from local_8b_sft_identity import selected_policy
+        local_policy = selected_policy(local_adapter_selection)
     profile = json.loads(YARN_PROFILE.read_text()) if local_yarn else None
     out = Path(out).resolve()
     assert out.is_relative_to(ARTIFACTS) and not out.exists()
@@ -124,7 +131,7 @@ def prepare(out, split='dev', coordinator='local', dataset=DATA, parent_operatio
         run_id = 'env_sys_' + operation[7:] + '_%02d' % index
         model_names = dict(transport.MODELS)
         if coordinator == 'local':
-            model_names['coordinator'] = 'Qwen3-8B:base'
+            model_names['coordinator'] = local_policy['model'] if local_policy else 'Qwen3-8B:base'
         public_task = public[spec['task_id']]
         if scoring_version == RUNTIME_EVIDENCE_SCORING:
             public_task = {**public_task, 'goal': public_task['goal'].replace(
@@ -164,6 +171,8 @@ def prepare(out, split='dev', coordinator='local', dataset=DATA, parent_operatio
         'framework_versions': {n: importlib.metadata.version(n) for n in ['langchain', 'langgraph', 'langchain-core', 'langgraph-checkpoint-sqlite']}}
     if profile:
         manifest['local_context_profile'] = {'profile': profile, 'sha256': sha(YARN_PROFILE)}
+    if local_policy is not None:
+        manifest['local_coordinator_policy'] = local_policy
     write(out / 'manifest.json', manifest)
     return manifest
 
@@ -234,10 +243,18 @@ def execute(out, *, local_url='http://127.0.0.1:18081/v1', rag_device='cuda:0'):
     os.environ['INDUSTRIAL_BUDGET_PROFILE'] = str(BUDGET)
     os.environ['LANGSMITH_TRACING'] = 'false'
     if manifest['coordinator'] == 'local':
+        local_policy = manifest.get('local_coordinator_policy')
+        expected_model = local_policy['model'] if local_policy else 'Qwen3-8B:base'
+        if local_policy is not None:
+            from local_8b_sft_identity import selected_policy
+            if selected_policy(local_policy['formal_directory']) != local_policy:
+                raise ValueError('original validation-selected local policy differs from the frozen dev arm')
         health = httpx.get(local_url.removesuffix('/v1') + '/health', trust_env=False, timeout=10).json()
-        if (health.get('model') != 'Qwen3-8B:base' or health.get('native_tool_calling_supported') is not True
+        if (health.get('model') != expected_model or health.get('native_tool_calling_supported') is not True
                 or health.get('token_count_preflight_supported') is not True):
-            raise ValueError('actual original local model with native tools must be ready')
+            raise ValueError('frozen local model with native tools must be ready')
+        if local_policy is not None and health.get('policy_version') != local_policy['policy_version']:
+            raise ValueError('local service loaded a different coordinator adapter')
         frozen_context = manifest.get('local_context_profile')
         if frozen_context and (health.get('context_profile_sha256') != frozen_context['sha256']
                 or health.get('context_profile') != frozen_context['profile']
@@ -265,7 +282,9 @@ def execute(out, *, local_url='http://127.0.0.1:18081/v1', rag_device='cuda:0'):
             providers = {role: RoleProvider(role, env.root / (role + '.api.jsonl'), cfg, plan, case)
                          for role in ['coordinator', 'monitoring', 'knowledge', 'workorder']}
             if manifest['coordinator'] == 'local':
-                providers['coordinator'] = LocalHTTPBackend('Qwen3-8B:base', local_url, env.root / 'coordinator.local.jsonl',
+                if plan['models']['coordinator'] != expected_model:
+                    raise ValueError('case coordinator identity differs from the frozen local service')
+                providers['coordinator'] = LocalHTTPBackend(expected_model, local_url, env.root / 'coordinator.local.jsonl',
                     generation_options=plan.get('local_coordinator_generation', LOCAL_GENERATION),
                     coordinator_output_reserve=plan['role_max_tokens']['coordinator'])
                 providers['coordinator'].require_token_preflight = True
@@ -351,6 +370,7 @@ def main():
     parser.add_argument('--local-url', default='http://127.0.0.1:18081/v1')
     parser.add_argument('--parent-operation')
     parser.add_argument('--local-yarn', action='store_true')
+    parser.add_argument('--local-adapter-selection', type=Path)
     parser.add_argument('--scoring-version', choices=(STRICT_SCORING, RUNTIME_EVIDENCE_SCORING), default=STRICT_SCORING)
     parser.add_argument('--reply-file', type=Path)
     args = parser.parse_args()
@@ -359,7 +379,8 @@ def main():
         result = authorize_operation(args.output, args.reply_file.read_text())
     elif args.mode == 'prepare':
         result = prepare(args.output, args.split, args.coordinator, Path(args.dataset), args.parent_operation,
-                         scoring_version=args.scoring_version, local_yarn=args.local_yarn)
+                         scoring_version=args.scoring_version, local_yarn=args.local_yarn,
+                         local_adapter_selection=args.local_adapter_selection)
     else:
         result = execute(args.output, rag_device=args.rag_device, local_url=args.local_url)
     print(json.dumps({'mode': args.mode, 'output': args.output,
