@@ -71,6 +71,7 @@ def sources():
               ROOT / 'scripts/industrial/checkpoint_episode.py',
               ROOT / 'scripts/industrial/serve_local_coordinator.py', BUDGET,
               ROOT / 'scripts/industrial/review_system_episodes_20261120.py',
+              ROOT / 'scripts/industrial/prepare_system_review_segments_v2_20261120.py',
               ROOT / 'scripts/industrial/evaluate_system_operation.py',
               ROOT / 'scripts/industrial/run_system_reviews_20261120.py',
               ROOT / 'scripts/industrial/prepare_system_sft_20261120.py',

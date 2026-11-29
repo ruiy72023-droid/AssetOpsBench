@@ -67,6 +67,8 @@ def prepare(source, out):
             'operation_manifest_sha256': record['operation_manifest_sha256'],
             'source_plan': str(source), 'source_plan_sha256': sha(source),
             'automatic_retry': False, 'accepted_for_training': False}
+    if 'program_scoring' in record:
+        plan['program_scoring'] = record['program_scoring']
     write(out / 'plan.json', plan)
     proof = {'schema': 'current_operation_accounting_only_v1', 'user_authorized': False,
              'operation_id': operation_id, 'operation_root': str(out),
@@ -236,13 +238,23 @@ def adjudicate(out):
     if sha(actor / 'manifest.json') != plan['operation_manifest_sha256']:
         raise ValueError('actor operation identity mismatch')
     accepted = sum(e['accepted'] for e in episodes)
-    missing = actor_summary['program_success_count'] - len(episodes)
+    program_scoring = plan.get('program_scoring')
+    program_count = actor_summary['program_success_count']
+    if program_scoring is not None:
+        eligible = {r['run_id'] for r in program_scoring['episodes'] if r['program_success']}
+        if len(eligible) != program_scoring['program_success_count'] or any(
+                episode['run_id'] not in eligible for episode in episodes):
+            raise ValueError('reviewed episode scope differs from the verified scoring record')
+        program_count = len(eligible)
+        semantics['program_scoring_version'] = program_scoring['version']
+        semantics['archived_program_scoring_version'] = program_scoring['archived_version']
+    missing = program_count - len(episodes)
     if missing < 0:
         raise ValueError('reviewed episode count exceeds actual program successes')
     available = actor_summary['full_split_measured'] and missing == 0
     write(out / 'semantic_review.json', semantics)
     evaluation = {'fixed_denominator': actor_summary['expected_n'], 'attempted_n': actor_summary['n'],
-                  'program_success_count': actor_summary['program_success_count'],
+                  'program_success_count': program_count,
                   'confirmed_primary_success_count': accepted, 'unreviewed_program_success_count': missing,
                   'primary_success_rate_available': available,
                   'primary_success_rate': accepted / actor_summary['expected_n'] if available else None,

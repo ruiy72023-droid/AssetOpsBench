@@ -27,6 +27,9 @@ def export_accepted(operation, review_path, output):
         raise ValueError('independent whole-episode semantic review required')
     verdicts = {r['run_id']: r for r in review['episodes']}
     manifest = json.loads((operation / 'manifest.json').read_text())
+    protocols = {json.loads((Path(item['path']) / 'plan.json').read_text()).get('protocol') for item in manifest['cases']}
+    if len(protocols) != 1 or None in protocols:
+        raise ValueError('missing or mixed actor protocols cannot share a training snapshot')
     if manifest.get('coordinator') not in {'teacher', 'local'}:
         raise ValueError('scripted engineering operations are never training demonstrations')
     rows, excluded = [], []
@@ -75,7 +78,7 @@ def export_accepted(operation, review_path, output):
     card = {'status': 'accepted_whole_episodes_before_tokenization', 'rows': len(rows),
             'episodes': len({r['episode_id'] for r in rows}), 'data_sha256': sha(data),
             'review_sha256': sha(review_path), 'excluded': excluded,
-            'protocol': 'system_goal_agents_v1_20261120', 'expert_weights_unchanged': True,
+            'protocol': next(iter(protocols)), 'expert_weights_unchanged': True,
             'formal_training_activated': False}
     (output / 'data_card.json').write_text(json.dumps(card, ensure_ascii=False, indent=2) + '\n')
     return card

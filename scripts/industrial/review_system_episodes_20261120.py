@@ -53,6 +53,45 @@ def public_only(value):
             public_only(child)
 
 
+def public_agent_timeline(audit, requests):
+    agent = []
+    for i, e in enumerate(audit):
+        if e['kind'] in {'application_current_read', 'coordinator_decision', 'delegation_started',
+                         'domain_tool_result', 'expert_incomplete', 'model_content_delivered',
+                         'maintenance_finished', 'workorder_handoff_verified',
+                         'report_validation', 'report_rejected', 'action_feedback', 'coordinator_tool_feedback',
+                         'source_reference_published', 'invalid_read_reference',
+                         'advertised_source_changed', 'quality_limit_reached'}:
+            agent.append({'source_audit_line_1based': i + 1, **e})
+        elif e['kind'] == 'agent_tool_feedback':
+            # Preserve all JSON values while avoiding an indivisible encoded
+            # JSON string in the segmented reviewer. Raw bytes remain hash-bound.
+            content = e['content']
+            try:
+                decoded = json.loads(content) if isinstance(content, str) else content
+            except ValueError:
+                decoded = content
+            agent.append({'source_audit_line_1based': i + 1,
+                          **{k: v for k, v in e.items() if k != 'content'},
+                          'decoded_content': decoded,
+                          'raw_content_sha256': __import__('hashlib').sha256(content.encode()).hexdigest() if isinstance(content, str) else value_sha(content),
+                          'content_projection': 'JSON decoding only; original string retained at this audit line'})
+        elif e['kind'] == 'explicit_read_capacity_feedback':
+            agent.append({'source_audit_line_1based': i + 1, 'at': e['at'], 'kind': e['kind'],
+                          'original_delivered': e['original_delivered'],
+                          'reasoning_preserved': e['reasoning_preserved'],
+                          'effective_tool_feedback': [json.loads(m['content']) for m in e['effective_messages']
+                                                      if m['role'] == 'tool'],
+                          'effective_coordinator_feedback': [json.loads(m['content']).get('last_result')
+                              for m in e['effective_messages'] if m['role'] == 'user']})
+        elif e['kind'] == 'model_response':
+            response = {k: e['response'][k] for k in ['content', 'tool_calls'] if k in e['response']}
+            agent.append({'source_audit_line_1based': i + 1, 'at': e['at'],
+                          'kind': 'actual_model_action', 'role': requests[e['call_id']]['request']['role'],
+                          'response': response})
+    return agent
+
+
 def public_payload(case, plan):
     raw = read(case / 'raw.json')
     checkpoint = case / 'checkpoint'
@@ -83,19 +122,10 @@ def public_payload(case, plan):
             'automatic_exact_execution_result', 'automatic_exact_execution_failed'}
     timeline = [{'source_trace_line_1based': i + 1, **e}
                 for i, e in enumerate(trace) if e['kind'] in keep]
-    agent = []
-    for i, e in enumerate(audit):
-        if e['kind'] in {'application_current_read', 'coordinator_decision', 'delegation_started',
-                         'domain_tool_result', 'expert_incomplete'}:
-            agent.append({'source_audit_line_1based': i + 1, **e})
-        elif e['kind'] == 'model_response':
-            response = {k: e['response'][k] for k in ['content', 'tool_calls'] if k in e['response']}
-            agent.append({'source_audit_line_1based': i + 1, 'at': e['at'],
-                          'kind': 'actual_model_action', 'role': requests[e['call_id']]['request']['role'],
-                          'response': response})
+    agent = public_agent_timeline(audit, requests)
     payload = {'public_task': plan['public'], 'simulation_contract': initial['simulation_contract'],
                'domain_timeline': timeline, 'agent_timeline': agent,
-               'omission_policy': 'Original complete records retained by source hashes. Only repeated full decision input snapshots, transport metadata and internal reasoning omitted. No executed step or source tool result is synthesized or silently clipped.'}
+               'omission_policy': 'Original complete records retained by source hashes. Repeated full decision input snapshots, transport metadata and internal reasoning omitted. Tool feedback JSON strings are decoded without altering values; original strings remain bound to audit lines and hashes. Delivery, rejection, correction and capacity feedback are retained. No executed step or source tool result is synthesized or silently clipped.'}
     public_only(payload)
     files = [case / 'plan.json', case / 'raw.json', case / 'result.json', audit_path,
              checkpoint / 'manifest.json', checkpoint / 'trace.jsonl', checkpoint / 'system_agent_audit.jsonl']

@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 from industrial_agent.system_agents.data import encode_native_decision, sha
+from industrial_agent.system_agents import VERSION
 
 MODEL = ROOT.parent / 'Qwen3-8B/b968826d9c46dd6066d109eabc6255188de91218'
 
@@ -55,7 +56,7 @@ def prepare(source, output, model=MODEL):
     card = json.loads(card_path.read_text())
     data = source / 'decisions.jsonl'
     if (card.get('status') != 'accepted_whole_episodes_before_tokenization'
-            or card.get('protocol') != 'system_goal_agents_v1_20261120'
+            or card.get('protocol') != VERSION
             or card.get('formal_training_activated') is not False
             or sha(data) != card.get('data_sha256')):
         raise ValueError('exact independently admitted whole-episode source required')
